@@ -26,6 +26,7 @@ def _db_row(**overrides):
         "sub_theme": None,
         "readiness_status": "Needs Safety Check",
         "primary_pillar": "Video Games",
+        "source": "https://en.wikipedia.org/wiki/Ganon",
         "sheet_row": 22,
     }
     row.update(overrides)
@@ -40,6 +41,7 @@ def test_row_to_question_uses_sheet_headers():
     assert q["Deck / Theme"] == ""
     assert q["Safety Checks Passed"] == "FALSE"
     assert q["Primary Pillar"] == "Video Games"
+    assert q["Source"] == "https://en.wikipedia.org/wiki/Ganon"
     assert q["_row_number"] == 22
     assert q["parsed_answers"] == ["Zelda II", "Link's Awakening", "Majora's Mask"]
 
@@ -49,6 +51,11 @@ def test_row_to_question_standard_answer():
                                 safety_checks_passed=True))
     assert q["parsed_answers"] == ["Slaghoople"]
     assert q["Safety Checks Passed"] == "TRUE"
+
+
+def test_row_to_question_missing_source():
+    q = row_to_question(_db_row(source=None))
+    assert q["Source"] == ""
 
 
 def test_row_to_question_missing_answer():

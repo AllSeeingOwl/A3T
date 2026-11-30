@@ -15,6 +15,10 @@ questions there, and Supabase follows.
   `, `. Those extra rows don't get their own ID.
 - Columns are matched by header text, so you can reorder columns but **don't rename
   the headers** (see `COLUMN_MAP` in `Code.gs`).
+- **Source** holds the URL a question's answer was checked against (for example a
+  Wikipedia page). It's separate from **The Link**, which is the chain connection
+  between questions. Add a column headed exactly `Source` to the Master Database tab
+  to use it.
 - Deleting a column from the sheet clears that column in Supabase on the next sync.
   The **ID** and **Question** columns are required, and the sync stops with an error
   if either is missing.
@@ -42,6 +46,8 @@ To check that it worked, look under **Executions** in Apps Script, or run
 
 ## Table
 
-Created by `alembic/versions/002_questions_table.py`. Row-level security is on with
+Created by `alembic/versions/002_questions_table.py`; the `source` column was added by
+`003_questions_source.py`. Add a table column before mapping a sheet header to it in
+`COLUMN_MAP`: the sync fails if it sends a column the table doesn't have. Row-level security is on with
 no policies, so only the service role (the backend and this sync) can read or write
 the table.

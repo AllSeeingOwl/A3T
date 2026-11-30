@@ -44,6 +44,7 @@ const COLUMN_MAP = {
   'Sub-Theme': 'sub_theme',
   'Readiness Status': 'readiness_status',
   'Primary Pillar': 'primary_pillar',
+  'Source': 'source',
 };
 
 /** Adds a "Supabase" menu to the sheet. */
