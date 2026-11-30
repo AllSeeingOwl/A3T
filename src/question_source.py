@@ -38,6 +38,7 @@ COLUMN_TO_HEADER = {
     "sub_theme": "Sub-Theme",
     "readiness_status": "Readiness Status",
     "primary_pillar": "Primary Pillar",
+    "source": "Source",
 }
 
 _QUERY = text(
