@@ -1,8 +1,18 @@
 # Always A (Trivial) Triple Threat (A3T)
 
-Welcome to the Digital Proof of Concept (PoC) repository for **Always A (Trivial) Triple Threat (A3T)**!
+## What is A3T?
 
-A3T is an interactive tabletop-companion quiz application built to serve as a digital game board and host controller. It features a dark-synthwave aesthetic with a custom color palette, dynamic link pipelines, and integrated mechanics for hosting team-based trivia matches.
+**Always A (Trivial) Triple Threat (A3T)** is a team trivia game for fans of video games, animation and
+comics, and pro wrestling. A host runs the game with this browser-based companion while teams answer
+questions and compete for points.
+
+The twist is that the questions connect: an answer in one area leads into the next question, linking
+all three topics into a chain. If a team gets a question wrong, another team can try to steal the point.
+It's designed to make trivia feel like one connected game rather than a list of unrelated questions.
+
+[Open the A3T browser version](https://allseeingowl.github.io/A3T/).
+
+The guides below explain the rules, how to write questions, and how the app is built.
 
 ## 📚 Documentation & Game Rules
 
