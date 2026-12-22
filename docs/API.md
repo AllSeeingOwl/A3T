@@ -20,7 +20,7 @@ The A3T FastAPI backend exposes endpoints for multiplayer game sessions, questio
 
 ### AI Generation & Analysis (`/api/generate`, `/api/analyze`)
 - `POST /api/generate/single`: Generate single trivia questions via Claude.
-- `POST /api/generate/chain`: Generate a 3-question linked trivia chain.
+- `POST /api/generate/chain`: Generate a linked trivia chain where each question picks up the last answer (3 questions by default).
 - `POST /api/generate/variations`: Create difficulty variations.
 - `POST /api/analyze/quality`: Analyze question quality and formatting.
 - `POST /api/analyze/validate`: Run schema and safety validation.

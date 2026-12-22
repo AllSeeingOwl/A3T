@@ -9,6 +9,9 @@ export interface Question {
   answer: string;
   acceptedVariants: string[];
   points: number;
+  link?: string; // the word in this question that picks up the last answer
+  linkFrom?: string; // that word in the last answer, if it only sounds like the link
+  sources?: string[]; // the two sites the answer was checked on; the second is never Wikipedia
 }
 
 export interface ListQuestion {
@@ -18,6 +21,7 @@ export interface ListQuestion {
   correctItems: string[];
   requiredToPass: number;
   points: number;
+  sources?: string[];
 }
 
 export interface ChainCard {

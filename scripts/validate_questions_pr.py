@@ -19,7 +19,7 @@ from src.validators import (
     check_5_subjectivity_ban,
     check_6_list_question_protocol,
     check_7_specifics_trap,
-    check_8_bridge_or_bench,
+    check_answer_link,
     check_9_deck_balance,
     check_duplicates
 )
@@ -135,9 +135,17 @@ def check_singular_plural(question: Dict[str, Any]) -> bool:
     return passed
 
 
+def check_link(question: Dict[str, Any]):
+    """CHECK 8 for one row. A deck's first question and list questions have no link."""
+    first = (question.get("Sequence / Q#") or "").strip().upper() == "Q1"
+    is_list = (question.get("Question Type") or "").strip().lower() == "list question"
+    if first or is_list:
+        return True, None, None
+    return check_answer_link(question)
+
+
 def validate_link_integrity(question: Dict[str, Any]) -> bool:
-    link = question.get("The Link", "")
-    passed, _, _ = check_8_bridge_or_bench(link)
+    passed, _, _ = check_link(question)
     return passed
 
 
@@ -197,7 +205,7 @@ def validate_question(q: Dict[str, Any], config: Dict[str, Any]) -> Dict[str, An
         (5, "CHECK 5: Subjectivity Ban", check_5_subjectivity_ban, "check_5_subjectivity"),
         (6, "CHECK 6: List Question Protocol", check_6_list_question_protocol, "check_6_list_questions"),
         (7, "CHECK 7: Specifics Trap", check_7_specifics_trap, "check_7_specifics"),
-        (8, "CHECK 8: Bridge or Bench Rule", lambda quest: check_8_bridge_or_bench(quest.get("The Link", "")), "check_8_link_integrity"),
+        (8, "CHECK 8: Bridge or Bench Rule", check_link, "check_8_link_integrity"),
     ]
 
     passed_checks = []

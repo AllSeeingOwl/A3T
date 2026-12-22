@@ -251,17 +251,34 @@ def check_7_specifics_trap(question: Dict[str, Any]) -> Tuple[bool, Optional[str
     return True, None, None
 
 
-def check_8_bridge_or_bench(link_text: str) -> Tuple[bool, Optional[str], Optional[str]]:
+def parse_link(link_text: str) -> Tuple[str, str]:
     """
-    CHECK 8: The 'Bridge or Bench' Rule
-    Checks link integrity between questions in a chain.
+    Reads 'The Link': the word this question picks up from the last answer. A word that only
+    sounds like it is written "Forrest = Forest" (word here = word in the last answer).
     """
-    if not link_text or not link_text.strip():
-        return False, "CHECK 8 Failure: Missing link explanation between questions.", "Provide a clear, brief explanation ('The Link') connecting the questions."
+    word, _, source = (link_text or "").partition("=")
+    word, source = word.strip(), source.strip()
+    return word, source or word
 
-    if len(link_text.strip()) > 350:
-        return False, "CHECK 8 Failure: Link connection explanation is overly convoluted (> 350 chars).", "Bridge or Bench: simplify the connection or replace the question with a cleaner link."
 
+def check_answer_link(
+    question: Dict[str, Any], last_answer: Optional[str] = None
+) -> Tuple[bool, Optional[str], Optional[str]]:
+    """
+    CHECK 8, the answer link: the question must contain the last answer, a word from it, or a
+    word that sounds like it. Without last_answer, only the question's own text is checked.
+    """
+    suggestion = ("Put the shared word in 'The Link' (or 'Forrest = Forest' for a sound-alike), "
+                  "and use it in the question.")
+    word, source = parse_link(question.get("The Link", ""))
+    if not word:
+        return False, "CHECK 8 Failure: No link to the last answer.", suggestion
+    if min(len(word), len(source)) < 3:
+        return False, f"CHECK 8 Failure: The link '{word}' is too short to spot (use 3 letters or more).", suggestion
+    if word.lower() not in question.get("Question", "").lower():
+        return False, f"CHECK 8 Failure: The question doesn't contain its link, '{word}'.", suggestion
+    if last_answer is not None and source.lower() not in last_answer.lower():
+        return False, f"CHECK 8 Failure: The last answer, '{last_answer}', doesn't contain '{source}'.", suggestion
     return True, None, None
 
 
@@ -394,7 +411,7 @@ def check_safety(target: Any) -> Dict[str, Any]:
         res = validate_question(target)
         # Check link if present
         if target.get("The Link"):
-            passed_8, msg_8, sug_8 = check_8_bridge_or_bench(target.get("The Link", ""))
+            passed_8, msg_8, sug_8 = check_answer_link(target)
             if not passed_8:
                 res["violations"].append(msg_8)
                 res["suggestions"].append(sug_8)
@@ -577,7 +594,7 @@ def generate_draft(topic: str, category: str = "Video Games", difficulty: str = 
         "Question Type": "Standard",
         "Question": scaffold_question,
         "Answer": "[INSERT ANSWER HERE]",
-        "The Link": f"Links to subsequent questions in the {topic} deck.",
+        "The Link": "",
         "Notes / Hidden Chain": "",
         "Connection Type": "Narrative",
         "Franchise / IP": topic,
@@ -642,18 +659,19 @@ def find_questions_by_domain(domain: str, questions_db: List[Dict[str, Any]]) ->
 
 def validate_chain(chain_questions: List[Dict[str, Any]]) -> Dict[str, Any]:
     """
-    Validates a 3-question linked chain for flow, safety, and sequence.
+    Validates a linked chain of three or more questions, up to a whole deck, for flow, safety,
+    sequence and answer links. List questions sit outside the links.
     """
     violations = []
     suggestions = []
 
-    if len(chain_questions) != 3:
+    if len(chain_questions) < 3:
         return {
             "success": False,
-            "message": f"Chain must consist of exactly 3 questions (got {len(chain_questions)}).",
+            "message": f"Chain must have at least 3 questions (got {len(chain_questions)}).",
             "data": {},
-            "violations": ["Chain count is not 3."],
-            "suggestions": ["Provide a list of exactly 3 linked question dictionaries."]
+            "violations": ["Chain has fewer than 3 questions."],
+            "suggestions": ["Provide a list of 3 or more linked question dictionaries."]
         }
 
     for idx, q in enumerate(chain_questions, start=1):
@@ -672,19 +690,23 @@ def validate_chain(chain_questions: List[Dict[str, Any]]) -> Dict[str, Any]:
             violations.append(f"Question Q{idx} has sequence label '{seq}', expected '{expected_seq}'.")
             suggestions.append(f"Set 'Sequence / Q#' to '{expected_seq}'.")
 
-    # Check link integrity (CHECK 8)
-    for idx in range(2):
-        link_text = chain_questions[idx].get("The Link", "") or chain_questions[idx+1].get("The Link", "")
-        passed_8, msg_8, sug_8 = check_8_bridge_or_bench(link_text)
-        if not passed_8:
-            violations.append(f"Link Q{idx+1}->Q{idx+2}: {msg_8}")
-            suggestions.append(sug_8)
+    # Every question picks up the answer before it (CHECK 8)
+    last = None
+    for idx, q in enumerate(chain_questions, start=1):
+        if (q.get("Question Type") or "").strip().lower() == "list question":
+            continue
+        if last is not None:
+            passed_8, msg_8, sug_8 = check_answer_link(q, chain_questions[last - 1].get("Answer") or "")
+            if not passed_8:
+                violations.append(f"Link Q{last}->Q{idx}: {msg_8}")
+                suggestions.append(sug_8)
+        last = idx
 
     # Check category flow (discourage mono-category Game -> Game -> Game)
     cats = [normalize_domain(q.get("Category / Domain", "")) for q in chain_questions]
     if len(set(cats)) == 1 and cats[0]:
-        violations.append(f"Chain category flow warning: All 3 questions are in '{cats[0]}'. Weave between categories for better engagement.")
-        suggestions.append("Vary domains across the 3 questions in the chain.")
+        violations.append(f"Chain category flow warning: All questions are in '{cats[0]}'. Weave between categories for better engagement.")
+        suggestions.append("Vary domains across the questions in the chain.")
 
     success = len(violations) == 0
 

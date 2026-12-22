@@ -15,8 +15,9 @@ questions there, and Supabase follows.
   `, `. Those extra rows don't get their own ID.
 - Columns are matched by header text, so you can reorder columns but **don't rename
   the headers** (see `COLUMN_MAP` in `Code.gs`).
-- **Source** holds the URL a question's answer was checked against (for example a
-  Wikipedia page). It's separate from **The Link**, which is the chain connection
+- **Source** holds the two links a question's answer was checked against, one per line
+  (Alt+Enter, or Option+Enter on a Mac): Wikipedia first, then a different site.
+  It's separate from **The Link**, which is the chain connection
   between questions. Add a column headed exactly `Source` to the Master Database tab
   to use it.
 - Deleting a column from the sheet clears that column in Supabase on the next sync.

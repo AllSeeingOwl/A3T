@@ -14,19 +14,22 @@ Before writing questions, you **must** read the [Question Writer Guidelines](./d
 - The 8 Safety Checks (crucial for preventing disputes)
 - The Theme Encyclopedia
 
-### 2. Format Your Submission
+### 2. Check Every Answer Twice
+Every answer needs two sources: Wikipedia first, then a different site that isn't Wikipedia or a copy of it. Record both links. See "Check Every Answer Twice" in the [Question Writer Guidelines](./docs/Question-Writer-Guidelines.md).
+
+### 3. Format Your Submission
 Questions are managed via a CSV database located at [`data/questions.csv`](./data/questions.csv).
 - Read the [Data README](./data/README.md) for column definitions and requirements.
 - Ensure you format list answers correctly (comma-separated or natural language).
 
-### 3. Local Testing (Optional but Recommended)
+### 4. Local Testing (Optional but Recommended)
 To test your questions in the actual game UI:
 1. Clone the repository
 2. Run `npm install`
 3. Add your questions to `data/questions.csv`
 4. Run `npm run dev` to launch the local server
 
-### 4. Submit a Pull Request
+### 5. Submit a Pull Request
 - Create a new branch for your questions (e.g., `feature/new-anime-deck`).
 - Submit a PR against the `main` branch.
 - **Automated Validation:** GitHub Actions will automatically validate your CSV formatting. If the checks fail, the bot will leave a comment explaining which rows contain errors. Fix the errors and push again.

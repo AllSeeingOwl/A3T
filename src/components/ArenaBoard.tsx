@@ -3,6 +3,7 @@ import { useGameStore } from '../hooks/useGameStore';
 import { useShallow } from 'zustand/react/shallow';
 import { ChainCard, QuestionStep, Category } from '../types/game';
 import { CATEGORY_STYLES, DEFAULT_CATEGORY_STYLE } from '../utils/categoryStyles';
+import { previousQuestion, splitLink } from '../utils/answerLink';
 import { Loader2, Eye } from 'lucide-react';
 
 
@@ -12,6 +13,18 @@ import { Loader2, Eye } from 'lucide-react';
 // Helper to map categories to accessible colors for the question cards
 const getCategoryStyles = (category: Category) => {
   return CATEGORY_STYLES[category] || DEFAULT_CATEGORY_STYLE;
+};
+
+// Text with the word that links two questions lit up.
+const LinkedText: React.FC<{ text: string; link?: string }> = ({ text, link }) => {
+  const [before, lit, after] = splitLink(text, link);
+  return (
+    <>
+      {before}
+      {lit && <mark className="bg-transparent text-arena-gold underline decoration-2 underline-offset-4">{lit}</mark>}
+      {after}
+    </>
+  );
 };
 
 // ⚡ Bolt Optimization: Extract fast-changing state into isolated components.
@@ -262,6 +275,9 @@ export const ArenaBoard: React.FC = () => {
 
   const activeCard = selectedDeck?.cards[currentCardIndex];
   const activeQuestion = activeCard?.questions[currentStepIndex];
+  const lastQuestion = previousQuestion(selectedDeck, currentCardIndex, currentStepIndex);
+  // A scanned card can start mid-chain: with no last answer to point to, nothing is lit up.
+  const link = lastQuestion ? activeQuestion?.link : undefined;
   const chainsRemaining = selectedDeck ? selectedDeck.cards.length - currentCardIndex - 1 : 0;
 
 
@@ -457,6 +473,12 @@ export const ArenaBoard: React.FC = () => {
           </div>
 
           <div aria-live="polite" aria-atomic="true">
+            {lastQuestion && (
+              <p className="text-xl text-slate-300 mb-6">
+                <span className="text-sm text-slate-400 uppercase tracking-wider mr-2">Last answer:</span>
+                <span className="font-bold text-white"><LinkedText text={lastQuestion.answer} link={link && (activeQuestion.linkFrom ?? link)} /></span>
+              </p>
+            )}
             <h3 className="text-2xl font-display text-slate-400 mb-4 uppercase flex items-center gap-2">
               Question {currentStepIndex + 1}
               <span className={`px-2 py-1 rounded text-sm ${getCategoryStyles(activeQuestion.category).badgeBg}`}>
@@ -464,7 +486,7 @@ export const ArenaBoard: React.FC = () => {
               </span>
             </h3>
             <p className="text-3xl text-white font-medium mb-8 leading-relaxed">
-              {activeQuestion.questionText}
+              <LinkedText text={activeQuestion.questionText} link={link} />
             </p>
           </div>
 

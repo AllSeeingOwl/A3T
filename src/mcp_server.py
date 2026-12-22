@@ -256,7 +256,8 @@ def find_questions_by_domain(domain: str) -> Dict[str, Any]:
 @mcp_server.tool()
 def validate_chain(questions: List[Dict[str, Any]]) -> Dict[str, Any]:
     """
-    Check if 3 linked questions form a valid chain (sequence, category flow, link integrity, safety).
+    Check if three or more questions form a valid chain, each picking up the answer before it
+    (sequence, category flow, answer links, safety).
     """
     logger.info("Tool called: validate_chain")
     try:

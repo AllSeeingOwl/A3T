@@ -62,27 +62,25 @@ player input to manipulate images on a display to achieve a goal, it is a Video 
 
 ## **Basic Round Structure** 
 
-Each round consists of **three connected questions** , one from each domain. The questions are designed so the answer to one leads into the context of the next. 
+Each round consists of **three connected questions** , one from each domain. Each question contains the last answer, a word from it, or a word that sounds like it, and the chain carries on from one round into the next. 
 
-## **Example Round (The "Tekken" Chain):** 
+## **Example Round (The "Jaguar" Chain):**
 
-1. **(Video Games):** "Which fighting game series features a character named King who wears a jaguar mask 
+1. **(Animation):** "Which 1994 Disney animated film features the song _Hakuna Matata_?"
 
-and uses wrestling moves?" 
+   - _Answer:_ **The Lion King**
 
-   - _Answer:_ **Tekken** 
+2. **(Video Games):** "In the Tekken video games, the wrestler **King** wears a mask of which animal?"
 
-2. **(Animation):** "In what animated series did Tekken characters appear alongside Street Fighter characters?" 
+   - _Answer:_ **A jaguar**
 
-   - _Answer:_ **Street Fighter X Tekken: The Animation** 
+3. **(Pro Wrestling):** "Women's wrestling great **Jaguar** Yokota comes from which country?"
 
-3. **(Pro Wrestling):** "Which WWE Hall of Famer was known as 'The Excellence of Execution' and was referenced by a character in Street Fighter?" 
-
-   - _Answer:_ **Bret "The Hitman" Hart** _(Referenced by T. Hawk's "Hart Attack" move)_ 
+   - _Answer:_ **Japan** _(so the next round opens with "Which **Japan**ese studio...")_
 
 ## **Connection Types** 
 
-Questions are linked through these primary themes: 
+The link itself is always a word from the last answer. These themes are good places to look for one: 
 
 - **Alter Egos:** Characters with dual identities or transformations. 
 
@@ -98,7 +96,7 @@ Questions are linked through these primary themes:
 
 ## **4. Gameplay Rules: How to Play** 
 
-The game is played in sets (Decks) of 10–20 questions. Each Deck has an overarching **Theme** (e.g., "90s **Links** between questions may diverge from that Nostalgia," "Spooky Season," "Robots"), but the specific theme to maintain the chain. 
+The game is played in sets (Decks) of 10–20 questions. Each Deck has an overarching **Theme** (e.g., "90s Nostalgia," "Spooky Season," "Robots"), but links between questions may stray from that theme to keep the chain going.
 
 ## **The Setup** 
 
@@ -140,11 +138,13 @@ The game is played in sets (Decks) of 10–20 questions. Each Deck has an overar
 
       - _Note:_ The Host must declare which Mode is active before the deck begins. 
 
-3. **The Link Phase:** 
+3. **The Link Phase:**
 
-   - Once the answer is established, the Host reveals the **Link** to the next question. 
+   - Once the answer is established, it stays on the board above the next question.
 
-   - _Note:_ The Link may be subtle ("Speaking of that year...") or explicit ("That actor also voiced..."). 
+   - The next question contains that answer, a word from it, or a word that sounds like it. The digital board lights up the linking word; at the table, the Host can stress it.
+
+   - A list question sits outside the chain: the question after it picks up the answer before it.
 
 4. **Next Turn:** The next question begins. 
 
@@ -306,35 +306,25 @@ _Ready to Rumble_ ). wrestling industry or movies specifically about pro wrestli
 
    - breaking, glitches, or sequence breaks. 
 
-**6. APPENDIX A: A SAMPLE CHAIN** 
+**6. APPENDIX A: A SAMPLE CHAIN**
 
-This is an example of a "4-Link Chain" demonstrating how to move between categories using specific facts. 
+This is an example of a "4-Link Chain" that moves between categories. The linking word is in bold.
 
-**Q1 (ANIMATION):** _Aladdin_ , who provides the voice for the Genie? In the 1992 Disney film 
+**Q1 (VIDEO GAMES):** Which studio created the 1996 video game _Crash Bandicoot_?
 
-- **Answer:** Robin Williams. 
+- **Answer:** Naughty Dog.
 
-- **THE LINK:** Robin Williams was a huge fan of video games, even naming his daughter after a famous 
+**Q2 (WRESTLING):** WWE Hall of Famer Junkyard **Dog** came to the ring with what attached to his collar?
 
-- princess. 
+- **Answer:** A chain.
 
-**Q2 (VIDEO GAMES):** Robin Williams named his daughter Zelda. In _The Legend of Zelda: Ocarina of Time_ , 
+**Q3 (VIDEO GAMES):** In which video game series does Kratos fight with blades **chain**ed to his arms?
 
-what specific type of instrument is the Ocarina? 
+- **Answer:** God of War.
 
-- **Answer:** A wind instrument (or specifically, a Vessel Flute). 
+**Q4 (ANIMATION):** In the animated series _Star **War**s: The Clone Wars_, which Jedi trains Ahsoka Tano?
 
-- **THE LINK:** Speaking of wind instruments, this wrestling tag team famously played the trombone and used a "Time Machine" in a skit. 
-
-- **Q3 (WRESTLING - List Question):** Name all three members of the faction "The New Day." 
-
-- **Answer:** Big E, Kofi Kingston, Xavier Woods. 
-
-- **THE LINK:** Member Xavier Woods runs a popular YouTube gaming channel called _UpUpDownDown_ . 
-
-- **Q4 (VIDEO GAMES):** Because of his gaming fame, Xavier Woods appears as a playable guest character in _Gears 5_ . Who is the main female protagonist of _Gears 5_ ? 
-
-- **Answer:** Kait Diaz. 
+- **Answer:** Anakin Skywalker.
 
 ## **7. Playable Trivia Database** 
 
@@ -599,6 +589,18 @@ List questions are highly engaging but tricky. Use these formats to adjust diffi
 
 To ensure "The Chain" remains unbroken, all questions must pass the following **Safety Checks** before being included in a deck. 
 
+## **Check Every Answer Twice**
+
+Before a question is used, its answer needs **two sources**. This includes questions you wrote from your own knowledge.
+
+1. **Wikipedia first.** Use it to find or write the question, or to look up one you already have.
+
+2. **Then a different site.** Confirm the answer somewhere else, never Wikipedia or a copy of it. Official sites (such as WWE.com or the game's studio) are best, then reference works and databases, then established news and fan-press sites.
+
+3. **Record both links** in the **Source** column, one per line, then tick **Safety Checks Passed**.
+
+If the two sources disagree, or you can't find a second one, reword the question or don't use it.
+
 ## **CHECK 1: The "Medium Specification" Rule** 
 
 Because franchises overlap, you **MUST** specify which version you are asking about. 
@@ -681,7 +683,19 @@ Avoid phrasing that implies a single answer when multiple exist.
 
 ## **CHECK 8: The "Bridge or Bench" Rule (Link Integrity)** 
 
-A perfect question with a weak link is a failed question. If the connection requires a paragraph of explanation, it is broken. 
+Every question in a deck, except the first, must contain **the last answer, a word from it, or a word that sounds like it**, as in the general knowledge round of _The Krypton Factor_. If the connection needs explaining, it is broken.
+
+- **Whole answer or a word from it:** _Naughty Dog_ → "WWE Hall of Famer Junkyard **Dog** came to the ring with..."
+
+- **Sound-alike, or part of a word:** _Rapture_ → "...which character turns into a veloci**raptor**?"
+
+- **All the way through:** The chain runs through the whole deck, not just three questions. List questions sit outside it: the question after a list picks up the answer before the list.
+
+- **Don't give it away:** The linking word must not reveal the new answer.
+
+- **In the question sheet:** Put the linking word in **The Link** column of the question that picks it up. For a sound-alike, write `raptor = Rapture` (word here = word in the last answer). It must be at least three letters.
+
+If a question can't pick up the last answer naturally:
 
 - **Option A (BRIDGE IT):** Insert an intermediate question to smooth the transition. 
 

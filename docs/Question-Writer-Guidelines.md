@@ -150,6 +150,18 @@ List questions are highly engaging but tricky. Use these formats to adjust diffi
 
 To ensure "The Chain" remains unbroken, all questions must pass the following **Safety Checks** before being included in a deck.
 
+## **Check Every Answer Twice**
+
+Before a question is used, its answer needs **two sources**. This includes questions you wrote from your own knowledge.
+
+1. **Wikipedia first.** Use it to find or write the question, or to look up one you already have.
+
+2. **Then a different site.** Confirm the answer somewhere else, never Wikipedia or a copy of it. Official sites (such as WWE.com or the game's studio) are best, then reference works and databases, then established news and fan-press sites.
+
+3. **Record both links** in the **Source** column, one per line, then tick **Safety Checks Passed**.
+
+If the two sources disagree, or you can't find a second one, reword the question or don't use it.
+
 ## **CHECK 1: The "Medium Specification" Rule**
 
 Because franchises overlap, you **MUST** specify which version you are asking about.
@@ -232,7 +244,19 @@ Avoid phrasing that implies a single answer when multiple exist.
 
 ## **CHECK 8: The "Bridge or Bench" Rule (Link Integrity)**
 
-A perfect question with a weak link is a failed question. If the connection requires a paragraph of explanation, it is broken.
+Every question in a deck, except the first, must contain **the last answer, a word from it, or a word that sounds like it**, as in the general knowledge round of _The Krypton Factor_. If the connection needs explaining, it is broken.
+
+- **Whole answer or a word from it:** _Naughty Dog_ → "WWE Hall of Famer Junkyard **Dog** came to the ring with..."
+
+- **Sound-alike, or part of a word:** _Rapture_ → "...which character turns into a veloci**raptor**?"
+
+- **All the way through:** The chain runs through the whole deck, not just three questions. List questions sit outside it: the question after a list picks up the answer before the list.
+
+- **Don't give it away:** The linking word must not reveal the new answer.
+
+- **In the question sheet:** Put the linking word in **The Link** column of the question that picks it up. For a sound-alike, write `raptor = Rapture` (word here = word in the last answer). It must be at least three letters.
+
+If a question can't pick up the last answer naturally:
 
 - **Option A (BRIDGE IT):** Insert an intermediate question to smooth the transition.
 

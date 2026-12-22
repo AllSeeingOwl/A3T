@@ -30,7 +30,7 @@ safety_checks:
   check_8_link_integrity:
     enabled: true
     severity: high
-    description: "Question links must be natural, not forced"
+    description: "Each question must contain the last answer, a word from it, or a word that sounds like it"
   check_9_deck_balance:
     enabled: true
     severity: low
