@@ -12,6 +12,19 @@ It's designed to make trivia feel like one connected game rather than a list of 
 
 [Open the A3T browser version](https://allseeingowl.github.io/A3T/).
 
+## 📱 Playing with phones and a TV
+
+Nothing needs installing: every screen is a web page.
+
+1. The host opens the game on their phone, presses **Play with phones and a TV**, then **Host a game**.
+   They pick a deck, name two to six teams and get a four-character code.
+2. On the TV (or a laptop plugged into it), open the same page, choose **This is the TV** and enter the code.
+3. Everyone else scans the QR code on the TV, enters a name and picks a team.
+
+The host's phone shows each question with its answer and runs the game. Players' phones are buzzers.
+See [Buzzer Mode](./docs/Buzzer-Mode.md) for the rules. The free game server sleeps when nobody is
+using it, so the first game can take up to two minutes to start.
+
 The guides below explain the rules, how to write questions, and how the app is built.
 
 ## 📚 Documentation & Game Rules
@@ -164,6 +177,10 @@ To run the Web UI locally:
    ```bash
    pnpm dev
    ```
+
+   Phones-and-TV games need the game server. To use one on your own computer, run
+   `uvicorn api.app:app --port 8000` and start the site with `VITE_API_URL=http://localhost:8000 pnpm dev`.
+   Without that setting the site uses `https://a3t-api.onrender.com`.
 
 3. **Run tests & typechecks:**
    ```bash

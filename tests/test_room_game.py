@@ -255,12 +255,12 @@ def test_a_scoreless_game_is_a_tie_only_between_teams_with_players():
 
 def test_red_card_shows_and_clears():
     room, _ = make_room()
-    room.host_action("red_card", "CANON_VIOLATIONS")
-    assert room.view("tv")["redCard"] == "CANON_VIOLATIONS"
+    room.host_action("red_card", "KAYFABE")
+    assert room.view("tv")["redCard"] == "KAYFABE"
     room.host_action("red_card", None)
     assert room.view("tv")["redCard"] is None
     with pytest.raises(RoomError):
-        room.host_action("red_card", "NOT_A_CARD")
+        room.host_action("red_card", "<b>not a card</b>")
 
 
 def test_unknown_action_is_refused():

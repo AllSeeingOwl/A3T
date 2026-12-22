@@ -1,5 +1,7 @@
 ## **3. Gameplay Structure**
 
+_Playing with phones and a TV? See [Buzzer Mode](./Buzzer-Mode.md) for what changes._
+
 ## **Basic Round Structure**
 
 Each round consists of **three connected questions** , one from each domain. Each question contains the last answer, a word from it, or a word that sounds like it, and the chain carries on from one round into the next.

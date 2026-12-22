@@ -5,6 +5,7 @@ A Room holds one game. It knows nothing about connections or storage: methods
 change it, and view() says what each kind of screen is allowed to see.
 """
 import math
+import re
 import secrets
 import time
 from typing import Any, ClassVar, Collection, Dict, List, Literal, Optional
@@ -20,8 +21,7 @@ MAX_TEAMS = 6
 MAX_PLAYERS = 30
 MAX_NAME = 20
 ANSWER_SECONDS = 5
-RED_CARDS = {"CATEGORY_VIOLATIONS", "MEDIUM_VIOLATIONS", "CANON_VIOLATIONS",
-             "GAMEPLAY_VIOLATIONS", "REFEREE_TOOLS"}
+RED_CARD = re.compile(r"[A-Z0-9_]{1,40}")  # a card type in src/utils/redCardData.ts
 
 # What "undo" puts back. Players aren't included, so nobody who joined is lost.
 UNDO_FIELDS = ("phase", "locked", "buzzed", "list_team", "list_tried", "list_found")
@@ -287,7 +287,7 @@ class Room(BaseModel):
         self.undo_state = None
 
     def _show_red_card(self, card: Any) -> None:
-        if card is not None and (not isinstance(card, str) or card not in RED_CARDS):
+        if card is not None and (not isinstance(card, str) or not RED_CARD.fullmatch(card)):
             raise RoomError("Unknown Red Card.")
         self.red_card = card
 

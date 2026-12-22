@@ -18,6 +18,16 @@ The A3T FastAPI backend exposes endpoints for multiplayer game sessions, questio
 - `POST /api/games/{game_id}/end`: End game and summarize winners.
 - `WS /ws/games/{game_id}`: Real-time WebSocket connection for game state broadcasts.
 
+### Rooms: phones and a TV (`/api/rooms`)
+- `GET /api/rooms/decks`: The built-in decks.
+- `POST /api/rooms`: Set up a game. Body `{"deck_id", "teams": [names]}`; returns `code` and `hostKey`.
+- `GET /api/rooms/{code}`: Team names, for the join page.
+- `POST /api/rooms/{code}/players`: Join. Body `{"name", "team_id"}`; returns `playerKey`.
+- `WS /ws/rooms/{code}`: One per screen. The first message is `{"type": "hello", "role": "host" | "tv" | "player", "key"}`.
+  The server then sends `{"type": "room", "room": {...}}` after every change, holding only what that
+  screen may show. Messages from screens: `action` (host), `buzz`, `guess`, `team` (players), `ping`.
+  Closes with 4404 if the game isn't found and 4403 if the key is wrong.
+
 ### AI Generation & Analysis (`/api/generate`, `/api/analyze`)
 - `POST /api/generate/single`: Generate single trivia questions via Claude.
 - `POST /api/generate/chain`: Generate a linked trivia chain where each question picks up the last answer (3 questions by default).

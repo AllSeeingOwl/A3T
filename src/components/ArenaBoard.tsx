@@ -3,7 +3,8 @@ import { useGameStore } from '../hooks/useGameStore';
 import { useShallow } from 'zustand/react/shallow';
 import { ChainCard, QuestionStep, Category } from '../types/game';
 import { CATEGORY_STYLES, DEFAULT_CATEGORY_STYLE } from '../utils/categoryStyles';
-import { previousQuestion, splitLink } from '../utils/answerLink';
+import { previousQuestion } from '../utils/answerLink';
+import { LinkedText } from './LinkedText';
 import { Loader2, Eye } from 'lucide-react';
 
 
@@ -13,18 +14,6 @@ import { Loader2, Eye } from 'lucide-react';
 // Helper to map categories to accessible colors for the question cards
 const getCategoryStyles = (category: Category) => {
   return CATEGORY_STYLES[category] || DEFAULT_CATEGORY_STYLE;
-};
-
-// Text with the word that links two questions lit up.
-const LinkedText: React.FC<{ text: string; link?: string }> = ({ text, link }) => {
-  const [before, lit, after] = splitLink(text, link);
-  return (
-    <>
-      {before}
-      {lit && <mark className="bg-transparent text-arena-gold underline decoration-2 underline-offset-4">{lit}</mark>}
-      {after}
-    </>
-  );
 };
 
 // ⚡ Bolt Optimization: Extract fast-changing state into isolated components.

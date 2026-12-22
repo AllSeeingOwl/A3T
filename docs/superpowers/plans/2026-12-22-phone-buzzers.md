@@ -36,10 +36,10 @@ Produces `load_decks() -> dict[str, dict]`, `Room.create(deck_id, team_names)`,
 `room.buzz(player_id) -> bool`, `room.move_team(player_id, team_id)`, `room.guess(player_id, value)`,
 `room.view(role, player_id=None, connected=()) -> dict`, and `RoomError`.
 Phases: `lobby, ready, question, open, buzzed, revealed, list, list_revealed, tie_guess, finished`.
-- [ ] Failing tests: early buzz ignored; first buzz wins; wrong locks the team and reopens; all
+- [x] Failing tests: early buzz ignored; first buzz wins; wrong locks the team and reopens; all
   missed reveals; list rotation and missing-items steal; undo; tie-break and equal distance; every
   phase's TV and player view lacks the answer until revealed; the Review Focus lines above.
-- [ ] Implement, run `pytest tests/test_room_game.py`, commit.
+- [x] Implement, run `pytest tests/test_room_game.py`, commit.
 
 ### Task 2: Connections
 Files: create `src/rooms/hub.py`, `src/routers/rooms.py`; modify `api/app.py`, `requirements.txt`;
@@ -48,27 +48,27 @@ Produces `GET /api/rooms/decks`, `POST /api/rooms`, `GET /api/rooms/{code}`,
 `POST /api/rooms/{code}/players`, `WS /ws/rooms/{code}` (first message `hello` with role and key).
 Each connection has its own writer that always sends the newest snapshot, so one slow phone can't
 delay or reorder the rest.
-- [ ] Failing tests: full flow over sockets; wrong key refused; player can't send host actions;
+- [x] Failing tests: full flow over sockets; wrong key refused; player can't send host actions;
   reconnect keeps the buzz; oversized message closes; repeated wrong codes give 429; unknown room.
-- [ ] Implement, run, commit.
+- [x] Implement, run, commit.
 
 ### Task 3: Surviving a restart
 Files: create `src/rooms/store.py`, `alembic/versions/004_rooms_table.py`; modify `api/models.py`,
 `src/rooms/hub.py`; test `tests/test_room_store.py`.
 Produces `save_room(room)`, `load_room(code) -> Room | None`, `delete_old_rooms()`.
-- [ ] Failing tests: saved room comes back the same; expired room doesn't; database down is survived.
-- [ ] Implement, run the migration against Postgres if available, commit.
+- [x] Failing tests: saved room comes back the same; expired room doesn't; database down is survived.
+- [x] Implement, run the migration against Postgres if available, commit.
 
 ### Task 4: Screens
 Files: create `src/phones/{types,api,useRoom,PhonesApp,StartScreen,HostScreen,TvScreen,PlayerScreen}`
 and `src/phones/phones.test.tsx`; modify `src/App.tsx`, `src/components/LobbyHub.tsx`,
 `index.html` (allow the server's address), `src/vite-env.d.ts`, `package.json`.
 Addresses: `?play`, `?host=CODE`, `?tv=CODE`, `?join=CODE`.
-- [ ] Failing tests: buzzer label and disabled state per phase; host sees the answer; TV shows it only
+- [x] Failing tests: buzzer label and disabled state per phase; host sees the answer; TV shows it only
   once revealed; address picks the screen; expired room message.
-- [ ] Implement, run vitest, lint, typecheck and build, commit.
+- [x] Implement, run vitest, lint, typecheck and build, commit.
 
 ### Task 5: Prove it and document it
-- [ ] Browser run: TV, host and three phones play a full deck, one phone reloads mid-question, server
+- [x] Browser run: TV, host and three phones play a full deck, one phone reloads mid-question, server
   restarts mid-game. Look at screenshots of each screen.
-- [ ] Update `README.md`, `docs/API.md` and `docs/Rules-Reference.md`. Run every suite. Commit, push.
+- [x] Update `README.md`, `docs/API.md` and `docs/Rules-Reference.md`. Run every suite. Commit, push.

@@ -2,7 +2,8 @@ import React, { useState, useRef, useEffect, memo } from 'react';
 import { useGameStore } from '../hooks/useGameStore';
 import { useShallow } from 'zustand/react/shallow';
 import { sanitizeHTML } from '../utils/sanitize';
-import { CheckCircle2, Circle, QrCode } from 'lucide-react';
+import { CheckCircle2, Circle, QrCode, Smartphone } from 'lucide-react';
+import { wakeServer } from '../phones/api';
 import { Deck } from '../types/game';
 import { QRScannerModal } from './QRScannerModal';
 
@@ -130,6 +131,9 @@ export const LobbyHub: React.FC = () => {
     // delay when clicking "Start Match", ensuring an instantaneous transition.
     import('./ArenaBoard').catch(() => {}); // Suppress unhandled rejections if fetch fails
 
+    // The free game server sleeps when idle, so start waking it before it's needed.
+    void wakeServer();
+
     // Handle URL ?scan= parameter for physical QR scanning
     const urlParams = new URLSearchParams(window.location.search);
     const scanId = urlParams.get('scan');
@@ -220,6 +224,14 @@ export const LobbyHub: React.FC = () => {
       <h1 className={`${titleTheme.font} ${titleTheme.color} ${titleTheme.size} mb-12 text-center drop-shadow-lg transition-colors`}>
         Always A (Trivial) Triple Threat
       </h1>
+
+      <a
+        href="?play"
+        className="mb-10 flex items-center gap-3 bg-arena-gold text-arena-slate px-8 py-3 rounded-full font-display uppercase tracking-wider text-xl transition-all hover:scale-105 focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
+      >
+        <Smartphone className="w-6 h-6" aria-hidden="true" />
+        Play with phones and a TV
+      </a>
 
       <form onSubmit={handleStart} className="w-full flex flex-col items-center">
         <div className="flex w-full max-w-4xl gap-8 mb-12">
