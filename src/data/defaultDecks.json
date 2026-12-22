@@ -3,43 +3,50 @@
     "_comment": "NOTE: This file contains seed data (default decks) for local development and testing of the digital game board interface. For the complete production question database, please refer to the CSV file located at `data/questions.csv`. The application includes utilities (`src/hooks/useQuestionDatabase.ts`) to parse and load the full CSV data.",
     "deckId": "uk-invasion-01",
     "deckName": "The UK Crossover Special",
-    "deckDescription": "Classic British animations, legendary UK-developed gaming hits, and World of Sport wrestling heroes.",
+    "deckDescription": "Classic British animation, a legendary Scottish-made game, and a British wrestling great.",
     "cards": [
       {
         "cardId": "uk-chain-001",
         "parentTheme": "Baker Street and Beyond",
-        "bridgeLinkExplanation": "Links a 1980s cartoon hamster living in Baker Street to the voice work of Sir David Jason, bridging to Scotland's DMA Design and finishing with the biggest World of Sport legend.",
+        "bridgeLinkExplanation": "Danger Mouse > danger. Grand Theft Auto > autobiography.",
         "questions": [
           {
             "step": 0,
             "category": "Animation",
-            "questionText": "Who is Danger Mouse's cowardly, spectacle-wearing hamster sidekick who famously lives with him in a red pillar box on London's Baker Street?",
-            "answer": "Penfold",
+            "questionText": "Which animated 1980s secret agent lives in a red pillar box on Baker Street with his hamster sidekick Penfold?",
+            "answer": "Danger Mouse",
             "acceptedVariants": [
-              "Ernest Penfold"
+              "DM"
             ],
-            "points": 1
+            "points": 1,
+            "source": "https://en.wikipedia.org/wiki/Danger_Mouse_(1981_TV_series)"
           },
           {
             "step": 1,
             "category": "Video Games",
-            "questionText": "Penfold is voiced by David Jason in the 1981 series, who also voiced Toad in The Wind in the Willows. Toad's reckless love of driving links us to what classic 1997 UK-developed action game by Dundee's DMA Design, where players hijack cars and run missions?",
+            "questionText": "Which 1997 video game by Dundee's DMA Design puts you in danger from the police for stealing cars?",
             "answer": "Grand Theft Auto",
             "acceptedVariants": [
               "GTA",
               "Grand Theft Auto 1"
             ],
-            "points": 1
+            "points": 1,
+            "link": "danger",
+            "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(video_game)"
           },
           {
             "step": 2,
             "category": "Pro Wrestling",
-            "questionText": "DMA Design later became Rockstar North, based in Edinburgh. Just down the motorway in northern England, which legendary British professional wrestler, known for his signature blue-and-red singlet and 'easy, easy' chant, dominated ITV's World of Sport?",
-            "answer": "Big Daddy",
+            "questionText": "Which Blackpool-trained WWE wrestler called his 2005 autobiography Walking a Golden Mile?",
+            "answer": "William Regal",
             "acceptedVariants": [
-              "Shirley Crabtree"
+              "Steven Regal",
+              "Lord Steven Regal",
+              "Darren Matthews"
             ],
-            "points": 1
+            "points": 1,
+            "link": "auto",
+            "source": "https://en.wikipedia.org/wiki/William_Regal"
           }
         ],
         "listQuestion": {
@@ -63,12 +70,12 @@
   {
     "deckId": "robots-and-rebel-01",
     "deckName": "Sparks & Sledgehammers",
-    "deckDescription": "Global mechanical titans, tactical gameplay systems, and high-impact weapons of choice.",
+    "deckDescription": "Mechanical titans, giant robots, and WWE at its most hardcore.",
     "cards": [
       {
         "cardId": "mech-chain-001",
         "parentTheme": "A Taste of Iron",
-        "bridgeLinkExplanation": "Bridges from an iconic metallic giant to a game featuring a literal iron fortress, leading to a legendary superstar who wields an iron sledgehammer.",
+        "bridgeLinkExplanation": "The Iron Giant > giant. Armored Core > Hardcore.",
         "questions": [
           {
             "step": 0,
@@ -78,28 +85,235 @@
             "acceptedVariants": [
               "Iron Giant"
             ],
-            "points": 1
+            "points": 1,
+            "source": "https://en.wikipedia.org/wiki/The_Iron_Giant"
           },
           {
             "step": 1,
             "category": "Video Games",
-            "questionText": "The Iron Giant was voiced by Vin Diesel. Which tactical 1990s real-time computer strategy game series from Westwood Studios tasks players with commanding the Global Defense Initiative against the Brotherhood of Nod?",
-            "answer": "Command & Conquer",
-            "acceptedVariants": [
-              "C&C",
-              "Command and Conquer"
-            ],
-            "points": 1
+            "questionText": "Which video game series by FromSoftware has you build and pilot giant robots known as ACs?",
+            "answer": "Armored Core",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "giant",
+            "source": "https://en.wikipedia.org/wiki/Armored_Core"
           },
           {
             "step": 2,
             "category": "Pro Wrestling",
-            "questionText": "Westwood's Command & Conquer franchise features a faction known as NOD. If you reverse the spelling to DON, we reach 'The King of Kings', Triple H. What is the real, legal first and last name of this legendary WWE superstar?",
-            "answer": "Paul Levesque",
+            "questionText": "Who became the first WWF Hardcore Champion in November 1998?",
+            "answer": "Mankind",
             "acceptedVariants": [
-              "Paul Michael Levesque"
+              "Mick Foley"
             ],
-            "points": 1
+            "points": 1,
+            "link": "core",
+            "source": "https://en.wikipedia.org/wiki/WWE_Hardcore_Championship"
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      }
+    ]
+  },
+  {
+    "deckId": "unbroken-chain-01",
+    "deckName": "The Unbroken Chain",
+    "deckDescription": "Twelve questions, one chain. Every answer is hidden in the next question.",
+    "cards": [
+      {
+        "cardId": "unbroken-001",
+        "parentTheme": "Kings and Jaguars",
+        "bridgeLinkExplanation": "The Lion King > King. A jaguar > Jaguar Yokota.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Animation",
+            "questionText": "Which 1994 Disney animated film features the song Hakuna Matata?",
+            "answer": "The Lion King",
+            "acceptedVariants": [],
+            "points": 1,
+            "source": "https://en.wikipedia.org/wiki/Hakuna_Matata_(song)"
+          },
+          {
+            "step": 1,
+            "category": "Video Games",
+            "questionText": "In the Tekken video games, the wrestler King wears a mask of which animal?",
+            "answer": "A jaguar",
+            "acceptedVariants": [
+              "Jaguar"
+            ],
+            "points": 1,
+            "link": "King",
+            "source": "https://en.wikipedia.org/wiki/King_(Tekken)"
+          },
+          {
+            "step": 2,
+            "category": "Pro Wrestling",
+            "questionText": "Women's wrestling great Jaguar Yokota comes from which country?",
+            "answer": "Japan",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "jaguar",
+            "source": "https://en.wikipedia.org/wiki/Jaguar_Yokota"
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      },
+      {
+        "cardId": "unbroken-002",
+        "parentTheme": "Off the Leash",
+        "bridgeLinkExplanation": "Japan > Japanese. Studio Ghibli > studio. Naughty Dog > Junkyard Dog.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Animation",
+            "questionText": "Which Japanese studio made the animated films My Neighbor Totoro and Spirited Away?",
+            "answer": "Studio Ghibli",
+            "acceptedVariants": [
+              "Ghibli"
+            ],
+            "points": 1,
+            "link": "Japan",
+            "source": "https://en.wikipedia.org/wiki/Studio_Ghibli"
+          },
+          {
+            "step": 1,
+            "category": "Video Games",
+            "questionText": "Which studio created the 1996 video game Crash Bandicoot?",
+            "answer": "Naughty Dog",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "studio",
+            "source": "https://en.wikipedia.org/wiki/Crash_Bandicoot_(video_game)"
+          },
+          {
+            "step": 2,
+            "category": "Pro Wrestling",
+            "questionText": "WWE Hall of Famer Junkyard Dog came to the ring with what attached to his collar?",
+            "answer": "A chain",
+            "acceptedVariants": [
+              "Chain"
+            ],
+            "points": 1,
+            "link": "dog",
+            "source": "https://en.wikipedia.org/wiki/Junkyard_Dog"
+          }
+        ],
+        "listQuestion": {
+          "enabled": true,
+          "listCategory": "Video Games",
+          "promptText": "Name the four ghosts from the original 1980 Pac-Man arcade game.",
+          "correctItems": [
+            "Blinky",
+            "Pinky",
+            "Inky",
+            "Clyde"
+          ],
+          "requiredToPass": 4,
+          "points": 3
+        }
+      },
+      {
+        "cardId": "unbroken-003",
+        "parentTheme": "War and Walkers",
+        "bridgeLinkExplanation": "A chain > chained. God of War > Star Wars. Skywalker > walks.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Video Games",
+            "questionText": "In which video game series does Kratos fight with blades chained to his arms?",
+            "answer": "God of War",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "chain",
+            "source": "https://en.wikipedia.org/wiki/Kratos_(God_of_War)"
+          },
+          {
+            "step": 1,
+            "category": "Animation",
+            "questionText": "In the animated series Star Wars: The Clone Wars, which Jedi trains Ahsoka Tano?",
+            "answer": "Anakin Skywalker",
+            "acceptedVariants": [
+              "Anakin",
+              "Darth Vader"
+            ],
+            "points": 1,
+            "link": "war",
+            "source": "https://en.wikipedia.org/wiki/Ahsoka_Tano"
+          },
+          {
+            "step": 2,
+            "category": "Pro Wrestling",
+            "questionText": "Which WWE legend walks along the top rope in his move Old School?",
+            "answer": "The Undertaker",
+            "acceptedVariants": [
+              "Undertaker"
+            ],
+            "points": 1,
+            "link": "walk",
+            "source": "https://en.wikipedia.org/wiki/The_Undertaker"
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      },
+      {
+        "cardId": "unbroken-004",
+        "parentTheme": "Under the Sea, Back in Time",
+        "bridgeLinkExplanation": "The Undertaker > underwater. Rapture > raptor. Dinobot > Dino Bravo.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Video Games",
+            "questionText": "Which underwater city is the setting for the 2007 video game BioShock?",
+            "answer": "Rapture",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "under",
+            "source": "https://en.wikipedia.org/wiki/BioShock"
+          },
+          {
+            "step": 1,
+            "category": "Animation",
+            "questionText": "In the animated series Beast Wars: Transformers, which character turns into a velociraptor?",
+            "answer": "Dinobot",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "raptor",
+            "linkFrom": "Rapture",
+            "source": "https://en.wikipedia.org/wiki/Dinobot_(Beast_Wars)"
+          },
+          {
+            "step": 2,
+            "category": "Pro Wrestling",
+            "questionText": "At the 1988 Royal Rumble, Dino Bravo claimed a world record in which lift?",
+            "answer": "The bench press",
+            "acceptedVariants": [
+              "Bench press"
+            ],
+            "points": 1,
+            "link": "dino",
+            "source": "https://en.wikipedia.org/wiki/Dino_Bravo"
           }
         ],
         "listQuestion": {

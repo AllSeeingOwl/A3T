@@ -6,7 +6,7 @@
 comics, and pro wrestling. A host runs the game with this browser-based companion while teams answer
 questions and compete for points.
 
-The twist is that the questions connect: an answer in one area leads into the next question, linking
+The twist is that the questions connect: each answer, or a word from it, turns up in the next question, linking
 all three topics into a chain. If a team gets a question wrong, another team can try to steal the point.
 It's designed to make trivia feel like one connected game rather than a list of unrelated questions.
 
@@ -41,7 +41,7 @@ The server exposes 8 primary MCP tools:
 5. **`generate_draft`**: Scaffold a new question template given a topic/theme, category, and difficulty tier.
 6. **`list_themes`**: Retrieve all available themes and sub-themes from the Theme Encyclopedia.
 7. **`find_questions_by_domain`**: Filter questions by core domain (`Animation`, `Video Games`, `Pro Wrestling`).
-8. **`validate_chain`**: Validate a 3-question sequence for link integrity, category flow, and safety compliance.
+8. **`validate_chain`**: Validate three or more questions, up to a whole deck, for answer links, category flow, and safety compliance.
 
 ---
 
@@ -56,7 +56,7 @@ Every question and chain is validated against the 9 Safety Rules:
 - **CHECK 5 (Subjectivity Ban):** Disallows opinion words unless tied to objective metrics (e.g., Metacritic score).
 - **CHECK 6 (List Question Protocol):** Enforces 3-5 items ("Goldilocks range"), closed loop pools, and explicit quantity tags.
 - **CHECK 7 (Specifics Trap):** Prevents singular trap phrasing when multiple answers exist.
-- **CHECK 8 (Bridge or Bench Rule):** Validates link connection integrity between adjacent questions in a chain.
+- **CHECK 8 (Bridge or Bench Rule):** Checks that each question contains the last answer, a word from it, or a word that sounds like it.
 - **CHECK 9 (Deck Balance Rule):** Ensures standard decks maintain category balance (~33% per pillar, no single pillar > 50%).
 
 ---

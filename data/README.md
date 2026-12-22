@@ -25,7 +25,7 @@ The CSV file must adhere to the following schema:
 | **Question Type** | **Yes** | Either `Standard` or `List Question`. |
 | **Question** | **Yes** | The trivia question text. |
 | **Answer** | **Yes** | The correct answer. For list questions, format as a comma-separated list or natural sentence (e.g., "Blinky, Pinky, Inky, and Clyde"). |
-| **The Link** | Optional | The explanation of how this question links to the previous or next one. |
+| **The Link** | Optional | The word in this question that picks up the last answer (e.g., `Giant`). For a sound-alike, write `word here = word in the last answer` (e.g., `raptor = Rapture`). Blank for a deck's first question and for list questions. |
 | **Notes / Hidden Chain** | Optional | Additional context, host notes, or the hidden meta-theme connection. |
 | **Connection Type** | Optional | The type of link (e.g., "Narrative", "Meta"). |
 | **Franchise / IP** | Optional | The specific franchise the question is about (e.g., "Pokémon", "WWE"). |

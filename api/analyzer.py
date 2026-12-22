@@ -176,7 +176,7 @@ def validate_question_chain(
     links: Optional[List[str]] = None
 ) -> Dict[str, Any]:
     """
-    Verify whether 3-5 linked questions form a valid A3T chain using Claude AI.
+    Verify whether three or more linked questions form a valid A3T chain using Claude AI.
     """
     if links is None:
         links = []
@@ -209,6 +209,6 @@ def validate_question_chain(
             "chain_valid": len(questions) >= 3,
             "link_strengths": [0.80] * max(1, len(questions) - 1),
             "overall_chain_quality": 0.80 if len(questions) >= 3 else 0.50,
-            "issues": [] if len(questions) >= 3 else ["Chain length should be 3 to 5 questions."],
-            "suggestions": ["Ensure consecutive questions have explicit links."]
+            "issues": [] if len(questions) >= 3 else ["A chain needs at least 3 questions."],
+            "suggestions": ["Check that each question contains a word from the last answer."]
         }

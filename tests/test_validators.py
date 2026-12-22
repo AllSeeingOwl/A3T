@@ -8,7 +8,6 @@ from src.validators import (
     check_5_subjectivity_ban,
     check_6_list_question_protocol,
     check_7_specifics_trap,
-    check_8_bridge_or_bench,
     check_9_deck_balance,
     validate_question,
     check_duplicates,
@@ -17,7 +16,9 @@ from src.validators import (
     generate_draft,
     list_themes,
     find_questions_by_domain,
-    validate_chain
+    validate_chain,
+    parse_link,
+    check_answer_link
 )
 
 # ---------------------------------------------------------------------------
@@ -161,16 +162,6 @@ def test_check_7_specifics_trap():
     assert passed
 
 
-def test_check_8_bridge_or_bench():
-    # Empty link
-    passed, msg, _ = check_8_bridge_or_bench("")
-    assert not passed
-
-    # Valid link
-    passed, _, _ = check_8_bridge_or_bench("Both characters appeared in the 1998 crossover game.")
-    assert passed
-
-
 def test_check_9_deck_balance():
     # Imbalanced deck (> 50% single category)
     deck_imbalanced = [
@@ -259,36 +250,76 @@ def test_find_questions_by_domain_function():
     assert res["data"]["count"] == 1
 
 
-def test_validate_chain_function():
-    valid_chain = [
-        {
-            "Sequence / Q#": "Q1",
-            "Category / Domain": "Video Games",
-            "Difficulty": "Casual (Level 1)",
-            "Question Type": "Standard",
-            "Question": "In the video game series Super Mario, what color are Mario's suspenders?",
-            "Answer": "Blue",
-            "The Link": "Mario debuted in video games before featuring in animated shows."
-        },
-        {
-            "Sequence / Q#": "Q2",
-            "Category / Domain": "Animation",
-            "Difficulty": "Fan (Level 2)",
-            "Question Type": "Standard",
-            "Question": "In the animated show The Super Mario Bros. Super Show!, which wrestler played Mario live-action?",
-            "Answer": "Captain Lou Albano",
-            "The Link": "Lou Albano was a famous pro wrestler in the 1980s."
-        },
-        {
-            "Sequence / Q#": "Q3",
-            "Category / Domain": "Pro Wrestling",
-            "Difficulty": "Fan (Level 2)",
-            "Question Type": "Standard",
-            "Question": "Which WWE tag team did Captain Lou Albano manage to the tag team championship in 1984?",
-            "Answer": "The U.S. Express",
-            "The Link": "Connects back to the 1980s wrestling era."
-        }
-    ]
-    res = validate_chain(valid_chain)
-    assert res["success"] is True
-    assert len(res["violations"]) == 0
+def _chain(*rows):
+    cats = ["Video Games", "Animation", "Pro Wrestling"]
+    return [{
+        "Sequence / Q#": f"Q{i + 1}",
+        "Category / Domain": cats[i % 3],
+        "Difficulty": "Fan (Level 2)",
+        "Question Type": "Standard",
+        "Question": q,
+        "Answer": a,
+        "The Link": link,
+    } for i, (q, a, link) in enumerate(rows)]
+
+
+GOOD_CHAIN = [
+    ("In the video game series Super Mario, what color are Mario's overalls?", "Forest blue", ""),
+    ("In the animated film Forrest Tales, who is the hero?", "Captain Kangaroo", "Forrest = Forest"),
+    ("Which WWE wrestler was known as captain of the ring?", "Captain Lou Albano", "captain"),
+    ("In the video game Lou's Revenge, who is the villain?", "Bowser", "lou"),
+]
+
+
+def test_parse_link():
+    assert parse_link("dove") == ("dove", "dove")
+    assert parse_link(" Forrest = Forest ") == ("Forrest", "Forest")
+    assert parse_link("") == ("", "")
+
+
+def test_check_answer_link():
+    q = {"Question": "Who played Forrest Gump?", "The Link": "Forrest = Forest"}
+    assert check_answer_link(q, "Sherwood Forest")[0]
+    assert not check_answer_link(q, "Sherwood")[0]
+    assert not check_answer_link({"Question": "Who?", "The Link": "Forrest"}, "Forrest")[0]
+    assert not check_answer_link({"Question": "Is it on?", "The Link": "on"}, "Bacon")[0]
+    # On its own, a question is only checked against its own text.
+    assert check_answer_link(q)[0]
+
+
+def test_validate_chain_accepts_a_whole_deck():
+    res = validate_chain(_chain(*GOOD_CHAIN))
+    assert res["success"] is True, res["violations"]
+    assert res["data"]["chain_length"] == 4
+
+
+def test_validate_chain_flags_a_broken_link():
+    rows = list(GOOD_CHAIN)
+    rows[2] = (rows[2][0], rows[2][1], "Both are about captains.")
+    res = validate_chain(_chain(*rows))
+    assert res["success"] is False
+    assert any("Q2->Q3" in v for v in res["violations"])
+
+
+def test_validate_chain_flags_a_missing_link():
+    rows = list(GOOD_CHAIN)
+    rows[1] = (rows[1][0], rows[1][1], "")
+    assert any("Q1->Q2" in v for v in validate_chain(_chain(*rows))["violations"])
+
+
+def test_validate_chain_looks_past_a_list_question():
+    chain = _chain(*GOOD_CHAIN)
+    chain.insert(2, {
+        "Category / Domain": "Video Games", "Difficulty": "Casual (Level 1)",
+        "Question Type": "List Question",
+        "Question": "Name the four ghosts from the 1980 video game Pac-Man.",
+        "Answer": "Blinky, Pinky, Inky, and Clyde", "The Link": "",
+    })
+    for i, q in enumerate(chain):
+        q["Sequence / Q#"] = f"Q{i + 1}"
+    res = validate_chain(chain)
+    assert res["success"] is True, res["violations"]
+
+
+def test_validate_chain_needs_three_questions():
+    assert validate_chain(_chain(*GOOD_CHAIN[:2]))["success"] is False

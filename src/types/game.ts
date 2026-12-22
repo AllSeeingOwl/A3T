@@ -9,6 +9,9 @@ export interface Question {
   answer: string;
   acceptedVariants: string[];
   points: number;
+  link?: string; // the word in this question that picks up the last answer
+  linkFrom?: string; // that word in the last answer, if it only sounds like the link
+  source?: string; // where the answer was checked
 }
 
 export interface ListQuestion {

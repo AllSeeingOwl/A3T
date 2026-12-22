@@ -6,6 +6,7 @@ import unittest
 from scripts.validate_questions_pr import (
     parse_csv_diff,
     validate_question,
+    validate_link_integrity,
     analyze_difficulty_balance,
     load_config
 )
@@ -57,6 +58,13 @@ Deck / Theme,Sequence / Q#,Category / Domain,Difficulty,Question Type,Question,A
         }
         res = validate_question(q_valid, self.config)
         self.assertGreaterEqual(res["passed_checks"], 8)
+
+    def test_link_integrity_per_row(self):
+        row = {"Sequence / Q#": "Q2", "Question": "Dover's cliffs are what colour?", "The Link": "Dove"}
+        self.assertTrue(validate_link_integrity(row))
+        self.assertFalse(validate_link_integrity({**row, "The Link": "Both involve birds."}))
+        self.assertTrue(validate_link_integrity({**row, "Sequence / Q#": "Q1", "The Link": ""}))
+        self.assertTrue(validate_link_integrity({**row, "Question Type": "List Question", "The Link": ""}))
 
     def test_analyze_difficulty_balance(self):
         questions = [

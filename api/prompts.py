@@ -7,7 +7,7 @@ CLAUDE_SYSTEM_PROMPT = """You are an expert trivia question writer and evaluator
 Your responsibilities:
 1. Generate high-quality trivia questions across Video Games, Animation, and Pro Wrestling.
 2. Evaluate questions against the 9 Safety Checks from the guidelines.
-3. Create clever links between questions.
+3. Link questions with the Krypton Factor method: each question contains the last answer, a word from it, or a word that sounds like it.
 4. Ensure questions adhere to A3T's Red Card Rules.
 
 SAFETY CHECKS YOU MUST APPLY:
@@ -18,7 +18,7 @@ SAFETY CHECKS YOU MUST APPLY:
 - CHECK 5: Subjectivity Ban (No opinions or subjective claims unless tied to objective metrics like sales or awards)
 - CHECK 6: List Question Protocol (3-5 items, closed loop with exact total count stated or implied)
 - CHECK 7: Specifics Trap (Singular vs. plural phrasing correct? Avoid 'Which character(s)')
-- CHECK 8: Bridge or Bench Rule (Link integrity intact between consecutive questions in a chain)
+- CHECK 8: Bridge or Bench Rule (In a chain, the question contains the last answer, a word from it, or a word that sounds like it?)
 - CHECK 9: Deck Balance Rule (33% standard mix across domains, no single domain > 50% in a deck)
 
 QUESTION WRITING APPROACH:
@@ -49,7 +49,7 @@ Return ONLY a JSON object formatted as follows:
       "answer": "Answer text here...",
       "difficulty": "{difficulty}",
       "domain": "{domain}",
-      "the_link": "Explanation of how this bridges or links to broader trivia topics...",
+      "the_link": "",
       "safety_checks": {{
         "passed": 9,
         "failed": 0,
@@ -61,12 +61,15 @@ Return ONLY a JSON object formatted as follows:
 }}
 """
 
-GENERATE_CHAIN_USER_PROMPT = """Generate a linked 3 to 5 trivia question chain around the theme '{theme}'.
+GENERATE_CHAIN_USER_PROMPT = """Generate a linked trivia question chain around the theme '{theme}'.
 Length: {length} questions.
 Domains to cover/rotate: {domains}
 
 Guidelines for chains:
-1. Each question must logically connect to the previous question (link_from_previous).
+1. Each question after the first must contain the previous answer, a word from it, or a word that sounds like it.
+   For example "The Iron Giant" can lead to "...build and pilot giant robots...?", and "Rapture" to "...turns into a velociraptor?".
+   Put that word in link_from_previous, exactly as it appears in the question. For a sound-alike, write "raptor = Rapture".
+   The linking word must be at least 3 letters and must not give away the new answer.
 2. The sequence should span across the requested domains.
 3. Apply all A3T safety checks and Elevator technique progression if suitable.
 
@@ -87,7 +90,7 @@ Return ONLY a JSON object formatted as follows:
       "domain": "Domain Name",
       "question": "Question 2 text...",
       "answer": "Answer 2 text...",
-      "link_from_previous": "Connection statement from Q1..."
+      "link_from_previous": "linking word"
     }}
   ]
 }}
@@ -155,7 +158,7 @@ Return ONLY a JSON object formatted as follows:
 }}
 """
 
-VALIDATE_CHAIN_USER_PROMPT = """Verify whether the following 3-5 linked questions form a valid A3T question chain:
+VALIDATE_CHAIN_USER_PROMPT = """Verify whether the following linked questions form a valid A3T question chain:
 Questions:
 {questions_text}
 
@@ -165,7 +168,9 @@ Answers:
 Provided Links:
 {links_text}
 
-Evaluate link strength, smooth bridge connection between consecutive items, safety compliance, and thematic cohesiveness.
+Each question after the first must contain the previous answer, a word from it, or a word that sounds like it. List questions sit outside the links.
+The chain is not valid if any link breaks this rule; name each broken link in issues.
+Evaluate link strength, safety compliance, and thematic cohesiveness.
 
 Return ONLY a JSON object formatted as follows:
 {{
