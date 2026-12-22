@@ -19,7 +19,10 @@
               "DM"
             ],
             "points": 1,
-            "source": "https://en.wikipedia.org/wiki/Danger_Mouse_(1981_TV_series)"
+            "sources": [
+              "https://en.wikipedia.org/wiki/Danger_Mouse_(1981_TV_series)",
+              "https://www.britishpuppetguild.com/tv-puppets/dangermouse"
+            ]
           },
           {
             "step": 1,
@@ -32,12 +35,15 @@
             ],
             "points": 1,
             "link": "danger",
-            "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(video_game)"
+            "sources": [
+              "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(video_game)",
+              "https://www.timeextension.com/news/2022/11/as-gta-turns-25-we-speak-to-the-people-who-made-it-happen"
+            ]
           },
           {
             "step": 2,
             "category": "Pro Wrestling",
-            "questionText": "Which Blackpool-trained WWE wrestler called his 2005 autobiography Walking a Golden Mile?",
+            "questionText": "Which British WWE wrestler called his autobiography Walking a Golden Mile?",
             "answer": "William Regal",
             "acceptedVariants": [
               "Steven Regal",
@@ -46,23 +52,29 @@
             ],
             "points": 1,
             "link": "auto",
-            "source": "https://en.wikipedia.org/wiki/William_Regal"
+            "sources": [
+              "https://en.wikipedia.org/wiki/William_Regal",
+              "https://www.simonandschuster.com/books/Walking-a-Golden-Mile/William-Regal/9781451604474"
+            ]
           }
         ],
         "listQuestion": {
           "enabled": true,
           "listCategory": "Video Games",
-          "promptText": "Name 4 of the 6 fictional cities that serve as locations across the main Grand Theft Auto video game series.",
+          "promptText": "Name 4 of the 5 fictional cities where the main Grand Theft Auto games from GTA III to GTA V are set.",
           "correctItems": [
             "Liberty City",
             "Vice City",
             "Los Santos",
             "San Fierro",
-            "Las Venturas",
-            "Carcer City"
+            "Las Venturas"
           ],
           "requiredToPass": 4,
-          "points": 3
+          "points": 3,
+          "sources": [
+            "https://en.wikipedia.org/wiki/Grand_Theft_Auto",
+            "https://www.sportskeeda.com/gta/gta-ranking-cities-game-worst-best"
+          ]
         }
       }
     ]
@@ -86,7 +98,10 @@
               "Iron Giant"
             ],
             "points": 1,
-            "source": "https://en.wikipedia.org/wiki/The_Iron_Giant"
+            "sources": [
+              "https://en.wikipedia.org/wiki/The_Iron_Giant",
+              "https://www.tcm.com/articles/148012/the-iron-giant"
+            ]
           },
           {
             "step": 1,
@@ -96,7 +111,10 @@
             "acceptedVariants": [],
             "points": 1,
             "link": "giant",
-            "source": "https://en.wikipedia.org/wiki/Armored_Core"
+            "sources": [
+              "https://en.wikipedia.org/wiki/Armored_Core",
+              "https://www.pcgamer.com/theres-no-other-mecha-game-quite-like-armored-core/"
+            ]
           },
           {
             "step": 2,
@@ -108,7 +126,10 @@
             ],
             "points": 1,
             "link": "core",
-            "source": "https://en.wikipedia.org/wiki/WWE_Hardcore_Championship"
+            "sources": [
+              "https://en.wikipedia.org/wiki/WWE_Hardcore_Championship",
+              "https://www.wwe.com/classics/hardcore-championship-history"
+            ]
           }
         ],
         "listQuestion": {
@@ -139,7 +160,10 @@
             "answer": "The Lion King",
             "acceptedVariants": [],
             "points": 1,
-            "source": "https://en.wikipedia.org/wiki/Hakuna_Matata_(song)"
+            "sources": [
+              "https://en.wikipedia.org/wiki/Hakuna_Matata_(song)",
+              "https://www.udiscovermusic.com/stories/hakuna-matata-the-lion-king-elton-john-tim-rice-feature/"
+            ]
           },
           {
             "step": 1,
@@ -151,7 +175,10 @@
             ],
             "points": 1,
             "link": "King",
-            "source": "https://en.wikipedia.org/wiki/King_(Tekken)"
+            "sources": [
+              "https://en.wikipedia.org/wiki/King_(Tekken)",
+              "https://www.fightersgeneration.com/characters2/king-tekken.html"
+            ]
           },
           {
             "step": 2,
@@ -161,7 +188,10 @@
             "acceptedVariants": [],
             "points": 1,
             "link": "jaguar",
-            "source": "https://en.wikipedia.org/wiki/Jaguar_Yokota"
+            "sources": [
+              "https://en.wikipedia.org/wiki/Jaguar_Yokota",
+              "https://www-diana.com/en/members/jaguar/"
+            ]
           }
         ],
         "listQuestion": {
@@ -188,7 +218,10 @@
             ],
             "points": 1,
             "link": "Japan",
-            "source": "https://en.wikipedia.org/wiki/Studio_Ghibli"
+            "sources": [
+              "https://en.wikipedia.org/wiki/Studio_Ghibli",
+              "https://mymodernmet.com/history-of-studio-ghibli/"
+            ]
           },
           {
             "step": 1,
@@ -198,7 +231,10 @@
             "acceptedVariants": [],
             "points": 1,
             "link": "studio",
-            "source": "https://en.wikipedia.org/wiki/Crash_Bandicoot_(video_game)"
+            "sources": [
+              "https://en.wikipedia.org/wiki/Crash_Bandicoot_(video_game)",
+              "https://www.rollingstone.com/culture/culture-news/crash-bandicoot-at-20-an-oral-history-127814/"
+            ]
           },
           {
             "step": 2,
@@ -210,7 +246,10 @@
             ],
             "points": 1,
             "link": "dog",
-            "source": "https://en.wikipedia.org/wiki/Junkyard_Dog"
+            "sources": [
+              "https://en.wikipedia.org/wiki/Junkyard_Dog",
+              "https://www.wwe.com/superstars/junkyarddog"
+            ]
           }
         ],
         "listQuestion": {
@@ -224,7 +263,11 @@
             "Clyde"
           ],
           "requiredToPass": 4,
-          "points": 3
+          "points": 3,
+          "sources": [
+            "https://en.wikipedia.org/wiki/Ghosts_(Pac-Man)",
+            "https://www.pbs.org/newshour/nation/8-things-didnt-know-pac-man"
+          ]
         }
       },
       {
@@ -240,7 +283,10 @@
             "acceptedVariants": [],
             "points": 1,
             "link": "chain",
-            "source": "https://en.wikipedia.org/wiki/Kratos_(God_of_War)"
+            "sources": [
+              "https://en.wikipedia.org/wiki/Kratos_(God_of_War)",
+              "https://www.gamesradar.com/100-best-weapons-video-games/"
+            ]
           },
           {
             "step": 1,
@@ -253,7 +299,10 @@
             ],
             "points": 1,
             "link": "war",
-            "source": "https://en.wikipedia.org/wiki/Ahsoka_Tano"
+            "sources": [
+              "https://en.wikipedia.org/wiki/Ahsoka_Tano",
+              "https://www.starwars.com/databank/ahsoka-tano"
+            ]
           },
           {
             "step": 2,
@@ -265,7 +314,10 @@
             ],
             "points": 1,
             "link": "walk",
-            "source": "https://en.wikipedia.org/wiki/The_Undertaker"
+            "sources": [
+              "https://en.wikipedia.org/wiki/The_Undertaker",
+              "https://www.wwe.com/article/undertaker-signature-moves-ranked"
+            ]
           }
         ],
         "listQuestion": {
@@ -290,7 +342,10 @@
             "acceptedVariants": [],
             "points": 1,
             "link": "under",
-            "source": "https://en.wikipedia.org/wiki/BioShock"
+            "sources": [
+              "https://en.wikipedia.org/wiki/BioShock",
+              "https://www.gamesradar.com/games/survival/no-mans-sky-player-creates-stunning-underwater-city-reminiscent-of-bioshocks-own-rapture-and-im-not-even-sure-this-is-the-same-game-anymore/"
+            ]
           },
           {
             "step": 1,
@@ -301,7 +356,10 @@
             "points": 1,
             "link": "raptor",
             "linkFrom": "Rapture",
-            "source": "https://en.wikipedia.org/wiki/Dinobot_(Beast_Wars)"
+            "sources": [
+              "https://en.wikipedia.org/wiki/Dinobot_(Beast_Wars)",
+              "https://www.tfarchive.com/toys/reviews/bw_dinobot.php"
+            ]
           },
           {
             "step": 2,
@@ -313,7 +371,10 @@
             ],
             "points": 1,
             "link": "dino",
-            "source": "https://en.wikipedia.org/wiki/Dino_Bravo"
+            "sources": [
+              "https://en.wikipedia.org/wiki/Dino_Bravo",
+              "https://www.wwe.com/shows/royalrumble/history/1988114/results"
+            ]
           }
         ],
         "listQuestion": {

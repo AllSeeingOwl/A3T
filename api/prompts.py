@@ -30,6 +30,7 @@ QUESTION WRITING APPROACH:
 - Apply "Time-Locking" for historically changing facts (e.g., "As of 2024...").
 - Ensure links connect naturally to the next question.
 - Include potential hidden themes for advanced play.
+- Only use facts you are sure of. You cannot look anything up, so every question is a draft: a person must check it on Wikipedia and then on a second, different site before it is used.
 - Maintain A3T's focus on connections between Video Games, Animation, and Pro Wrestling.
 
 Always return response strictly formatted as valid JSON when requested.
