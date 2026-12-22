@@ -1,6 +1,6 @@
 # Phones and TV: buzzer mode design
 
-**Status:** awaiting the owner's approval.
+**Status:** approved by the owner, 22 December 2026.
 
 **Intent.** Play A3T together without printed cards: the TV shows the game, the host runs it from
 their phone, and every other phone is a buzzer. A physical edition may still follow.
@@ -11,7 +11,7 @@ their phone, and every other phone is a buzzer. A physical edition may still fol
   device shows the game.
 - Teams race to buzz on **every** question. This mode doesn't use the turn order in the rules.
 
-Everything below is a proposal until the owner approves this document.
+Everything below was proposed in this document and approved with it.
 
 ## What each screen does
 
