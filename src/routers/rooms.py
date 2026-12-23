@@ -22,12 +22,29 @@ ws_router = APIRouter(tags=["websockets"])
 MAX_MESSAGE = 1000  # characters
 HELLO_WAIT = 10  # seconds
 SILENCE_LIMIT = 90  # seconds; screens ping every 20
+GOODBYE_WAIT = 5  # seconds for a screen to read why it was turned away
 NOT_FOUND = "That game wasn't found. It may have ended."
 
 # Close codes the website understands.
 CLOSE_NOT_FOUND = 4404
 CLOSE_REFUSED = 4403
 CLOSE_BAD_MESSAGE = 4400
+
+
+async def turn_away(websocket: WebSocket, reason: str, code: int) -> None:
+    """
+    Say why, then close. The hosting network can lose the close code, so the
+    reason goes as a message first and the screen gets a moment to hang up.
+    """
+    try:
+        await websocket.send_json({"type": "closed", "reason": reason})
+        await asyncio.wait_for(websocket.receive_text(), GOODBYE_WAIT)
+    except (WebSocketDisconnect, asyncio.TimeoutError, RuntimeError, KeyError):
+        pass
+    try:
+        await websocket.close(code)
+    except RuntimeError:
+        pass  # already closed
 
 
 class Limiter:
@@ -191,7 +208,7 @@ async def room_socket(websocket: WebSocket, code: str):
     except HTTPException:
         live = None
     if live is None:
-        await websocket.close(CLOSE_NOT_FOUND)
+        await turn_away(websocket, "not_found", CLOSE_NOT_FOUND)
         return
 
     screen = None
@@ -200,7 +217,7 @@ async def room_socket(websocket: WebSocket, code: str):
     try:
         screen = screen_from_hello(live, websocket, await read(websocket, HELLO_WAIT))
         if screen is None:
-            close_code = CLOSE_REFUSED
+            await turn_away(websocket, "refused", CLOSE_REFUSED)
             return
         live.add(screen)
         writer = asyncio.create_task(screen.write(live))

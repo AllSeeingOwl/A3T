@@ -98,6 +98,17 @@ describe('player', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('the game has ended');
   });
 
+  it('believes a message saying the game has gone, and stops trying', () => {
+    vi.useFakeTimers();
+    render(<PlayerScreen code="BCDF" />);
+    act(() => socket().onmessage?.({ data: JSON.stringify({ type: 'closed', reason: 'not_found' }) }));
+    expect(screen.getByRole('alert')).toHaveTextContent('the game has ended');
+    act(() => socket().onclose?.({ code: 1006 }));
+    act(() => { vi.advanceTimersByTime(60_000); });
+    expect(FakeSocket.all).toHaveLength(1);
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+  });
+
   it('goes back to the join form if its key is refused', () => {
     render(<PlayerScreen code="BCDF" />);
     act(() => socket().onclose?.({ code: 4403 }));
