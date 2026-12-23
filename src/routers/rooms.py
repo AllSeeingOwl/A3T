@@ -43,7 +43,7 @@ async def turn_away(websocket: WebSocket, reason: str, code: int) -> None:
         pass
     try:
         await websocket.close(code)
-    except RuntimeError:
+    except (RuntimeError, WebSocketDisconnect):
         pass  # already closed
 
 
@@ -238,5 +238,5 @@ async def room_socket(websocket: WebSocket, code: str):
             live.remove(screen)
         try:
             await websocket.close(close_code)
-        except RuntimeError:
+        except (RuntimeError, WebSocketDisconnect):
             pass  # already closed
