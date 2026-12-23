@@ -10,7 +10,7 @@ The twist is that the questions connect: each answer, or a word from it, turns u
 all three topics into a chain. If a team gets a question wrong, another team can try to steal the point.
 It's designed to make trivia feel like one connected game rather than a list of unrelated questions.
 
-[Open the A3T browser version](https://allseeingowl.github.io/A3T/).
+[Open the A3T browser version](https://a3t-web.onrender.com).
 
 ## 📱 Playing with phones and a TV
 
@@ -194,7 +194,7 @@ To run the Web UI locally:
 ## 🌐 Deployment
 
 - **Render Blueprint Deployment:** See the **[Render Deployment Guide](./docs/RENDER_DEPLOYMENT.md)** for deploying the full app (Frontend & Python API) to Render via `render.yaml`.
-- **GitHub Pages:** [https://allseeingowl.github.io/A3T/](https://allseeingowl.github.io/A3T/)
+- **Live game:** [https://a3t-web.onrender.com](https://a3t-web.onrender.com)
 
 ## Analytics & Admin Dashboard
 
