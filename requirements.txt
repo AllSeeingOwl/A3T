@@ -1,6 +1,7 @@
 # Core
 fastapi>=0.100.0
 uvicorn>=0.20.0
+websockets>=13.0  # uvicorn can't accept live connections without it
 python-dotenv>=1.0.0
 sentry-sdk[fastapi]>=2.75.0
 

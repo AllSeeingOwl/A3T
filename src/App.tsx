@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { useGameStore } from './hooks/useGameStore';
 import { RedCardModal } from './components/RedCardModal';
 import { RedCardGuide } from './components/RedCardGuide';
+import { screenFromAddress } from './phones/api';
 import { Loader2 } from 'lucide-react';
 
 // ⚡ Bolt Optimization: Implement route-level code splitting using React.lazy
@@ -10,9 +11,10 @@ import { Loader2 } from 'lucide-react';
 const LobbyHub = lazy(() => import('./components/LobbyHub').then(m => ({ default: m.LobbyHub })));
 const ArenaBoard = lazy(() => import('./components/ArenaBoard').then(m => ({ default: m.ArenaBoard })));
 const SummaryPodium = lazy(() => import('./components/SummaryPodium').then(m => ({ default: m.SummaryPodium })));
+const PhonesApp = lazy(() => import('./phones/PhonesApp').then(m => ({ default: m.PhonesApp })));
 const TiebreakerScreen = lazy(() => import('./components/TiebreakerScreen').then(m => ({ default: m.TiebreakerScreen })));
 
-export const App: React.FC = () => {
+const ClassicGame: React.FC = () => {
   // ⚡ Bolt Optimization: Subscribe only to currentScreen.
   // By delegating activeRedCard to the RedCardModal itself, we prevent the entire App
   // (and thus the heavy ArenaBoard) from re-rendering when a Red Card is issued or cleared.
@@ -47,5 +49,15 @@ export const App: React.FC = () => {
       {/* Global Red Card Guide Panel */}
       <RedCardGuide />
     </div>
+  );
+};
+
+export const App: React.FC = () => {
+  const screen = screenFromAddress(window.location.search);
+  if (!screen) return <ClassicGame />;
+  return (
+    <Suspense fallback={<div role="status" className="min-h-screen bg-arena-slate text-white p-8">Loading...</div>}>
+      <PhonesApp screen={screen} />
+    </Suspense>
   );
 };

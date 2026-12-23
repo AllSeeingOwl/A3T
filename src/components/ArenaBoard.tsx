@@ -3,7 +3,8 @@ import { useGameStore } from '../hooks/useGameStore';
 import { useShallow } from 'zustand/react/shallow';
 import { ChainCard, QuestionStep, Category } from '../types/game';
 import { CATEGORY_STYLES, DEFAULT_CATEGORY_STYLE } from '../utils/categoryStyles';
-import { previousQuestion, splitLink } from '../utils/answerLink';
+import { previousQuestion } from '../utils/answerLink';
+import { LinkedText } from './LinkedText';
 import { Loader2, Eye } from 'lucide-react';
 
 
@@ -13,18 +14,6 @@ import { Loader2, Eye } from 'lucide-react';
 // Helper to map categories to accessible colors for the question cards
 const getCategoryStyles = (category: Category) => {
   return CATEGORY_STYLES[category] || DEFAULT_CATEGORY_STYLE;
-};
-
-// Text with the word that links two questions lit up.
-const LinkedText: React.FC<{ text: string; link?: string }> = ({ text, link }) => {
-  const [before, lit, after] = splitLink(text, link);
-  return (
-    <>
-      {before}
-      {lit && <mark className="bg-transparent text-arena-gold underline decoration-2 underline-offset-4">{lit}</mark>}
-      {after}
-    </>
-  );
 };
 
 // ⚡ Bolt Optimization: Extract fast-changing state into isolated components.
@@ -280,29 +269,24 @@ export const ArenaBoard: React.FC = () => {
   const link = lastQuestion ? activeQuestion?.link : undefined;
   const chainsRemaining = selectedDeck ? selectedDeck.cards.length - currentCardIndex - 1 : 0;
 
+  const lastInChain = currentStepIndex === 2;
+  const bossBattleNext = lastInChain && !!activeCard?.listQuestion?.enabled;
 
+  // However a question ends, a chain's Boss Battle comes before the next chain.
+  const moveOn = useCallback(() => {
+    if (lastInChain && !bossBattleNext) nextCard();
+    else nextStep();
+  }, [lastInChain, bossBattleNext, nextCard, nextStep]);
 
   const handleCorrect = useCallback(() => {
     if (!activeQuestion) return;
     addScore(activeTeam, activeQuestion.points);
-    if (currentStepIndex === 2) {
-      if (activeCard?.listQuestion && activeCard.listQuestion.enabled) {
-        nextStep();
-      } else {
-        nextCard();
-      }
-    } else {
-      nextStep();
-    }
-  }, [addScore, activeTeam, activeQuestion, currentStepIndex, activeCard, nextStep, nextCard]);
+    moveOn();
+  }, [addScore, activeTeam, activeQuestion, moveOn]);
 
   const handleMissedOrNext = useCallback(() => {
     if (questionStage === 'REVEALED_ANSWER') {
-      if (currentStepIndex === 2) {
-        nextCard();
-      } else {
-        nextStep();
-      }
+      moveOn();
     } else if (questionStage === 'STEAL_WINDOW') {
       setTimerSeconds(0);
       setTimerActive(false);
@@ -313,42 +297,29 @@ export const ArenaBoard: React.FC = () => {
       setTimerSeconds(5);
       setTimerActive(true);
     }
-  }, [questionStage, currentStepIndex, nextCard, nextStep, setTimerSeconds, setTimerActive, setQuestionStage, switchTurn]);
+  }, [questionStage, moveOn, setTimerSeconds, setTimerActive, setQuestionStage, switchTurn]);
 
   const handleEasyCorrect = useCallback(() => {
     // Correct in easy mode means they get 0 points, then we move on.
-    if (currentStepIndex === 2) {
-      if (activeCard?.listQuestion && activeCard.listQuestion.enabled) {
-        nextStep();
-      } else {
-        nextCard();
-      }
-    } else {
-      nextStep();
-    }
-  }, [currentStepIndex, activeCard, nextStep, nextCard]);
+    moveOn();
+  }, [moveOn]);
 
   const handleEasyIncorrect = useCallback(() => {
     // Incorrect in easy mode means the *other* team gets full points, then we move on.
     const otherTeam = easyModeTeam === 'teamA' ? 'teamB' : 'teamA';
     if (!activeQuestion) return;
     addScore(otherTeam, activeQuestion.points);
-    if (currentStepIndex === 2) {
-      if (activeCard?.listQuestion && activeCard.listQuestion.enabled) {
-        nextStep();
-      } else {
-        nextCard();
-      }
-    } else {
-      nextStep();
-    }
-  }, [easyModeTeam, addScore, activeQuestion, currentStepIndex, activeCard, nextStep, nextCard]);
+    moveOn();
+  }, [easyModeTeam, addScore, activeQuestion, moveOn]);
 
   const getSecondaryButtonText = useCallback(() => {
-    if (questionStage === 'REVEALED_ANSWER') return currentStepIndex === 2 ? 'Next Chain' : 'Next Question';
+    if (questionStage === 'REVEALED_ANSWER') {
+      if (bossBattleNext) return 'Boss Battle';
+      return lastInChain ? 'Next Chain' : 'Next Question';
+    }
     if (questionStage === 'STEAL_WINDOW') return 'Steal Failed';
     return 'Missed / Steal';
-  }, [questionStage, currentStepIndex]);
+  }, [questionStage, bossBattleNext, lastInChain]);
 
   const handleEasyTrigger = useCallback(() => {
     if ('speechSynthesis' in window) {

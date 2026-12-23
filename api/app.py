@@ -9,6 +9,7 @@ from api.observability import init_sentry
 init_sentry()
 
 from src.routers.games import router as games_router, ws_router as games_ws_router
+from src.routers.rooms import router as rooms_router, ws_router as rooms_ws_router
 from api.routers.generate import router as generate_router
 from api.routers.analyze import analyze_router, validate_router
 from api.routers.analytics import router as analytics_router, ws_analytics_router
@@ -34,6 +35,8 @@ app.add_middleware(
 # Include routers
 app.include_router(games_router)
 app.include_router(games_ws_router)
+app.include_router(rooms_router)
+app.include_router(rooms_ws_router)
 app.include_router(generate_router)
 app.include_router(analyze_router)
 app.include_router(validate_router)

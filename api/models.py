@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime, timezone
-from sqlalchemy import Column, String, DateTime, ForeignKey, Integer, Boolean, JSON
+from sqlalchemy import Column, String, DateTime, ForeignKey, Float, Integer, Boolean, JSON
 from sqlalchemy.dialects.postgresql import UUID
 from api.db import Base
 
@@ -36,3 +36,12 @@ class AnswerDB(Base):
     is_correct = Column(Boolean, nullable=False)
     points = Column(Integer, default=0)
     submitted_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+class RoomDB(Base):
+    """A phones-and-TV game, saved so it survives a server restart (src/rooms/store.py)."""
+    __tablename__ = "rooms"
+
+    code = Column(String(8), primary_key=True)
+    created_at = Column(Float, nullable=False, index=True)  # seconds since 1970
+    state = Column(JSON, nullable=False)
