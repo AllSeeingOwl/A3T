@@ -40,6 +40,11 @@ export const useRoom = (code: string, role: RoomView['role'], key: string | null
           setAnswerEndsAt(next.answerMsLeft === null ? null : Date.now() + next.answerMsLeft);
           setStatus('live');
           setError(null);
+        } else if (message.type === 'closed') {
+          // Turned away: hang up and don't retry.
+          socketRef.current = null;
+          socket.close();
+          setStatus(message.reason === 'refused' ? 'refused' : 'not_found');
         } else if (message.type === 'error') {
           setError(message.message);
         }

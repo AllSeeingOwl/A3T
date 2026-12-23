@@ -25,6 +25,7 @@ def saved(monkeypatch):
     monkeypatch.setattr(store, "load_room", load)
     monkeypatch.setattr(store, "delete_old_rooms", lambda: None)
     hub.rooms.clear()
+    monkeypatch.setattr(rooms, "GOODBYE_WAIT", 0.05)
     rooms.wrong_codes.seen.clear()
     rooms.new_rooms.seen.clear()
     return rows
@@ -109,6 +110,11 @@ def test_only_the_host_can_run_the_game(client):
     for role, key in (("host", al), ("host", None), ("player", host_key), ("player", "é"), ("boss", al)):
         with client.websocket_connect(path) as ws:
             ws.send_json({"type": "hello", "role": role, "key": key})
+            assert ws.receive_json() == {"type": "closed", "reason": "refused"}
+            ws.close()
+        with client.websocket_connect(path) as ws:
+            ws.send_json({"type": "hello", "role": role, "key": key})
+            ws.receive_json()
             with pytest.raises(WebSocketDisconnect) as closed:
                 ws.receive_json()
             assert closed.value.code == rooms.CLOSE_REFUSED
@@ -159,6 +165,8 @@ def test_ping_gets_a_pong(client):
 
 def test_unknown_rooms_and_repeated_wrong_codes(client):
     with client.websocket_connect("/ws/rooms/ZZZZ") as ws:
+        # Render can drop the close code, so the reason is also sent as a message.
+        assert ws.receive_json() == {"type": "closed", "reason": "not_found"}
         with pytest.raises(WebSocketDisconnect) as closed:
             ws.receive_json()
         assert closed.value.code == rooms.CLOSE_NOT_FOUND

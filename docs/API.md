@@ -26,7 +26,8 @@ The A3T FastAPI backend exposes endpoints for multiplayer game sessions, questio
 - `WS /ws/rooms/{code}`: One per screen. The first message is `{"type": "hello", "role": "host" | "tv" | "player", "key"}`.
   The server then sends `{"type": "room", "room": {...}}` after every change, holding only what that
   screen may show. Messages from screens: `action` (host), `buzz`, `guess`, `team` (players), `ping`.
-  Closes with 4404 if the game isn't found and 4403 if the key is wrong.
+  If the game isn't found or the key is wrong, the server sends `{"type": "closed", "reason": "not_found" | "refused"}`
+  and closes with 4404 or 4403.
 
 ### AI Generation & Analysis (`/api/generate`, `/api/analyze`)
 - `POST /api/generate/single`: Generate single trivia questions via Claude.
