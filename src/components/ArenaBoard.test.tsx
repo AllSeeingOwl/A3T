@@ -50,6 +50,20 @@ describe('ArenaBoard answer links', () => {
     expect(lit()).toEqual([]);
   });
 
+  it('still plays the Boss Battle when both teams miss the third question', () => {
+    render(<ArenaBoard />);
+    press(/^Correct/); press(/^Correct/);
+    press(/Missed/); press(/Steal Failed/);
+    expect(screen.queryByText('Name the ghosts')).toBeNull();
+    press(/Boss Battle/);
+    expect(screen.getByText('Name the ghosts')).toBeTruthy();
+    press(/List Failed/);
+    // The second card has no Boss Battle, so a miss there goes straight on.
+    press(/^Correct/); press(/^Correct/);
+    press(/Missed/); press(/Steal Failed/); press(/Next Chain/);
+    expect(useGameStore.getState().currentScreen).toBe('SUMMARY');
+  });
+
   it('lights nothing when a scanned card starts mid-chain', () => {
     useGameStore.getState().startMatch(makeDeck({ link: 'Bird' }), 'A', 'B');
     render(<ArenaBoard />);
