@@ -1,7 +1,8 @@
+import asyncio
 import json
 
 import pytest
-from starlette.websockets import WebSocketDisconnect
+from starlette.websockets import WebSocket, WebSocketDisconnect
 
 from src.rooms import store
 from src.rooms.hub import Hub, hub
@@ -202,3 +203,36 @@ def test_everyone_reconnecting_after_a_restart_shares_one_room(client):
     join(client, code, "Al", 0)
     found = asyncio.run(_load_together(code))
     assert found[0] is not None and all(live is found[0] for live in found)
+
+
+def socket_that_hangs_up(*messages):
+    """A screen that sends its messages and goes, so closing it fails as it does on the live server."""
+    incoming = [{"type": "websocket.connect"}]
+    incoming += [{"type": "websocket.receive", "text": json.dumps(m)} for m in messages]
+    incoming.append({"type": "websocket.disconnect", "code": 1006})
+    closes = []
+
+    async def receive():
+        return incoming.pop(0)
+
+    async def send(message):
+        if message["type"] == "websocket.close":
+            closes.append(message["code"])
+            raise OSError("client disconnected")
+
+    scope = {"type": "websocket", "path": "/", "headers": [], "client": ("127.0.0.1", 1)}
+    return WebSocket(scope, receive, send), closes
+
+
+def test_screen_that_hangs_up_is_tidied_away_quietly(client):
+    code, _ = create(client)
+    websocket, closes = socket_that_hangs_up({"type": "hello", "role": "tv"})
+    asyncio.run(rooms.room_socket(websocket, code))
+    assert closes == [rooms.CLOSE_BAD_MESSAGE]
+    assert not hub.rooms[code].screens
+
+
+def test_turned_away_screen_can_hang_up_first(client):
+    websocket, closes = socket_that_hangs_up()
+    asyncio.run(rooms.room_socket(websocket, "ZZZZ"))
+    assert closes == [rooms.CLOSE_NOT_FOUND]
