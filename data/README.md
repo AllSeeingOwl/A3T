@@ -11,6 +11,8 @@
 > "No safety-checked questions available for this deck."
 
 The `questions.csv` file contains a snapshot of the trivia questions for **Always A (Trivial) Triple Threat (A3T)**.
+It was last refreshed from the sheet on 25 December 2026 and holds only the questions that were ready to play
+(answered, with "Safety Checks Passed" ticked). Each question's source links are in the sheet, not in this file.
 
 ## 📝 CSV Schema
 
