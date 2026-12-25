@@ -1,6 +1,7 @@
 import csv
 import io
 import os
+import re
 from typing import List, Dict, Any, Optional
 
 EXPECTED_COLUMNS = [
@@ -37,21 +38,28 @@ def parse_list_answer(answer_str: str) -> List[str]:
     # Strip wrapping quotes if any
     clean_str = answer_str.strip().strip('"').strip("'")
 
-    # Split by comma first
-    parts = clean_str.split(',')
-    items = []
-    for p in parts:
-        item = p.strip()
-        # Handle 'and ' prefix in final item of list
-        if item.lower().startswith('and '):
-            item = item[4:].strip()
-        if item:
-            items.append(item)
+    # "Any five of: ..." introduces the list and isn't part of it
+    clean_str = re.sub(r"^any \w+ of:\s*", "", clean_str, flags=re.IGNORECASE)
 
-    # If no commas were present but ' and ' is used
-    if len(items) == 1 and ' and ' in items[0]:
-        subparts = items[0].split(' and ')
-        items = [sp.strip() for sp in subparts if sp.strip()]
+    # Numbered answers: "1. Fire. 2. Pests." or "1st: JBL. 5th: Edge."
+    numbered = re.split(r"(?:^|(?<=\s))\d+(?:\.|(?:st|nd|rd|th):)\s+", clean_str)
+    if len(numbered) > 2:
+        return [item.strip() for item in numbered if item.strip()]
+
+    # Semicolons separate items that contain commas themselves. Otherwise split
+    # on commas, but not on ones inside brackets.
+    if ";" in clean_str:
+        parts = clean_str.split(";")
+    else:
+        parts = re.split(r",(?![^()]*\))", clean_str)
+    items = [p.strip() for p in parts if p.strip()]
+
+    # The last item may be joined on: "Lee, Marie and May", "Anne, Sasha & Marcy",
+    # or "Inky, and Clyde". Semicolon lists only use the "; and Clyde" form.
+    if items:
+        last = re.sub(r"^and\s+", "", items[-1], flags=re.IGNORECASE)
+        joined = last == items[-1] and ";" not in clean_str
+        items[-1:] = re.split(r"\s+(?:and|&)\s+(?![^()]*\))", last, maxsplit=1) if joined else [last]
 
     return items
 

@@ -323,3 +323,42 @@ def test_validate_chain_looks_past_a_list_question():
 
 def test_validate_chain_needs_three_questions():
     assert validate_chain(_chain(*GOOD_CHAIN[:2]))["success"] is False
+
+
+@pytest.mark.parametrize("answer, count", [
+    ("Lee, Marie and May", 3),
+    ("Anne Boonchuy, Sasha Waybright & Marcy Wu", 3),
+    ("Any three of: Home Movies; Harvey Birdman, Attorney at Law; Cowboy Bebop", 3),
+    ("1. Fire. 2. Pests (accept rats or vermin). 3. A car. 4. A sinkhole.", 4),
+    ("1st: JBL. 5th: Edge and Big Show. 9th: Batista", 3),
+    ("Lex Luger (1994, joint winner), Edge (2010 and 2021)", 2),
+    ("The Boxer, The Mortar and Pestle, The Diner", 3),
+])
+def test_parse_list_answer_formats(answer, count):
+    assert len(parse_list_answer(answer)) == count
+
+
+def test_check_1_who_voices_needs_a_version():
+    assert not check_1_medium_specification({"Question": "In Regular Show, who voices Mordecai?"})[0]
+    assert check_1_medium_specification(
+        {"Question": "In the English dub of the 2004 film Howl's Moving Castle, who voices Howl?"})[0]
+
+
+def test_unclear_medium_is_only_a_warning():
+    res = validate_question({
+        "Category / Domain": "Video Games", "Difficulty": "Casual (Level 1)", "Question Type": "Standard",
+        "Question": "What letter is on Neo Cortex's forehead?", "Answer": "N"})
+    assert res["success"] is True
+    assert len(res["warnings"]) == 1
+
+
+@pytest.mark.parametrize("question, answer, ok", [
+    ("Name five of the twelve Nintendo Adventure Books.", "Any five of: A; B; C; D; E; F; G; H; I; J; K; L", True),
+    ("Name three of the six members of the team.", "A, B, C, D, E, F", True),
+    ("Name three Sonic games.", "A, B, C, D", False),
+    ("Which two wrestlers teamed as The IIconics?", "Billie Kay and Peyton Royce", False),
+    ("Name all the episodes.", "A, B, C, D, E, F", False),
+])
+def test_check_6_counts_the_answers_asked_for(question, answer, ok):
+    q = {"Question Type": "List Question", "Question": question, "Answer": answer}
+    assert check_6_list_question_protocol(q)[0] is ok

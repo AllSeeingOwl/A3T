@@ -21,7 +21,9 @@ from src.validators import (
     check_7_specifics_trap,
     check_answer_link,
     check_9_deck_balance,
-    check_duplicates
+    check_duplicates,
+    check_required_fields,
+    is_warning
 )
 from src.csv_parser import load_questions_from_csv
 
@@ -136,10 +138,15 @@ def check_singular_plural(question: Dict[str, Any]) -> bool:
 
 
 def check_link(question: Dict[str, Any]):
-    """CHECK 8 for one row. A deck's first question and list questions have no link."""
-    first = (question.get("Sequence / Q#") or "").strip().upper() == "Q1"
+    """
+    CHECK 8 for one row. Only questions in a deck follow a last answer, and a deck's
+    first question and list questions have no link.
+    """
+    sequence = (question.get("Sequence / Q#") or "").strip()
+    in_deck = bool(sequence or (question.get("Deck / Theme") or "").strip())
+    first = sequence.upper() == "Q1"
     is_list = (question.get("Question Type") or "").strip().lower() == "list question"
-    if first or is_list:
+    if not in_deck or first or is_list:
         return True, None, None
     return check_answer_link(question)
 
@@ -152,6 +159,54 @@ def validate_link_integrity(question: Dict[str, Any]) -> bool:
 def check_deck_balance(all_questions: List[Dict[str, Any]]) -> bool:
     passed, _, _ = check_9_deck_balance(all_questions)
     return passed
+
+
+def check_changed_decks(changed: List[Dict[str, Any]], all_questions: List[Dict[str, Any]]) -> List[str]:
+    """
+    CHECK 9 for each deck a PR touches, judged on the whole deck. Questions without a deck are
+    skipped, and so are decks of one or two, which can't be balanced.
+    """
+    def deck_of(q):
+        return (q.get("Deck / Theme") or "").strip()
+
+    messages = []
+    for name in dict.fromkeys(deck_of(q) for q in changed):
+        deck = [q for q in all_questions if deck_of(q) == name]
+        if not name or len(deck) < 3:
+            continue
+        passed, msg, _ = check_9_deck_balance(deck)
+        if not passed:
+            messages.append(f"Deck '{name}': {msg} Fine if the deck is meant to have a theme.")
+    return messages
+
+
+def find_duplicates(changed: List[Dict[str, Any]], existing: List[Dict[str, Any]], threshold: float) -> List[Dict[str, Any]]:
+    """
+    Similar questions for each changed one. The existing questions already include the changed
+    ones, so each question's own row is skipped, and each pair is reported once.
+    """
+    duplicates = []
+    seen = set()
+    for q in changed:
+        text = q.get("Question", "")
+        if not text:
+            continue
+        others = list(existing)
+        own = next((i for i, e in enumerate(others) if e.get("Question", "") == text), None)
+        if own is not None:
+            others.pop(own)
+        for match in check_duplicates(text, others, threshold=threshold)["data"]["matches"]:
+            pair = frozenset((text, match["question"]))
+            if pair in seen:
+                continue
+            seen.add(pair)
+            duplicates.append({
+                "new_question": text,
+                "existing_match": match["question"],
+                "similarity": round(match["similarity_score"] / 100.0, 2),
+                "action": "WARN - Consider if both questions are needed"
+            })
+    return duplicates
 
 
 def analyze_difficulty_balance(all_questions: List[Dict[str, Any]], targets: Dict[str, float] = None) -> Dict[str, Any]:
@@ -210,8 +265,10 @@ def validate_question(q: Dict[str, Any], config: Dict[str, Any]) -> Dict[str, An
 
     passed_checks = []
     failed_checks = []
-    violations = []
-    suggestions = []
+    warnings = []
+    # A question with a missing or invalid field can't be played, so it always blocks the merge.
+    violations, suggestions = check_required_fields(q)
+    violations = [f"REQUIRED FIELDS (CRITICAL) - {v}" for v in violations]
 
     safety_cfgs = config.get("safety_checks", {})
 
@@ -224,6 +281,9 @@ def validate_question(q: Dict[str, Any], config: Dict[str, Any]) -> Dict[str, An
         passed, msg, sug = check_fn(q)
         if passed:
             passed_checks.append(check_num)
+        elif is_warning(msg):
+            passed_checks.append(check_num)
+            warnings.append(msg)
         else:
             failed_checks.append(check_num)
             severity = check_cfg.get("severity", "medium").upper()
@@ -231,16 +291,8 @@ def validate_question(q: Dict[str, Any], config: Dict[str, Any]) -> Dict[str, An
             if sug:
                 suggestions.append(sug)
 
-    passed_9, msg_9, sug_9 = check_9_deck_balance([q])
-    if passed_9:
-        passed_checks.append(9)
-    else:
-        failed_checks.append(9)
-        violations.append(f"CHECK 9: Deck Balance Rule - {msg_9}")
-        if sug_9:
-            suggestions.append(sug_9)
-
-    total_checks = 9
+    # CHECK 9 is about whole decks: see check_changed_decks.
+    total_checks = len(check_map)
     safety_score = round(len(passed_checks) / total_checks, 2)
 
     return {
@@ -248,6 +300,7 @@ def validate_question(q: Dict[str, Any], config: Dict[str, Any]) -> Dict[str, An
         "failed_checks": failed_checks,
         "safety_score": safety_score,
         "violations": violations,
+        "warnings": warnings,
         "suggestions": suggestions
     }
 
@@ -276,7 +329,6 @@ def main():
     warnings_count = 0
 
     by_question_report = []
-    duplicates_report = []
 
     fuzzy_threshold = config.get("duplicate_detection", {}).get("fuzzy_match_threshold", 0.85) * 100
 
@@ -284,18 +336,17 @@ def main():
         val_res = validate_question(q, config)
         q_text = q.get("Question", "")
 
-        is_passed = len(val_res["failed_checks"]) == 0
+        is_passed = not val_res["violations"]
         if is_passed:
             passed_count += 1
         else:
             failed_count += 1
 
-        is_critical = any("CRITICAL" in v for v in val_res["violations"])
+        is_critical = any("(CRITICAL)" in v for v in val_res["violations"])
         if is_critical:
             critical_failures += 1
 
-        is_warning = any("HIGH" in v or "MEDIUM" in v for v in val_res["violations"])
-        if is_warning:
+        if val_res["warnings"]:
             warnings_count += 1
 
         by_question_report.append({
@@ -305,23 +356,16 @@ def main():
             "failed_checks": val_res["failed_checks"],
             "safety_score": val_res["safety_score"],
             "violations": val_res["violations"],
+            "warnings": val_res["warnings"],
             "suggestions": val_res["suggestions"]
         })
 
-        if existing_questions and q_text:
-            dup_res = check_duplicates(q_text, existing_questions, threshold=fuzzy_threshold)
-            if dup_res["success"] and dup_res["data"]["duplicate_count"] > 0:
-                warnings_count += 1
-                for match in dup_res["data"]["matches"]:
-                    duplicates_report.append({
-                        "new_question": q_text,
-                        "existing_match": match["question"],
-                        "similarity": round(match["similarity_score"] / 100.0, 2),
-                        "action": "WARN - Consider if both questions are needed"
-                    })
+    duplicates_report = find_duplicates(changed_questions, existing_questions, fuzzy_threshold)
+    deck_warnings = check_changed_decks(changed_questions, existing_questions)
+    warnings_count += len(duplicates_report) + len(deck_warnings)
 
-    # Difficulty analysis across changed questions or full set
-    all_q_for_difficulty = existing_questions + changed_questions if existing_questions else changed_questions
+    # Difficulty analysis across the full set, which already includes the changes
+    all_q_for_difficulty = existing_questions or changed_questions
     difficulty_analysis = analyze_difficulty_balance(
         all_q_for_difficulty,
         targets=config.get("difficulty_target")
@@ -335,6 +379,7 @@ def main():
         "warnings": warnings_count,
         "by_question": by_question_report,
         "duplicates": duplicates_report,
+        "deck_warnings": deck_warnings,
         "difficulty_analysis": difficulty_analysis
     }
 
