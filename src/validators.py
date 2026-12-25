@@ -79,6 +79,11 @@ THEMES_ENCYCLOPEDIA = {
 # Individual Safety Checks (Checks 1 to 9)
 # ---------------------------------------------------------------------------
 
+def is_warning(message: Optional[str]) -> bool:
+    """True if a check's message is only advice, e.g. "CHECK 1 Warning: ...", not a failure."""
+    return bool(re.match(r"CHECK \d Warning:", message or ""))
+
+
 def check_1_medium_specification(question: Dict[str, Any]) -> Tuple[bool, Optional[str], Optional[str]]:
     """
     CHECK 1: The 'Medium Specification' Rule
@@ -96,7 +101,12 @@ def check_1_medium_specification(question: Dict[str, Any]) -> Tuple[bool, Option
         (r"\bis [a-zA-Z0-9_ ]+ in the game\b", "Unspecified DLC/playable status. Specify 'playable character in the base game'."),
     ]
 
+    # "Who voices" is fine once the question names the dub, language or year.
+    names_voice_version = re.search(r"\b(english|japanese|dub|dubbed|\d{4})\b", q_text, re.IGNORECASE)
+
     for pattern, reason in danger_patterns:
+        if "voices" in pattern and names_voice_version:
+            continue
         if re.search(pattern, q_text, re.IGNORECASE):
             return False, f"CHECK 1 Failure: Ambiguous phrasing detected ('{pattern}'). {reason}", "Specify the exact medium, game version, or region (e.g. 'In the original video game...', 'original English voice')."
 
@@ -198,6 +208,19 @@ def check_5_subjectivity_ban(question: Dict[str, Any]) -> Tuple[bool, Optional[s
     return True, None, None
 
 
+_NUMBER_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+_NUMBER = rf"({'|'.join(_NUMBER_WORDS)}|\d{{1,2}})"
+
+
+def _answers_asked_for(q_text: str) -> Optional[int]:
+    """How many answers the question asks for ("Name three of...", "Which two..."), if it says."""
+    match = re.search(rf"\b(?:name|which)(?: all)?(?: the)? {_NUMBER}\b", q_text.lower())
+    if not match:
+        return None
+    number = match.group(1)
+    return _NUMBER_WORDS.get(number) or int(number)
+
+
 def check_6_list_question_protocol(question: Dict[str, Any]) -> Tuple[bool, Optional[str], Optional[str]]:
     """
     CHECK 6: The 'List Question' Protocol
@@ -211,9 +234,12 @@ def check_6_list_question_protocol(question: Dict[str, Any]) -> Tuple[bool, Opti
     ans_str = question.get("Answer", "")
     parsed_answers = question.get("parsed_answers", parse_list_answer(ans_str))
 
+    # What counts is how many answers players must give: "name five of the twelve" needs five.
+    needed = _answers_asked_for(q_text) or len(parsed_answers)
+
     # Check count rule (3-5 items)
-    if len(parsed_answers) < 3 or len(parsed_answers) > 5:
-        return False, f"CHECK 6 Failure: List question answer count ({len(parsed_answers)}) outside the 3-5 Goldilocks range.", "Adjust the list question scope so the correct answer contains 3 to 5 distinct items."
+    if needed < 3 or needed > 5:
+        return False, f"CHECK 6 Failure: List question answer count ({needed}) outside the 3-5 Goldilocks range.", "Adjust the list question scope so the correct answer contains 3 to 5 distinct items."
 
     # Check infinite pool rule
     infinite_indicators = ["name three", "name 3", "name two", "name 2", "name four", "name 4"]
@@ -221,7 +247,9 @@ def check_6_list_question_protocol(question: Dict[str, Any]) -> Tuple[bool, Opti
 
     q_lower = q_text.lower()
     has_infinite = any(ind in q_lower for ind in infinite_indicators)
-    has_closed = any(ind in q_lower for ind in closed_loop_indicators)
+    # "Name three of the six members" also states the full pool.
+    has_closed = (any(ind in q_lower for ind in closed_loop_indicators)
+                  or re.search(rf"\bname {_NUMBER} of\b", q_lower) is not None)
 
     if has_infinite and not has_closed:
         return False, "CHECK 6 Failure: Open-ended list question (infinite pool).", "Make the question a closed loop (e.g., 'Name the three games released on Sega Dreamcast' instead of 'Name three games')."
@@ -309,9 +337,10 @@ def check_9_deck_balance(questions: List[Dict[str, Any]]) -> Tuple[bool, Optiona
 # High-Level Helper & Analyzer Functions
 # ---------------------------------------------------------------------------
 
-def validate_question(question: Dict[str, Any]) -> Dict[str, Any]:
+def check_required_fields(question: Dict[str, Any]) -> Tuple[List[str], List[str]]:
     """
-    Validates CSV schema compliance and safety checks for a single question.
+    Checks a question has every required field, with a valid category, difficulty and type.
+    Returns (violations, suggestions).
     """
     violations = []
     suggestions = []
@@ -341,6 +370,17 @@ def validate_question(question: Dict[str, Any]) -> Dict[str, Any]:
         violations.append(f"Invalid Question Type: '{qtype}'")
         suggestions.append(f"Must be 'Standard' or 'List Question'.")
 
+    return violations, suggestions
+
+
+def validate_question(question: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Validates CSV schema compliance and safety checks for a single question.
+    Warnings are advice and don't stop a question passing.
+    """
+    violations, suggestions = check_required_fields(question)
+    warnings = []
+
     # Run Safety Checks 1-7
     safety_checks = [
         check_1_medium_specification,
@@ -355,7 +395,7 @@ def validate_question(question: Dict[str, Any]) -> Dict[str, Any]:
     for check_fn in safety_checks:
         passed, msg, sug = check_fn(question)
         if not passed:
-            if msg: violations.append(msg)
+            if msg: (warnings if is_warning(msg) else violations).append(msg)
             if sug: suggestions.append(sug)
 
     success = len(violations) == 0
@@ -366,11 +406,12 @@ def validate_question(question: Dict[str, Any]) -> Dict[str, Any]:
         "message": message,
         "data": {
             "question": question.get("Question", ""),
-            "category": domain,
-            "difficulty": diff,
+            "category": question.get("Category / Domain", "").strip(),
+            "difficulty": question.get("Difficulty", "").strip(),
             "valid_schema": success
         },
         "violations": violations,
+        "warnings": warnings,
         "suggestions": list(dict.fromkeys(suggestions))
     }
 

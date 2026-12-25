@@ -3,6 +3,7 @@ safety_checks:
     enabled: true
     severity: critical
     description: "Medium must be specified (game version, year, etc.)"
+    # Known ambiguous wording is critical. "May lack a medium" is only a warning.
   check_2_primary_source:
     enabled: true
     severity: critical
@@ -22,7 +23,7 @@ safety_checks:
   check_6_list_questions:
     enabled: true
     severity: high
-    description: "List questions must have 3-5 items, closed loop"
+    description: "List questions must ask for 3-5 items, closed loop"
   check_7_specifics:
     enabled: true
     severity: medium
@@ -34,7 +35,7 @@ safety_checks:
   check_9_deck_balance:
     enabled: true
     severity: low
-    description: "Maintain 33% per category, no >50% dominance"
+    description: "Maintain 33% per category, no >50% dominance (whole decks only)"
 
 duplicate_detection:
   enabled: true

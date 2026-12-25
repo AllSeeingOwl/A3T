@@ -7,6 +7,8 @@ from scripts.validate_questions_pr import (
     parse_csv_diff,
     validate_question,
     validate_link_integrity,
+    check_changed_decks,
+    find_duplicates,
     analyze_difficulty_balance,
     load_config
 )
@@ -65,6 +67,42 @@ Deck / Theme,Sequence / Q#,Category / Domain,Difficulty,Question Type,Question,A
         self.assertFalse(validate_link_integrity({**row, "The Link": "Both involve birds."}))
         self.assertTrue(validate_link_integrity({**row, "Sequence / Q#": "Q1", "The Link": ""}))
         self.assertTrue(validate_link_integrity({**row, "Question Type": "List Question", "The Link": ""}))
+
+    def test_link_only_checked_inside_a_deck(self):
+        self.assertTrue(validate_link_integrity({"Question": "Dover's cliffs are what colour?"}))
+        self.assertFalse(validate_link_integrity({"Deck / Theme": "Birds", "Question": "What colour?"}))
+
+    def test_missing_or_invalid_fields_are_critical(self):
+        q = {"Category / Domain": "Video Games", "Difficulty": "Casual (Level 1)", "Question Type": "Standard",
+             "Question": "Which video game stars Mario?", "Answer": "Super Mario Bros."}
+        self.assertEqual(validate_question(q, self.config)["violations"], [])
+        for change in ({"Answer": ""}, {"Difficulty": "Easy"}, {"Category / Domain": "Comics"}):
+            res = validate_question({**q, **change}, self.config)
+            self.assertTrue(any("(CRITICAL)" in v for v in res["violations"]), change)
+
+    def test_deck_balance_uses_whole_decks(self):
+        def row(deck, category):
+            return {"Deck / Theme": deck, "Category / Domain": category}
+        loose = [row("", "Animation")] * 5
+        balanced = [row("Mix", c) for c in ("Animation", "Video Games", "Pro Wrestling")]
+        lopsided = [row("Toons", "Animation")] * 3
+        everything = loose + balanced + lopsided
+        self.assertEqual(check_changed_decks(loose + balanced[:1], everything), [])
+        self.assertEqual(len(check_changed_decks(lopsided[:1], everything)), 1)
+
+    def test_duplicates_ignore_the_question_itself(self):
+        a = {"Question": "What color are Mario's suspenders?"}
+        b = {"Question": "What colour are Mario's suspenders?"}
+        c = {"Question": "Name the four ghosts from Pac-Man."}
+        self.assertEqual(find_duplicates([a, c], [a, c], 85), [])
+        self.assertEqual(len(find_duplicates([a, b], [a, b, c], 85)), 1)
+        self.assertEqual(len(find_duplicates([a], [a, a], 85)), 1)
+
+    def test_report_heading_matches_the_result(self):
+        report = {"total_questions": 1, "passed": 0, "failed": 1, "critical_failures": 1}
+        self.assertIn("## ❌", generate_markdown(report))
+        self.assertIn("CHANGES REQUESTED", generate_markdown(report))
+        self.assertIn("CAN MERGE", generate_markdown({**report, "critical_failures": 0}))
 
     def test_analyze_difficulty_balance(self):
         questions = [
