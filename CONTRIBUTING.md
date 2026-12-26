@@ -2,38 +2,39 @@
 
 Thank you for your interest in contributing to **Always A (Trivial) Triple Threat (A3T)**!
 
-We welcome contributions to both the codebase and the official question database. This document outlines the process for contributing.
+We welcome new questions and improvements to the code. You don't need to know how to code to suggest a question.
 
 ## 🎯 Contributing Questions
 
-The heart of A3T is "The Chain" — the trivia links connecting Animation, Video Games, and Pro Wrestling. We are always looking for new, clever chains to add to the database.
+The live questions are kept in the owner's Google Sheet, which updates the game automatically. Please send your question as a suggestion rather than editing `data/questions.csv`: that file is only a backup copy, so changes to it don't reach the live game.
 
-### 1. Review the Guidelines
-Before writing questions, you **must** read the [Question Writer Guidelines](./docs/Question-Writer-Guidelines.md). This covers:
-- The "Elevator Technique" for balancing difficulty
-- The 8 Safety Checks (crucial for preventing disputes)
-- The Theme Encyclopedia
+### 1. Read the Guidelines
+The [Question Writer Guidelines](./docs/Question-Writer-Guidelines.md) cover how to write a fair question. The most useful parts are:
+- The "Elevator Technique" for choosing a difficulty
+- The 9 Safety Checks, which prevent disputes. Checks 1 to 7 apply to every question; checks 8 and 9 are for putting a deck together.
 
-### 2. Check Every Answer Twice
-Every answer needs two sources: Wikipedia first, then a different site that isn't Wikipedia or a copy of it. Record both links. See "Check Every Answer Twice" in the [Question Writer Guidelines](./docs/Question-Writer-Guidelines.md).
+### 2. Write a Standalone Question
+Each question should make sense on its own. Don't force a link to another question: natural links and themes are found later, as the collection grows. If you spot one, mention it as an extra.
 
-### 3. Format Your Submission
-Questions are managed via a CSV database located at [`data/questions.csv`](./data/questions.csv).
-- Read the [Data README](./data/README.md) for column definitions and requirements.
-- Ensure you format list answers correctly (comma-separated or natural language).
+Make sure only one answer fits. If a team could fairly argue for another answer, reword the question.
 
-### 4. Local Testing (Optional but Recommended)
-To test your questions in the actual game UI:
-1. Clone the repository
-2. Run `npm install`
-3. Add your questions to `data/questions.csv`
-4. Run `npm run dev` to launch the local server
+### 3. Check Every Answer Twice
+Every answer needs two sources: Wikipedia first, then a different site that isn't Wikipedia or a copy of it. If Wikipedia has nothing on it, use two other independent sites. See "Check Every Answer Twice" in the [Question Writer Guidelines](./docs/Question-Writer-Guidelines.md).
 
-### 5. Submit a Pull Request
-- Create a new branch for your questions (e.g., `feature/new-anime-deck`).
-- Submit a PR against the `main` branch.
-- **Automated Validation:** GitHub Actions will automatically validate your CSV formatting. If the checks fail, the bot will leave a comment explaining which rows contain errors. Fix the errors and push again.
-- **Code Review:** The maintainers will review your submission for adherence to the 8 Safety Checks and overall factual accuracy.
+### 4. Send Your Suggestion
+[Open an issue](https://github.com/AllSeeingOwl/A3T/issues/new) on GitHub (you'll need a free account) and include:
+
+- **Question**
+- **Answer**, plus any other wording that should be accepted
+- **Category:** Animation, Video Games, Pro Wrestling, or a mix
+- **Difficulty:** Casual (Level 1), Fan (Level 2), Hardcore (Level 3) or Triple Threat (Expert)
+- **Sources:** both links
+- **Link or theme (optional):** a question or theme it would go well with
+
+You can put several questions in one issue.
+
+### 5. What Happens Next
+The owner checks the question and its sources, and may reword it. If it's accepted, it's added to the sheet. It can appear in games once its safety checks are ticked.
 
 ---
 
@@ -42,14 +43,14 @@ To test your questions in the actual game UI:
 If you want to contribute to the digital game board application (React/TypeScript):
 
 ### Local Environment Setup
-1. Ensure Node.js is installed.
+1. Ensure Node.js and [pnpm](https://pnpm.io/installation) are installed.
 2. Clone the repo: `git clone <repository-url>`
-3. Install dependencies: `npm ci`
-4. Start the dev server: `npm run dev`
+3. Install dependencies: `pnpm install`
+4. Start the dev server: `pnpm dev`
 
 ### Development Guidelines
-- **TypeScript:** This project uses strict TypeScript configurations. Ensure all new code is properly typed. Run `npm run typecheck` before submitting.
-- **Linting:** Ensure your code passes standard linting with `npm run lint`.
+- **TypeScript:** This project uses strict TypeScript configurations. Ensure all new code is properly typed. Run `pnpm typecheck` before submitting.
+- **Linting:** Ensure your code passes standard linting with `pnpm lint`.
 - **State Management:** We use Zustand. Avoid prop-drilling; connect components directly to the store where appropriate using selectors.
 - **Styling:** We use Tailwind CSS. Stick to the existing dark-synthwave color palette (`slate`, `pink`, `cyan`) defined in `tailwind.config.js`.
 
@@ -57,6 +58,6 @@ If you want to contribute to the digital game board application (React/TypeScrip
 1. Create a descriptive branch name (`fix/timer-bug` or `feature/sound-effects`).
 2. Keep your PR scope focused on a single issue or feature.
 3. Include a description of what changed and why.
-4. Ensure all CI checks (Lint, Typecheck, Test) pass.
+4. Ensure all CI checks (Lint, Typecheck, Test, Build) pass.
 
 We look forward to your contributions!
