@@ -153,14 +153,14 @@ pytest
 
 ## 🎯 Question Database
 
-Questions are stored in [`data/questions.csv`](./data/questions.csv).
+The live questions are kept in a Google Sheet, which [syncs automatically](./scripts/sheets_sync/README.md) to the
+database the game reads. [`data/questions.csv`](./data/questions.csv) is a backup copy, used only when the database
+can't be reached. See the [Data README](./data/README.md) for details.
 
-### Adding Questions
+### Suggesting Questions
 
-1. Review the [Question Writer Guidelines](./docs/Question-Writer-Guidelines.md)
-2. Follow the CSV schema in [`data/README.md`](./data/README.md)
-3. Ensure all Safety Checks pass
-4. Submit a pull request with your new questions
+You don't need to know how to code. [Open an issue](https://github.com/AllSeeingOwl/A3T/issues/new) with your question,
+answer, category, difficulty and two source links. The [contributing guide](./CONTRIBUTING.md) explains each step.
 
 ---
 
