@@ -3,6 +3,7 @@ import re
 import zipfile
 from collections import Counter
 from dataclasses import dataclass, field
+from datetime import date, time
 from itertools import product
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -23,6 +24,10 @@ CATEGORIES = ["Animation", "Video Games", "Pro Wrestling"]
 NO_LIST = {"enabled": False, "listCategory": "Animation", "promptText": "", "correctItems": [],
            "requiredToPass": 0, "points": 0}
 
+# What Sheets shows instead of an answer, and what stands in for a cell it has turned into a date.
+DATE = "#DATE!"
+ERRORS = {DATE, "#REF!", "#N/A", "#NAME?", "#VALUE!", "#DIV/0!", "#NUM!", "#NULL!", "#ERROR!"}
+
 # The same list as src/utils/sources.ts: fine as a first source, never as the second.
 WIKIPEDIA_LIKE = [
     "wikipedia", "wikiwand", "wikidata", "wikimedia", "wikiquote", "wiki2.", "wikideck",
@@ -42,8 +47,10 @@ class Sheet:
 
 
 def _clean(value: Any, header: str) -> Any:
-    if isinstance(value, bool):
+    if isinstance(value, bool) and header == "Safety Checks Passed":
         return value
+    if isinstance(value, (date, time)):
+        return DATE
     if isinstance(value, float) and value.is_integer():
         value = int(value)
     if value is None:
@@ -90,8 +97,17 @@ class Result:
 
 def _split_answer(text: str) -> Tuple[str, List[str]]:
     """The answer the board shows, and what goes on its "Also accept" line."""
-    accept = r"\s*\(accept ([^()]*)\)"
-    return re.sub(accept, "", text).strip(), [variant.strip() for variant in re.findall(accept, text)]
+    accept = re.compile(r"\s*\((?:also )?accept:? ([^()]*)\)", re.IGNORECASE)
+    return accept.sub("", text).strip(), [variant.strip() for variant in accept.findall(text)]
+
+
+def _loose_accept(text: str) -> bool:
+    """Whether an "accept" note is written some other way, which would show it as the answer."""
+    return re.search(r"\baccept\b", _split_answer(text)[0], re.IGNORECASE) is not None
+
+
+def _unreadable(name: str, text: str) -> List[str]:
+    return [f"the {name} cell shows an error or a date. Write it as plain text"] if text in ERRORS else []
 
 
 def _source_problem(sources: List[str]) -> Optional[str]:
@@ -122,7 +138,12 @@ def _question_problems(row: Dict[str, Any]) -> List[str]:
     problems = []
     if row["Safety Checks Passed"] is not True:
         problems.append("not ticked")
-    problems += [f"has no {name.lower()}" for name in ("Question", "Answer") if not row[name]]
+    is_list = row["Question Type"] == "List Question"
+    shown = parse_list_answer(row["Answer"]) if is_list else _split_answer(row["Answer"])[0]
+    problems += [f"has no {name}" for name, text in (("question", row["Question"]), ("answer", shown)) if not text]
+    problems += _unreadable("question", row["Question"]) + _unreadable("answer", row["Answer"])
+    if _loose_accept(row["Answer"]):
+        problems.append('the "accept" note in the answer must be in brackets, like (accept Max)')
     source_problem = _source_problem(_sources(row))
     return problems + ([source_problem] if source_problem else [])
 
@@ -161,11 +182,24 @@ def _linked_question(step: int, row: Dict[str, Any], category: str, link: str) -
     return {**question, **_extras(row)}
 
 
+def _needed(row: Dict[str, Any]) -> Tuple[Optional[int], Optional[int]]:
+    """How many answers a list needs: what the question says, and what its "Any three of:" says."""
+    any_of = re.match(r"any (\w+) of:", row["Answer"], re.IGNORECASE)
+    return _answers_asked_for(row["Question"]), _answers_asked_for(f"name {any_of.group(1)}") if any_of else None
+
+
 def _list_question(row: Dict[str, Any]) -> Dict[str, Any]:
     items = parse_list_answer(row["Answer"])
+    asked, any_of = _needed(row)
     return {"enabled": True, "listCategory": normalize_domain(row["Category / Domain"]).split(" / ")[0],
             "promptText": row["Question"], "correctItems": items,
-            "requiredToPass": _answers_asked_for(row["Question"]) or len(items), "points": 3, **_extras(row)}
+            "requiredToPass": asked or any_of or len(items), "points": 3, **_extras(row)}
+
+
+def _spoilers(answer: str) -> List[str]:
+    """Everything that would give the answer away: each part of it without its notes, and the variants."""
+    shown, variants = _split_answer(answer)
+    return [part.split("(")[0].strip() for part in shown.split(";")] + variants
 
 
 def _gives_away(theme: str, answer: str) -> bool:
@@ -180,6 +214,7 @@ def _only(rows: List[Dict[str, Any]], column: str, name: str, problems: List[str
         problems.append(f"The deck has no {name}")
     elif len(found) > 1:
         problems.append(f"The deck has more than one {name}: {', '.join(found)}")
+    problems += [f"The deck: {problem}" for text in found for problem in _unreadable(name, text)]
     return found[0] if found else ""
 
 
@@ -262,8 +297,11 @@ def build_deck(sheet: Sheet, chain: str) -> Result:
                 found.append("is not a list question")
             else:
                 items = parse_list_answer(listed["Answer"])
-                needed = _answers_asked_for(listed["Question"]) or 0
-                if needed > len(items):
+                asked, any_of = _needed(listed)
+                if asked and any_of and asked != any_of:
+                    found.append(f"the question asks for {asked} but the answer says any {any_of}")
+                needed = asked or any_of or 0
+                if items and needed > len(items):
                     found.append(f"asks for {needed} answers but only has {len(items)}")
         else:
             found = ["not in the Master Database"] if list_id else []
@@ -272,11 +310,13 @@ def build_deck(sheet: Sheet, chain: str) -> Result:
         theme = deck_row["Card Theme"]
         if not theme:
             problems.append(f"Card {card} has no theme")
-        elif isinstance(card, int):
-            answers = [_split_answer(row["Answer"])[0] for row in rows[(card - 1) * 3:card * 3] if row]
+        problems += [f"Card {card}: {problem}" for problem in _unreadable("theme", theme)]
+        if isinstance(card, int):
+            answers = [row["Answer"] for row in rows[(card - 1) * 3:card * 3] if row]
             answers += parse_list_answer(listed["Answer"]) if listed else []
-            problems += [f"Card {card}'s theme gives away the answer '{answer}'"
-                         for answer in answers if _gives_away(theme, answer)]
+            spoilers = dict.fromkeys(part for answer in answers for part in _spoilers(answer))
+            problems += [f"Card {card}'s theme gives away the answer '{spoiler}'"
+                         for spoiler in spoilers if _gives_away(theme, spoiler)]
 
     placed: List[Optional[Tuple[str, ...]]] = []
     for card in range(cards):

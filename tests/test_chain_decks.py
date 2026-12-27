@@ -1,5 +1,6 @@
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 
 import openpyxl
@@ -226,6 +227,71 @@ def test_a_question_can_have_more_than_two_sources(tmp_path):
 def test_extra_wikipedia_links_do_not_replace_a_second_site(tmp_path):
     result = build(tmp_path, questions=changed(QUESTIONS, 1, Source=f"{WIKI}\n{WIKI}_2\n{WIKI}_3"))
     assert result.problems == ["Step 2 (Q-0002): the second source is Wikipedia or a copy of it"]
+
+
+MAX = "Max (he is described as a rabbity thing)"
+MEMBERS = "Name the team, and three of its other members."
+
+
+@pytest.mark.parametrize("answer, theme, given", [
+    (MAX, "Sam and Max", "Max"),
+    ("Max (accept Maximilian)", "Maximilian's Friends", "Maximilian"),
+    ("Max; Sam", "Uncle Sam", "Sam"),
+])
+def test_theme_cannot_give_away_part_of_an_answer(tmp_path, answer, theme, given):
+    result = build(tmp_path, questions=changed(QUESTIONS, 1, Answer=answer),
+                   decks=changed(DECKS, 0, **{"Card Theme": theme}))
+    assert result.problems == [f"Card 1's theme gives away the answer '{given}'"]
+
+
+def test_theme_cannot_give_away_a_list_item(tmp_path):
+    result = build(tmp_path, questions=changed(QUESTIONS, 6, Answer="Any three of: Ay (2012), Bee, Cee, Dee, Ee"),
+                   decks=changed(DECKS, 0, **{"Card Theme": "Say Ay", **LIST}))
+    assert result.problems == ["Card 1's theme gives away the answer 'Ay'"]
+
+
+def test_any_three_of_says_how_many_are_needed(tmp_path):
+    result = build(tmp_path, questions=changed(QUESTIONS, 6, Question=MEMBERS), decks=changed(DECKS, 0, **LIST))
+    assert result.problems == []
+    assert result.deck["cards"][0]["listQuestion"]["requiredToPass"] == 3
+
+
+@pytest.mark.parametrize("note", ["(Accept Maximilian)", "(also accept Maximilian)", "(accept: Maximilian)"])
+def test_other_ways_of_writing_accept(tmp_path, note):
+    result = build(tmp_path, questions=changed(QUESTIONS, 1, Answer=f"Max {note}"))
+    shown = result.deck["cards"][0]["questions"][1]
+    assert (shown["answer"], shown["acceptedVariants"]) == ("Max", ["Maximilian"])
+
+
+def test_true_or_false_answers_are_text(tmp_path):
+    questions = changed(QUESTIONS, 5, Answer=True)
+    result = build(tmp_path, questions=questions, decks=changed(DECKS, 1, **{"Card Theme": False}))
+    assert result.problems == []
+    assert result.deck["cards"][1]["questions"][2]["answer"] == "True"
+    assert result.deck["cards"][1]["parentTheme"] == "False"
+
+
+UNREADABLE = "cell shows an error or a date"
+
+
+@pytest.mark.parametrize("tabs, problem", [
+    ({"questions": changed(QUESTIONS, 6, Answer="Any four of: Ay, Bee, Cee, Dee, Ee"),
+      "decks": changed(DECKS, 0, **LIST)}, "Card 1's list (Q-0007): the question asks for 3 but the answer says any 4"),
+    ({"questions": changed(QUESTIONS, 6, Answer="Ay, Bee, Cee. Also accept Dee."),
+      "decks": changed(DECKS, 0, **LIST)}, 'Card 1\'s list (Q-0007): the "accept" note'),
+    ({"questions": changed(QUESTIONS, 6, Answer=","), "decks": changed(DECKS, 0, **LIST)},
+     "Card 1's list (Q-0007): has no answer"),
+    ({"questions": changed(QUESTIONS, 1, Answer="Max. Accept Maximilian")}, 'Step 2 (Q-0002): the "accept" note'),
+    ({"questions": changed(QUESTIONS, 5, Answer="(accept Dusty)")}, "Step 6 (Q-0006): has no answer"),
+    ({"questions": changed(QUESTIONS, 5, Answer="#REF!")}, f"Step 6 (Q-0006): the answer {UNREADABLE}"),
+    ({"questions": changed(QUESTIONS, 0, Question="#N/A")}, f"Step 1 (Q-0001): the question {UNREADABLE}"),
+    ({"questions": changed(QUESTIONS, 5, Answer=datetime(1998, 3, 29))}, f"Step 6 (Q-0006): the answer {UNREADABLE}"),
+    ({"decks": changed(DECKS, 1, **{"Card Theme": "#REF!"})}, f"Card 2: the theme {UNREADABLE}"),
+    ({"decks": changed(DECKS, 0, Deck="#REF!")}, f"The deck: the name {UNREADABLE}"),
+])
+def test_refuses_what_players_could_not_read(tmp_path, tabs, problem):
+    result = build(tmp_path, **tabs)
+    assert any(found.startswith(problem) for found in result.problems), result.problems
 
 
 def test_a_chain_that_is_not_there_is_the_only_problem(tmp_path):
