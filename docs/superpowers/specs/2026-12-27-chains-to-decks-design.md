@@ -1,6 +1,6 @@
 # Playable decks from the sheet's Linked Chains: design
 
-**Status:** waiting for the owner's approval. Nothing is built.
+**Status:** approved by the owner on 27 December 2026, including the chain A swaps.
 
 **Intent.** The website only plays three built-in decks, none of which use the question sheet.
 Finished chains in the sheet's Linked Chains tab should become decks people can play, on the
