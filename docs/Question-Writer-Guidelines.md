@@ -274,6 +274,24 @@ Unless the Deck is explicitly themed (e.g., "The Anime Special"), Writers must a
 
 - **The "Link" Flow:** Try not to link Game -> Game -> Game. Weave between categories to keep all players engaged.
 
+## **Turning a Chain Into a Deck**
+
+A finished chain in the sheet's **Linked Chains** tab can become a deck in the game. Its questions are dealt in order, three to a card, so every group of three needs one Animation, one Video Games and one Pro Wrestling question.
+
+Add one row per card to the sheet's **Decks** tab:
+
+- **Deck** and **Description:** the deck's name and a sentence about it. Only the first card needs them.
+
+- **Chain:** the chain's letter.
+
+- **Card:** 1, 2, 3 and so on.
+
+- **Card Theme:** shown on the board while the card is played, so it must not give away an answer.
+
+- **List Question ID:** the list question that ends the card. Leave it empty for no list question.
+
+Then download the sheet as .xlsx and run `python scripts/chain_to_deck.py SHEET.xlsx A --check`. It lists anything that breaks a rule, such as an unticked question, a missing source, a broken link or both halves of a pair. Without `--check` it also adds the deck to the game's files. Someone looks over every new deck before it is released.
+
 ## **5. The Writer’s Cheat Sheet: The Immunity Table**
 
 Use this comprehensive cheat sheet to immunise your questions against Red Cards instantly.

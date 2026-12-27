@@ -298,3 +298,30 @@ def build_deck(sheet: Sheet, chain: str) -> Result:
             "cards": _cards(f"chain-{chain.lower()}", deck_rows, lists, links, rows, placed)}
     warnings = [] if 10 <= len(links) <= 20 else [f"The deck has {len(links)} questions. 10 to 20 is best"]
     return Result(deck, warnings=warnings)
+
+
+def put_deck(decks: List[Dict[str, Any]], deck: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The decks with this one in: in place of its older version, or at the end."""
+    if any(old["deckId"] == deck["deckId"] for old in decks):
+        return [deck if old["deckId"] == deck["deckId"] else old for old in decks]
+    return decks + [deck]
+
+
+def describe(deck: Dict[str, Any]) -> str:
+    """The deck in plain English, for the owner to look over."""
+    lines = [deck["deckName"], deck["deckDescription"]]
+    for number, card in enumerate(deck["cards"], 1):
+        lines += ["", f"Card {number}: {card['parentTheme']}"]
+        for question in card["questions"]:
+            lines += [f"  {question['sheetId']} [{question['category']}] {question['questionText']}",
+                      f"      Answer: {question['answer']}"]
+            if question["acceptedVariants"]:
+                lines.append(f"      Also accept: {', '.join(question['acceptedVariants'])}")
+            if "link" in question:
+                source = question.get("linkFrom")
+                lines.append(f"      Link: {question['link']}" + (f" = {source}" if source else ""))
+        listed = card["listQuestion"]
+        if listed["enabled"]:
+            lines += [f"  {listed['sheetId']} [{listed['listCategory']}, list] {listed['promptText']}",
+                      f"      Any {listed['requiredToPass']} of: {', '.join(listed['correctItems'])}"]
+    return "\n".join(lines)

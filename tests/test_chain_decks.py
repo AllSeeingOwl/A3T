@@ -1,12 +1,14 @@
+import json
 import re
 from pathlib import Path
-
 
 import openpyxl
 import pytest
 
+from scripts import chain_to_deck
 from src import chain_decks
 from src.chain_decks import SheetError, read_sheet
+from src.rooms.decks import DECKS_FILE
 
 HEADERS = {
     "Master Database": ["ID", "Category / Domain", "Difficulty", "Question Type", "Question", "Answer",
@@ -233,3 +235,67 @@ def test_wikipedia_copies_match_the_website_list():
     website = (Path(__file__).parent.parent / "src/utils/sources.ts").read_text(encoding="utf-8")
     listed = re.search(r"WIKIPEDIA_LIKE = \[(.*?)\]", website, re.DOTALL).group(1)
     assert re.findall(r"'([^']+)'", listed) == chain_decks.WIKIPEDIA_LIKE
+
+
+@pytest.fixture
+def decks_file(tmp_path):
+    path = tmp_path / "decks.json"
+    path.write_bytes(DECKS_FILE.read_bytes())
+    return path
+
+
+def run(tmp_path, decks_file, *options, chain="Z", **tabs):
+    return chain_to_deck.main([str(make_sheet(tmp_path, **tabs)), chain, "--decks-file", str(decks_file), *options])
+
+
+def test_adds_the_deck_after_the_built_in_ones(tmp_path, decks_file, capsys):
+    before = decks_file.read_text(encoding="utf-8")
+    built_in = len(json.loads(before))
+    assert run(tmp_path, decks_file) == 0
+    after = decks_file.read_text(encoding="utf-8")
+    assert after.startswith(before.rstrip().removesuffix("]").rstrip())
+    decks = json.loads(after)
+    assert len(decks) == built_in + 1
+    assert decks[-1]["deckId"] == "chain-z"
+    shown = capsys.readouterr().out
+    for part in ("Test Deck", "Six questions.", "Openers", "Q-0002", "Which partner of Sam is a rabbit?",
+                 "Max", "Maximilian", "Animation", "father = Grandfather", "10 to 20 is best"):
+        assert part in shown
+
+
+def test_running_it_again_replaces_only_that_deck(tmp_path, decks_file):
+    run(tmp_path, decks_file)
+    other = {**json.loads(decks_file.read_text(encoding="utf-8"))[-1], "deckId": "chain-y"}
+    decks = json.loads(decks_file.read_text(encoding="utf-8")) + [other]
+    decks_file.write_text(json.dumps(decks), encoding="utf-8")
+    assert run(tmp_path, decks_file, decks=changed(DECKS, 0, **{"Card Theme": "New"})) == 0
+    after = json.loads(decks_file.read_text(encoding="utf-8"))
+    assert [deck["deckId"] for deck in after] == [deck["deckId"] for deck in decks]
+    assert after[-2]["cards"][0]["parentTheme"] == "New"
+    assert after[:-2] + after[-1:] == decks[:-2] + decks[-1:]
+
+
+def test_problems_write_nothing(tmp_path, decks_file, capsys):
+    before = decks_file.read_bytes()
+    questions = changed(changed(QUESTIONS, 1, **{"Safety Checks Passed": False}), 4, Source="https://one.com")
+    assert run(tmp_path, decks_file, questions=questions) == 1
+    assert decks_file.read_bytes() == before
+    shown = capsys.readouterr().out
+    assert "Step 2 (Q-0002): not ticked" in shown
+    assert "Step 5 (Q-0005): needs two sources" in shown
+
+
+def test_check_writes_nothing(tmp_path, decks_file, capsys):
+    before = decks_file.read_bytes()
+    decks = changed(DECKS, 0, **{"List Question ID": "Q-0007"})
+    assert run(tmp_path, decks_file, "--check", decks=decks) == 0
+    assert decks_file.read_bytes() == before
+    shown = capsys.readouterr().out
+    assert "Test Deck" in shown
+    assert "Name three of the five letters." in shown
+    assert "Ay, Bee, Cee, Dee, Ee" in shown
+
+
+def test_sheet_error_is_printed_plainly(tmp_path, decks_file, capsys):
+    assert chain_to_deck.main([str(tmp_path / "missing.xlsx"), "Z", "--decks-file", str(decks_file)]) == 1
+    assert "could not be opened" in capsys.readouterr().out

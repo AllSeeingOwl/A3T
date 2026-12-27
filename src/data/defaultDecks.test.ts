@@ -34,4 +34,11 @@ describe.each((decksData as Deck[]).map((d) => [d.deckName, d] as const))('%s', 
   it('does not give an answer away in its own question', () => {
     questions.forEach((q) => expect(q.questionText.toLowerCase()).not.toContain(q.answer.toLowerCase()));
   });
+
+  it('never has both halves of a pair or the same question twice', () => {
+    const used = [...questions, ...deck.cards.map((c) => c.listQuestion)].filter((q) => q.sheetId);
+    const ids = used.map((q) => q.sheetId);
+    expect(new Set(ids).size).toBe(ids.length);
+    used.forEach((q) => expect(ids, q.sheetId).not.toContain(q.pairId));
+  });
 });
