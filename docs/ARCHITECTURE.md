@@ -30,5 +30,5 @@ A3T (Always A Trivial Triple Threat) is designed as a hybrid full-stack applicat
    - `src/routers/games.py`: Game room lifecycle, answer submissions, and WebSocket broadcasts.
    - `api/routers/generate.py` & `analyze.py`: AI question synthesis and validation.
    - `api/routers/analytics.py` & `admin.py`: Telemetry, flag reviews, and admin actions.
-3. **Model Context Protocol (`mcp/` & `src/mcp_server.py`)**: Exposes question validation, duplicate checks, safety checks, and domain search capabilities to Claude and LLM tool runners.
+3. **Model Context Protocol (`src/mcp_server.py`)**: Exposes question validation, duplicate checks, safety checks, and domain search capabilities to Claude and LLM tool runners.
 4. **Database & Migrations (`alembic/` & `api/models.py`)**: SQLAlchemy models for persistent game state, player histories, and submitted answers with Alembic migration versioning.

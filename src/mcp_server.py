@@ -49,7 +49,7 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
     handlers=[
         logging.FileHandler(LOG_FILE),
-        logging.StreamHandler(sys.stdout)
+        logging.StreamHandler(sys.stderr)  # stdout carries the MCP messages
     ]
 )
 logger = logging.getLogger("a3t_mcp_server")
