@@ -16,10 +16,12 @@ const site = (link: string): string | null => {
 
 // What is wrong with a question's sources, or null if they follow the rule.
 export const sourceProblem = (sources?: string[]): string | null => {
-  if (sources?.length !== 2) return 'needs two sources';
-  const [first, second] = sources.map(site);
-  if (!first || !second) return 'both sources must be full web links';
-  if (WIKIPEDIA_LIKE.some((name) => second.includes(name))) return 'the second source is Wikipedia or a copy of it';
-  if (first === second) return 'both sources are the same site';
+  if (!sources || sources.length < 2) return 'needs two sources';
+  const [first, ...others] = sources.map(site);
+  if (!first || others.some((other) => !other)) return 'both sources must be full web links';
+  // A question about two facts can have extra links, but one must still be a different site.
+  const second = others.filter((other) => !WIKIPEDIA_LIKE.some((name) => other?.includes(name)));
+  if (!second.length) return 'the second source is Wikipedia or a copy of it';
+  if (second.every((other) => other === first)) return 'both sources are the same site';
   return null;
 };

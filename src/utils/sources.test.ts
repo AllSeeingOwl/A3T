@@ -7,7 +7,11 @@ describe('sourceProblem', () => {
   it('accepts Wikipedia backed up by another site', () => {
     expect(sourceProblem([wiki, 'https://www.britannica.com/place/Paris'])).toBeNull();
   });
+  it('accepts extra links, as long as one of them is another site', () => {
+    expect(sourceProblem([wiki, `${wiki}_2`, 'https://www.wwe.com/a', 'https://aew.com/b'])).toBeNull();
+  });
   it.each([
+    [[wiki, `${wiki}_2`, `${wiki}_3`], 'Wikipedia'],
     [undefined, 'two'],
     [[wiki], 'two'],
     [[wiki, 'Britannica'], 'full web links'],

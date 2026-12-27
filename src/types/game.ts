@@ -11,7 +11,9 @@ export interface Question {
   points: number;
   link?: string; // the word in this question that picks up the last answer
   linkFrom?: string; // that word in the last answer, if it only sounds like the link
-  sources?: string[]; // the two sites the answer was checked on; the second is never Wikipedia
+  sources?: string[]; // where the answer was checked: Wikipedia, then at least one other site
+  sheetId?: string; // its ID in the question sheet, if the deck was made from a chain
+  pairId?: string; // the ID of the same fact asked the other way round
 }
 
 export interface ListQuestion {
@@ -22,6 +24,8 @@ export interface ListQuestion {
   requiredToPass: number;
   points: number;
   sources?: string[];
+  sheetId?: string;
+  pairId?: string;
 }
 
 export interface ChainCard {
