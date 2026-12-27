@@ -11,16 +11,20 @@ questions the owner wrote. An owner-written question gets both passes too.
    site, never Wikipedia or a copy of it (Wikiwand, Kiddle, Grokipedia, DBpedia and so on).
    Don't rely on memory. Prefer, in this order:
    - the official source (WWE.com, the game's studio or publisher, the film or TV company);
-   - reference works and specialist databases (Britannica, IMDb, MobyGames, Cagematch);
+   - reference works and specialist databases (Britannica, IMDb, BCDB, MobyGames, Cagematch);
    - established news, games, film and wrestling sites.
 
-   Avoid AI-written answer sites and fan wikis unless nothing better exists.
+   Avoid AI-written answer sites unless nothing better exists. BCDB (bcdb.com) covers cartoons, and
+   takes some of its data from TMDB, so those two can't be a question's only sources.
+
+   A fan wiki (Fandom, Bulbapedia and so on) can be added as an extra link, after the two sources.
+   It never counts as one of them.
 3. **Look for a second right answer.** Ask what else a team could fairly argue for, and reword the
    question until only one answer fits. Check every detail in the question, not just the answer.
 4. **Record both links**, Wikipedia first. Only record a page you found to support the answer.
    - Decks in `src/data/defaultDecks.json`: the question's `sources` list. The tests fail if a
-     question or list question doesn't have two, or if the second is Wikipedia.
-   - The A3T-Q&A-Database sheet: both links in the **Source** cell, one per line. Nothing checks
+     question or list question doesn't have two, or if the second is Wikipedia. Fan wikis aren't counted.
+   - The A3T-Q&A-Database sheet: both links in the **Source** cell, one per line, then any fan wiki link last. Nothing checks
      this automatically.
 5. **If the sources disagree, or there is no second source, don't use the question.** Tell the
    owner what each source says. Don't change the answer of a question they wrote without asking.

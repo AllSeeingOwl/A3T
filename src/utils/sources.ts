@@ -5,6 +5,9 @@ const WIKIPEDIA_LIKE = [
   'kiddle', 'grokipedia', 'dbpedia', 'infogalactic', 'alchetron', 'en-academic',
 ];
 
+// Fan wikis can be extra links, but they never count towards the two sources.
+const FAN_WIKIS = ['fandom.com', 'wikia.', 'wiki.gg', 'fextralife', 'bulbagarden', 'miraheze'];
+
 const site = (link: string): string | null => {
   try {
     const url = new URL(link);
@@ -17,8 +20,10 @@ const site = (link: string): string | null => {
 // What is wrong with a question's sources, or null if they follow the rule.
 export const sourceProblem = (sources?: string[]): string | null => {
   if (!sources || sources.length < 2) return 'needs two sources';
-  const [first, ...others] = sources.map(site);
-  if (!first || others.some((other) => !other)) return 'both sources must be full web links';
+  const sites = sources.map(site);
+  if (sites.some((link) => !link)) return 'both sources must be full web links';
+  const [first, ...others] = sites.filter((link) => !FAN_WIKIS.some((name) => link?.includes(name)));
+  if (!others.length) return "needs two sources that aren't fan wikis";
   // A question about two facts can have extra links, but one must still be a different site.
   const second = others.filter((other) => !WIKIPEDIA_LIKE.some((name) => other?.includes(name)));
   if (!second.length) return 'the second source is Wikipedia or a copy of it';

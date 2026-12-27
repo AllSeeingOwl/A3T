@@ -269,6 +269,24 @@ def test_extra_wikipedia_links_do_not_replace_a_second_site(tmp_path):
     assert result.problems == ["Step 2 (Q-0002): the second source is Wikipedia or a copy of it"]
 
 
+FAN_WIKI = "https://life-is-strange.fandom.com/wiki/Max"
+
+
+def test_a_fan_wiki_can_be_an_extra_link(tmp_path):
+    sources = [WIKI, "https://www.a.com/1", FAN_WIKI]
+    result = build(tmp_path, questions=changed(QUESTIONS, 1, Source="\n".join(sources)))
+    assert result.problems == []
+    assert result.deck["cards"][0]["questions"][1]["sources"] == sources
+
+
+@pytest.mark.parametrize("wiki", [FAN_WIKI, "https://bulbapedia.bulbagarden.net/wiki/Ash", "https://terraria.wiki.gg/wiki/Sam"])
+@pytest.mark.parametrize("other", [WIKI, "https://www.a.com/1"])
+def test_a_fan_wiki_does_not_count_as_a_source(tmp_path, wiki, other):
+    for links in ([other, wiki], [wiki, other]):
+        result = build(tmp_path, questions=changed(QUESTIONS, 1, Source="\n".join(links)))
+        assert result.problems == ["Step 2 (Q-0002): needs two sources that aren't fan wikis"]
+
+
 MAX = "Max (he is described as a rabbity thing)"
 MEMBERS = "Name the team, and three of its other members."
 
@@ -353,6 +371,12 @@ def test_wikipedia_copies_match_the_website_list():
     website = (Path(__file__).parent.parent / "src/utils/sources.ts").read_text(encoding="utf-8")
     listed = re.search(r"WIKIPEDIA_LIKE = \[(.*?)\]", website, re.DOTALL).group(1)
     assert re.findall(r"'([^']+)'", listed) == chain_decks.WIKIPEDIA_LIKE
+
+
+def test_fan_wikis_match_the_website_list():
+    website = (Path(__file__).parent.parent / "src/utils/sources.ts").read_text(encoding="utf-8")
+    listed = re.search(r"FAN_WIKIS = \[(.*?)\]", website, re.DOTALL).group(1)
+    assert re.findall(r"'([^']+)'", listed) == chain_decks.FAN_WIKIS
 
 
 @pytest.fixture

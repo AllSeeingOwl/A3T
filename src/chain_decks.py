@@ -34,6 +34,9 @@ WIKIPEDIA_LIKE = [
     "kiddle", "grokipedia", "dbpedia", "infogalactic", "alchetron", "en-academic",
 ]
 
+# Also in src/utils/sources.ts: fine as extra links, but never one of the two sources.
+FAN_WIKIS = ["fandom.com", "wikia.", "wiki.gg", "fextralife", "bulbagarden", "miraheze"]
+
 
 class SheetError(Exception):
     """Something is wrong with the sheet itself. The message is shown to the owner as it is."""
@@ -127,6 +130,9 @@ def _source_problem(sources: List[str]) -> Optional[str]:
         if url.scheme not in ("http", "https") or not url.hostname:
             return "both sources must be full web links"
         sites.append(re.sub(r"^www\.", "", url.hostname))
+    sites = [site for site in sites if not any(name in site for name in FAN_WIKIS)]
+    if len(sites) < 2:
+        return "needs two sources that aren't fan wikis"
     # A question about two facts can have extra links, but one must still be a different site.
     second = [site for site in sites[1:] if not any(name in site for name in WIKIPEDIA_LIKE)]
     if not second:
