@@ -97,6 +97,46 @@ def test_missing_column_is_explained(tmp_path):
         read_sheet(make_sheet(tmp_path, headers=headers))
 
 
+def add_titles(path, tab, titles, column=1):
+    """Puts title rows above a tab's headings, and can move the whole tab across."""
+    book = openpyxl.load_workbook(path)
+    if column > 1:
+        book[tab].insert_cols(1, column - 1)
+    book[tab].insert_rows(1, len(titles))
+    for row, title in enumerate(titles, 1):
+        book[tab].cell(row, column, title)
+    book.save(path)
+    return path
+
+
+# How the owner's Decks tab is laid out: headings on row 5, starting in column B.
+TITLES = [None, "Trivia Decks Catalog", "Curated trivia card decks and themed card sets", None]
+
+
+@pytest.mark.parametrize("tab", HEADERS)
+def test_finds_the_headings_below_title_rows(tmp_path, tab):
+    plain = read_sheet(make_sheet(tmp_path))
+    assert read_sheet(add_titles(make_sheet(tmp_path), tab, TITLES, column=2)) == plain
+
+
+def test_a_title_that_matches_a_heading_is_not_the_heading_row(tmp_path):
+    plain = read_sheet(make_sheet(tmp_path))
+    assert read_sheet(add_titles(make_sheet(tmp_path), "Decks", ["Deck", None])) == plain
+
+
+def test_missing_column_is_explained_below_title_rows(tmp_path):
+    headers = {**HEADERS, "Decks": ["Deck", "Description", "Chain", "Card", "List Question ID"]}
+    path = add_titles(make_sheet(tmp_path, headers=headers), "Decks", TITLES)
+    with pytest.raises(SheetError, match='The "Decks" tab has no "Card Theme" column'):
+        read_sheet(path)
+
+
+def test_an_empty_tab_is_explained(tmp_path):
+    path = make_sheet(tmp_path, headers={**HEADERS, "Decks": []}, decks=[])
+    with pytest.raises(SheetError, match='The "Decks" tab has no "Deck" column'):
+        read_sheet(path)
+
+
 def test_a_file_that_is_not_a_sheet_is_explained(tmp_path):
     path = tmp_path / "sheet.xlsx"
     path.write_text("hello")

@@ -60,17 +60,22 @@ def _clean(value: Any, header: str) -> Any:
 
 
 def _rows(book: Any, tab: str, columns: List[str], needed: str) -> List[Dict[str, Any]]:
-    """The tab's rows, by column heading. Rows with nothing in the needed column are left out."""
+    """The tab's rows, by column heading. Rows with nothing in the needed column are left out.
+
+    The headings can be on any row, below titles or notes: they are the first row with the most of the columns.
+    """
     if tab not in book.sheetnames:
         raise SheetError(f'The sheet has no "{tab}" tab')
-    rows = book[tab].iter_rows(values_only=True)
-    headers = [_clean(cell, "") for cell in next(rows, ())]
+    rows = list(book[tab].iter_rows(values_only=True))
+    cleaned = [[_clean(cell, "") for cell in row] for row in rows]
+    top = max(range(len(rows)), key=lambda at: len(set(columns) & set(cleaned[at])), default=0)
+    headers = cleaned[top] if rows else []
     for column in columns:
         if column not in headers:
             raise SheetError(f'The "{tab}" tab has no "{column}" column')
     places = {column: headers.index(column) for column in columns}
     found = [{column: _clean(row[at] if at < len(row) else None, column) for column, at in places.items()}
-             for row in rows]
+             for row in rows[top + 1:]]
     return [row for row in found if row[needed] != ""]
 
 
