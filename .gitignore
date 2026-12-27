@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 logs/*.log
+
+# IMDb data: personal use only, never publish
+data/imdb/

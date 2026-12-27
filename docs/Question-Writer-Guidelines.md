@@ -160,6 +160,10 @@ Before a question is used, its answer needs **two sources**. This includes quest
 
 3. **Record both links** in the **Source** column, one per line, then tick **Safety Checks Passed**.
 
+For cartoons, [The Big Cartoon DataBase](https://www.bcdb.com/) is a good second source for voice casts, characters, dates and episodes. It takes some of its data from TMDB, so don't use those two as the only sources.
+
+**Fan wikis are extras.** You can add a fan wiki link (Fandom, Bulbapedia, Mario Wiki and so on) or TV Tropes after the two sources, to help explain a plot or a family tie. It never counts as one of the two.
+
 If the two sources disagree, or you can't find a second one, reword the question or don't use it.
 
 ## **CHECK 1: The "Medium Specification" Rule**

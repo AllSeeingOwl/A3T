@@ -10,7 +10,7 @@ cd "${ROOT_DIR}"
 
 MODE="${1:-stdio}"
 
-echo "Starting A3T Question-Validator MCP Server (Mode: ${MODE})..."
+echo "Starting A3T Question-Validator MCP Server (Mode: ${MODE})..." >&2
 
 if [ "${MODE}" = "--http" ] || [ "${MODE}" = "http" ]; then
     python3 -m src.mcp_server --http

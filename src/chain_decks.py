@@ -34,6 +34,10 @@ WIKIPEDIA_LIKE = [
     "kiddle", "grokipedia", "dbpedia", "infogalactic", "alchetron", "en-academic",
 ]
 
+# Also in src/utils/sources.ts: fine as extra links, but never one of the two sources. "wiki" catches
+# fan wikis with their own address, such as mariowiki.com. Wikipedia and its copies are not fan wikis.
+FAN_WIKIS = ["wiki", "fandom.com", "fextralife", "bulbagarden", "miraheze", "tvtropes"]
+
 
 class SheetError(Exception):
     """Something is wrong with the sheet itself. The message is shown to the owner as it is."""
@@ -60,17 +64,22 @@ def _clean(value: Any, header: str) -> Any:
 
 
 def _rows(book: Any, tab: str, columns: List[str], needed: str) -> List[Dict[str, Any]]:
-    """The tab's rows, by column heading. Rows with nothing in the needed column are left out."""
+    """The tab's rows, by column heading. Rows with nothing in the needed column are left out.
+
+    The headings can be on any row, below titles or notes: they are the first row with the most of the columns.
+    """
     if tab not in book.sheetnames:
         raise SheetError(f'The sheet has no "{tab}" tab')
-    rows = book[tab].iter_rows(values_only=True)
-    headers = [_clean(cell, "") for cell in next(rows, ())]
+    rows = list(book[tab].iter_rows(values_only=True))
+    cleaned = [[_clean(cell, "") for cell in row] for row in rows]
+    top = max(range(len(rows)), key=lambda at: len(set(columns) & set(cleaned[at])), default=0)
+    headers = cleaned[top] if rows else []
     for column in columns:
         if column not in headers:
             raise SheetError(f'The "{tab}" tab has no "{column}" column')
     places = {column: headers.index(column) for column in columns}
     found = [{column: _clean(row[at] if at < len(row) else None, column) for column, at in places.items()}
-             for row in rows]
+             for row in rows[top + 1:]]
     return [row for row in found if row[needed] != ""]
 
 
@@ -110,6 +119,10 @@ def _unreadable(name: str, text: str) -> List[str]:
     return [f"the {name} cell shows an error or a date. Write it as plain text"] if text in ERRORS else []
 
 
+def _site_in(site: str, names: List[str]) -> bool:
+    return any(name in site for name in names)
+
+
 def _source_problem(sources: List[str]) -> Optional[str]:
     if len(sources) < 2:
         return "needs two sources"
@@ -122,8 +135,11 @@ def _source_problem(sources: List[str]) -> Optional[str]:
         if url.scheme not in ("http", "https") or not url.hostname:
             return "both sources must be full web links"
         sites.append(re.sub(r"^www\.", "", url.hostname))
+    sites = [site for site in sites if _site_in(site, WIKIPEDIA_LIKE) or not _site_in(site, FAN_WIKIS)]
+    if len(sites) < 2:
+        return "needs two sources that aren't fan wikis"
     # A question about two facts can have extra links, but one must still be a different site.
-    second = [site for site in sites[1:] if not any(name in site for name in WIKIPEDIA_LIKE)]
+    second = [site for site in sites[1:] if not _site_in(site, WIKIPEDIA_LIKE)]
     if not second:
         return "the second source is Wikipedia or a copy of it"
     return "both sources are the same site" if set(second) == {sites[0]} else None
