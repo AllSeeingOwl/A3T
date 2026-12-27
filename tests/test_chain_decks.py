@@ -216,6 +216,18 @@ def test_refuses(tmp_path, tabs, problem):
     assert any(problem in found for found in result.problems), result.problems
 
 
+def test_a_question_can_have_more_than_two_sources(tmp_path):
+    sources = [WIKI, "https://en.wikipedia.org/wiki/Sam", "https://www.a.com/1", "https://b.com/2"]
+    result = build(tmp_path, questions=changed(QUESTIONS, 1, Source="\n".join(sources)))
+    assert result.problems == []
+    assert result.deck["cards"][0]["questions"][1]["sources"] == sources
+
+
+def test_extra_wikipedia_links_do_not_replace_a_second_site(tmp_path):
+    result = build(tmp_path, questions=changed(QUESTIONS, 1, Source=f"{WIKI}\n{WIKI}_2\n{WIKI}_3"))
+    assert result.problems == ["Step 2 (Q-0002): the second source is Wikipedia or a copy of it"]
+
+
 def test_a_chain_that_is_not_there_is_the_only_problem(tmp_path):
     assert build(tmp_path, chain="Q").problems == ['Chain Q is not in the "Linked Chains" tab']
 

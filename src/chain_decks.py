@@ -95,7 +95,7 @@ def _split_answer(text: str) -> Tuple[str, List[str]]:
 
 
 def _source_problem(sources: List[str]) -> Optional[str]:
-    if len(sources) != 2:
+    if len(sources) < 2:
         return "needs two sources"
     sites = []
     for source in sources:
@@ -106,9 +106,11 @@ def _source_problem(sources: List[str]) -> Optional[str]:
         if url.scheme not in ("http", "https") or not url.hostname:
             return "both sources must be full web links"
         sites.append(re.sub(r"^www\.", "", url.hostname))
-    if any(name in sites[1] for name in WIKIPEDIA_LIKE):
+    # A question about two facts can have extra links, but one must still be a different site.
+    second = [site for site in sites[1:] if not any(name in site for name in WIKIPEDIA_LIKE)]
+    if not second:
         return "the second source is Wikipedia or a copy of it"
-    return "both sources are the same site" if sites[0] == sites[1] else None
+    return "both sources are the same site" if set(second) == {sites[0]} else None
 
 
 def _sources(row: Dict[str, Any]) -> List[str]:
