@@ -17,7 +17,7 @@ questions the owner wrote. An owner-written question gets both passes too.
    Avoid AI-written answer sites unless nothing better exists. BCDB (bcdb.com) covers cartoons, and
    takes some of its data from TMDB, so those two can't be a question's only sources.
 
-   A fan wiki (Fandom, Bulbapedia and so on) can be added as an extra link, after the two sources.
+   A fan wiki (Fandom, Bulbapedia, Mario Wiki and so on) or TV Tropes can be added as an extra link, after the two sources.
    It never counts as one of them.
 3. **Look for a second right answer.** Ask what else a team could fairly argue for, and reword the
    question until only one answer fits. Check every detail in the question, not just the answer.

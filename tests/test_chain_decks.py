@@ -279,7 +279,10 @@ def test_a_fan_wiki_can_be_an_extra_link(tmp_path):
     assert result.deck["cards"][0]["questions"][1]["sources"] == sources
 
 
-@pytest.mark.parametrize("wiki", [FAN_WIKI, "https://bulbapedia.bulbagarden.net/wiki/Ash", "https://terraria.wiki.gg/wiki/Sam"])
+@pytest.mark.parametrize("wiki", [FAN_WIKI, "https://bulbapedia.bulbagarden.net/wiki/Ash",
+                                  "https://terraria.wiki.gg/wiki/Sam",
+                                  "https://www.mariowiki.com/Luigi", "https://strategywiki.org/wiki/Max",
+                                  "https://tvtropes.org/pmwiki/pmwiki.php/Main/Max"])
 @pytest.mark.parametrize("other", [WIKI, "https://www.a.com/1"])
 def test_a_fan_wiki_does_not_count_as_a_source(tmp_path, wiki, other):
     for links in ([other, wiki], [wiki, other]):

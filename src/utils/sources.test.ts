@@ -24,7 +24,8 @@ describe('sourceProblem', () => {
 
   it('lets a fan wiki be an extra link, but never one of the two', () => {
     const [wikipedia, news] = ['https://en.wikipedia.org/wiki/Max', 'https://www.cbr.com/max'];
-    const fanWikis = ['https://sonic.fandom.com/wiki/Max', 'https://bulbapedia.bulbagarden.net/wiki/Ash'];
+    const fanWikis = ['https://sonic.fandom.com/wiki/Max', 'https://bulbapedia.bulbagarden.net/wiki/Ash',
+      'https://www.mariowiki.com/Luigi', 'https://strategywiki.org/wiki/Max', 'https://tvtropes.org/pmwiki/pmwiki.php/Main/Max'];
     fanWikis.forEach((wiki) => {
       expect(sourceProblem([wikipedia, news, wiki])).toBeNull();
       expect(sourceProblem([wikipedia, wiki])).toBe("needs two sources that aren't fan wikis");

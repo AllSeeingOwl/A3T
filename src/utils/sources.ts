@@ -5,8 +5,11 @@ const WIKIPEDIA_LIKE = [
   'kiddle', 'grokipedia', 'dbpedia', 'infogalactic', 'alchetron', 'en-academic',
 ];
 
-// Fan wikis can be extra links, but they never count towards the two sources.
-const FAN_WIKIS = ['fandom.com', 'wikia.', 'wiki.gg', 'fextralife', 'bulbagarden', 'miraheze'];
+// Fan wikis can be extra links, but they never count towards the two sources. "wiki" catches the ones
+// with their own address, such as mariowiki.com. Wikipedia and its copies are not fan wikis.
+const FAN_WIKIS = ['wiki', 'fandom.com', 'fextralife', 'bulbagarden', 'miraheze', 'tvtropes'];
+
+const siteIn = (link: string | null, names: string[]) => names.some((name) => link?.includes(name));
 
 const site = (link: string): string | null => {
   try {
@@ -22,10 +25,10 @@ export const sourceProblem = (sources?: string[]): string | null => {
   if (!sources || sources.length < 2) return 'needs two sources';
   const sites = sources.map(site);
   if (sites.some((link) => !link)) return 'both sources must be full web links';
-  const [first, ...others] = sites.filter((link) => !FAN_WIKIS.some((name) => link?.includes(name)));
+  const [first, ...others] = sites.filter((link) => siteIn(link, WIKIPEDIA_LIKE) || !siteIn(link, FAN_WIKIS));
   if (!others.length) return "needs two sources that aren't fan wikis";
   // A question about two facts can have extra links, but one must still be a different site.
-  const second = others.filter((other) => !WIKIPEDIA_LIKE.some((name) => other?.includes(name)));
+  const second = others.filter((other) => !siteIn(other, WIKIPEDIA_LIKE));
   if (!second.length) return 'the second source is Wikipedia or a copy of it';
   if (second.every((other) => other === first)) return 'both sources are the same site';
   return null;
