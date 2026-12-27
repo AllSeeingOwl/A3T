@@ -1,9 +1,11 @@
-import copy
-import json
+import re
+from pathlib import Path
+
 
 import openpyxl
 import pytest
 
+from src import chain_decks
 from src.chain_decks import SheetError, read_sheet
 
 HEADERS = {
@@ -98,3 +100,136 @@ def test_a_file_that_is_not_a_sheet_is_explained(tmp_path):
     for bad in (path, tmp_path / "missing.xlsx"):
         with pytest.raises(SheetError, match="could not be opened"):
             read_sheet(bad)
+
+
+def changed(rows, at, **changes):
+    return [{**row, **changes} if i == at else row for i, row in enumerate(rows)]
+
+
+def build(tmp_path, chain="Z", **tabs):
+    return chain_decks.build_deck(read_sheet(make_sheet(tmp_path, **tabs)), chain)
+
+
+def test_builds_a_deck(tmp_path):
+    result = build(tmp_path)
+    assert result.problems == []
+    deck = result.deck
+    assert (deck["deckId"], deck["deckName"], deck["deckDescription"]) == ("chain-z", "Test Deck", "Six questions.")
+    assert [card["cardId"] for card in deck["cards"]] == ["chain-z-001", "chain-z-002"]
+
+    def sources(id):
+        return [f"https://en.wikipedia.org/wiki/{id}", f"https://www.example.com/{id}"]
+
+    assert deck["cards"][0] == {
+        "cardId": "chain-z-001",
+        "parentTheme": "Openers",
+        "bridgeLinkExplanation": "Bruno Sammartino > Sam. Max > Max.",
+        "questions": [
+            {"step": 0, "category": "Pro Wrestling", "questionText": "Which champion was born in Italy?",
+             "answer": "Bruno Sammartino", "acceptedVariants": [], "points": 1,
+             "sources": sources("Q-0001"), "sheetId": "Q-0001"},
+            {"step": 1, "category": "Animation", "questionText": "Which partner of Sam is a rabbit?",
+             "answer": "Max", "acceptedVariants": ["Maximilian"], "points": 1, "link": "Sam",
+             "sources": sources("Q-0002"), "sheetId": "Q-0002"},
+            {"step": 2, "category": "Video Games", "questionText": "Which game stars Max Caulfield?",
+             "answer": "Life is Strange", "acceptedVariants": [], "points": 1, "link": "Max",
+             "sources": sources("Q-0003"), "sheetId": "Q-0003"},
+        ],
+        "listQuestion": {"enabled": False, "listCategory": "Animation", "promptText": "", "correctItems": [],
+                         "requiredToPass": 0, "points": 0},
+    }
+    first, _, last = deck["cards"][1]["questions"]
+    assert first["pairId"] == "Q-0009"
+    assert (last["link"], last["linkFrom"]) == ("father", "Grandfather")
+
+
+def test_builds_a_list_question(tmp_path):
+    decks = changed(changed(DECKS, 0, **{"List Question ID": "Q-0007"}), 1, **{"List Question ID": "Q-0008"})
+    result = build(tmp_path, decks=decks)
+    assert result.problems == []
+    assert result.deck["cards"][0]["listQuestion"] == {
+        "enabled": True, "listCategory": "Video Games", "promptText": "Name three of the five letters.",
+        "correctItems": ["Ay", "Bee", "Cee", "Dee", "Ee"], "requiredToPass": 3, "points": 3,
+        "sources": ["https://en.wikipedia.org/wiki/Q-0007", "https://www.example.com/Q-0007"], "sheetId": "Q-0007"}
+    second = result.deck["cards"][1]["listQuestion"]
+    assert (second["listCategory"], second["correctItems"], second["requiredToPass"]) == (
+        "Pro Wrestling", ["One", "Two", "Three"], 3)
+
+
+def test_reports_every_problem_at_once(tmp_path):
+    questions = changed(changed(QUESTIONS, 1, **{"Safety Checks Passed": False}), 4, Source="https://one.com")
+    result = build(tmp_path, questions=questions)
+    assert result.deck is None
+    assert result.problems == ["Step 2 (Q-0002): not ticked", "Step 5 (Q-0005): needs two sources"]
+
+
+LIST = {"List Question ID": "Q-0007"}
+WIKI = "https://en.wikipedia.org/wiki/Max"
+
+
+@pytest.mark.parametrize("tabs, problem", [
+    ({"chains": changed(CHAIN, 1, ID="Q-9999")}, "Step 2 (Q-9999): not in the Master Database"),
+    ({"questions": changed(QUESTIONS, 1, **{"Safety Checks Passed": False})}, "Step 2 (Q-0002): not ticked"),
+    ({"questions": changed(QUESTIONS, 1, Answer=None)}, "Step 2 (Q-0002): has no answer"),
+    ({"questions": changed(QUESTIONS, 1, Source=WIKI)}, "Step 2 (Q-0002): needs two sources"),
+    ({"questions": changed(QUESTIONS, 1, Source=WIKI + "\nexample.com")}, "both sources must be full web links"),
+    ({"questions": changed(QUESTIONS, 1, Source="https://a.com\n" + WIKI)}, "the second source is Wikipedia or a copy"),
+    ({"questions": changed(QUESTIONS, 1, Source="https://a.com/1\nhttps://www.a.com/2")},
+     "both sources are the same site"),
+    ({"chains": changed(CHAIN, 1, **{"The Link": None})}, "Step 2 (Q-0002): No link to the last answer."),
+    ({"chains": changed(CHAIN, 1, **{"The Link": "Bruno"})}, "The question doesn't contain its link, 'Bruno'."),
+    ({"chains": changed(CHAIN, 1, **{"The Link": "rabbit"})}, "'Bruno Sammartino', doesn't contain 'rabbit'."),
+    ({"questions": changed(QUESTIONS, 1, Answer="The rabbit one (accept Max)")},
+     "Step 3 (Q-0003): the link 'Max' is only in the \"(accept ...)\" part of the last answer"),
+    ({"questions": changed(QUESTIONS, 1, **{"Category / Domain": "Video Games"})},
+     "Card 1 needs one Animation, one Video Games and one Pro Wrestling question, "
+     "but has Pro Wrestling, Video Games, Video Games"),
+    ({"chains": changed(CHAIN, 5, ID="Q-0001")}, "Q-0001 is in the deck more than once"),
+    ({"questions": changed(QUESTIONS, 0, Pair="Q-0005")}, "Q-0001 and Q-0005 are a pair"),
+    ({"questions": changed(QUESTIONS, 6, Pair="Q-0001"), "decks": changed(DECKS, 1, **LIST)},
+     "Q-0001 and Q-0007 are a pair"),
+    ({"chains": CHAIN[:5]}, "The chain has 5 questions, which doesn't divide into cards of three"),
+    ({"chains": changed(CHAIN, 2, Step=2)}, "The chain's steps must be 1 to 6, each once, but are 1, 2, 2, 4, 5, 6"),
+    ({"chains": changed(CHAIN, 5, Step=7)}, "The chain's steps must be 1 to 6, each once, but are 1, 2, 3, 4, 5, 7"),
+    ({"chains": changed(CHAIN, 5, Step="last")}, "each once, but are 1, 2, 3, 4, 5, last"),
+    ({"questions": changed(QUESTIONS, 1, Question="Is Sam's partner Max a rabbit?")},
+     "Step 2 (Q-0002): the question contains its own answer, 'Max'"),
+    ({"chains": changed(CHAIN, 5, ID="Q-0007")}, "Step 6 (Q-0007): is a list question"),
+    ({"decks": changed(DECKS, 0, **{"List Question ID": "Q-0009"})}, "Card 1's list (Q-0009): is not a list question"),
+    ({"decks": changed(DECKS, 0, **{"List Question ID": "Q-9999"})}, "Card 1's list (Q-9999): not in the Master"),
+    ({"questions": changed(QUESTIONS, 6, Answer="Ay, Bee"), "decks": changed(DECKS, 0, **LIST)},
+     "Card 1's list (Q-0007): asks for 3 answers but only has 2"),
+    ({"decks": []}, 'The "Decks" tab has no rows for chain Z'),
+    ({"decks": changed(DECKS, 1, Card=3)}, 'The "Decks" tab needs cards 1 to 2 for chain Z, each once, but has 1, 3'),
+    ({"decks": changed(DECKS, 1, Deck="Other")}, "The deck has more than one name: Test Deck, Other"),
+    ({"decks": changed(DECKS, 1, Description="Other")}, "The deck has more than one description"),
+    ({"decks": changed(DECKS, 0, Deck=None)}, "The deck has no name"),
+    ({"decks": changed(DECKS, 0, Description=None)}, "The deck has no description"),
+    ({"decks": changed(DECKS, 1, **{"Card Theme": None})}, "Card 2 has no theme"),
+    ({"decks": changed(DECKS, 0, **{"Card Theme": "To the Max"})}, "Card 1's theme gives away the answer 'Max'"),
+])
+def test_refuses(tmp_path, tabs, problem):
+    result = build(tmp_path, **tabs)
+    assert result.deck is None
+    assert any(problem in found for found in result.problems), result.problems
+
+
+def test_a_chain_that_is_not_there_is_the_only_problem(tmp_path):
+    assert build(tmp_path, chain="Q").problems == ['Chain Q is not in the "Linked Chains" tab']
+
+
+def test_a_theme_can_contain_part_of_a_longer_word(tmp_path):
+    result = build(tmp_path, decks=changed(DECKS, 0, **{"Card Theme": "Maximum Power"}))
+    assert result.problems == []
+
+
+def test_short_chain_only_warns(tmp_path):
+    result = build(tmp_path, chain="z")
+    assert result.deck
+    assert result.warnings == ["The deck has 6 questions. 10 to 20 is best"]
+
+
+def test_wikipedia_copies_match_the_website_list():
+    website = (Path(__file__).parent.parent / "src/utils/sources.ts").read_text(encoding="utf-8")
+    listed = re.search(r"WIKIPEDIA_LIKE = \[(.*?)\]", website, re.DOTALL).group(1)
+    assert re.findall(r"'([^']+)'", listed) == chain_decks.WIKIPEDIA_LIKE
