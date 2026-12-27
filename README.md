@@ -32,6 +32,7 @@ The guides below explain the rules, how to write questions, and how the app is b
 - **[Game Design Document](./docs/Game-Design-Document.md)** — Complete ruleset, difficulty tiers, and host guidelines
 - **[Rules Reference](./docs/Rules-Reference.md)** — Quick lookup for gameplay rules and Red Card system
 - **[Question Writer Guidelines](./docs/Question-Writer-Guidelines.md)** — Guide for creating and validating questions
+- **[Fact-Check Sources](./docs/FACT_CHECK_SOURCES.md)** — Where to check each kind of answer, with backups
 - **[Technical Specification](./Digital%20PoC%20Technical%20Specification.md)** — Architecture and implementation details
 - **[Render Deployment Guide](./docs/RENDER_DEPLOYMENT.md)** — Step-by-step setup guide and Render Blueprint details for hosting A3T on Render
 - **[GitHub Workflows & Automated PRs](./docs/GITHUB_WORKFLOWS.md)** — Automated PR question validation, quality reports, auto-merge, and deployment workflows
@@ -45,7 +46,7 @@ The project includes a production-ready **Model Context Protocol (MCP)** server 
 
 ### 🛠️ Features & Available MCP Tools
 
-The server exposes 8 primary MCP tools:
+The server exposes 9 primary MCP tools:
 
 1. **`validate_question`**: Check CSV schema compliance and safety rules for a single question.
 2. **`check_duplicates`**: Search for similar questions in `data/questions.csv` using fuzzy string matching (`fuzzywuzzy`).
@@ -55,6 +56,11 @@ The server exposes 8 primary MCP tools:
 6. **`list_themes`**: Retrieve all available themes and sub-themes from the Theme Encyclopedia.
 7. **`find_questions_by_domain`**: Filter questions by core domain (`Animation`, `Video Games`, `Pro Wrestling`).
 8. **`validate_chain`**: Validate three or more questions, up to a whole deck, for answer links, category flow, and safety compliance.
+9. **`fact_check`**: Compare a film or TV answer (cast and voices, episode titles, or year) with TVmaze, TMDB and an offline IMDb copy. It says "supports", "conflicts" or "can't tell" and gives links to open.
+
+TV checks work with no setup. For films, set `TMDB_ACCESS_TOKEN` or build the IMDb copy with `python3 -m src.imdb_files`.
+Run `python3 -m src.fact_check --demo` to try real questions. [Fact-check sources](./docs/FACT_CHECK_SOURCES.md) has setup, limits and backups for every topic.
+This product uses the TMDB API but is not endorsed or certified by TMDB. TV data from [TVmaze](https://www.tvmaze.com), CC BY-SA 4.0.
 
 ---
 

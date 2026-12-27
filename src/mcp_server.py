@@ -2,7 +2,7 @@ import json
 import logging
 import os
 import sys
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Union
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -27,6 +27,7 @@ except (ImportError, ModuleNotFoundError):
                 pass
 
 from src.csv_parser import parse_csv_content
+from src.fact_check import fact_check as run_fact_check
 from src.question_source import load_questions
 from src.validators import (
     validate_question as val_q,
@@ -271,6 +272,47 @@ def validate_chain(questions: List[Dict[str, Any]]) -> Dict[str, Any]:
             "message": f"Error validating chain: {str(e)}",
             "data": {},
             "violations": ["Chain validation execution error."],
+            "suggestions": []
+        }
+
+
+# MCP only, with no HTTP endpoint: the public API would let anyone use up the TMDB token.
+@mcp_server.tool()
+def fact_check(
+    kind: str,
+    title: str,
+    answer: Union[str, List[str]],
+    character: str = "",
+    year: Optional[int] = None,
+    media: str = "",
+    source: str = "",
+    title_id: Union[int, str, None] = None,
+    containing: str = "",
+) -> Dict[str, Any]:
+    """
+    Compare a film or TV answer with TVmaze, TMDB and an offline IMDb copy, whichever are set up:
+    "supports", "conflicts" or "can't tell" (which includes the sources disagreeing), with links.
+
+    kind "cast": who plays or voices `character` in `title`.
+    kind "episodes": whether every episode in `answer` (a list) exists. Set `containing` to a word
+    the titles share (e.g. "Road") to look for ones the answer missed.
+    kind "year": the release or first broadcast year.
+    media is "movie" or "tv": always give it if you know. If several titles match, call again with
+    one option's media, source and title_id.
+
+    Not for video games, wrestling, plot or dialogue: see docs/FACT_CHECK_SOURCES.md for those.
+    "supports" is not approval: follow the two-source rule in CLAUDE.md, and have a person open the link.
+    """
+    logger.info("Tool called: fact_check (kind='%s', title='%s')", kind, title)
+    try:
+        return run_fact_check(kind, title, answer, character, year, media, source, title_id, containing)
+    except Exception as e:
+        logger.error("Error in fact_check: %s", str(e), exc_info=True)
+        return {
+            "success": False,
+            "message": f"Error checking the answer: {str(e)}",
+            "data": {},
+            "violations": [],
             "suggestions": []
         }
 
