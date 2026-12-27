@@ -33,7 +33,7 @@ built-in decks changing.
 
 1. **A new `Decks` tab in the sheet**, one row per card: Deck, Description, Chain, Card, Card
    Theme, List Question ID. This holds what a chain doesn't: names, and the list question that
-   ends each card.
+   can end a card. The list question is optional: only two of the six built-in cards have one.
 2. **The tool reads a downloaded copy of the sheet** (Master Database, Linked Chains, Decks) and
    splits the chain into cards of three.
 3. **It checks everything, lists every problem at once, and writes nothing if there are any:**
