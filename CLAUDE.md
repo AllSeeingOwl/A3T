@@ -38,3 +38,9 @@ If Wikipedia has nothing on a fact, use two other independent sites.
 
 Each question in a deck contains the last answer, a word from it, or a word that sounds like it.
 See CHECK 8 in `docs/Question-Writer-Guidelines.md`.
+
+## Cloud environment: keep the backup up to date
+
+`docs/ENVIRONMENT.md` is a copy of the A3T cloud environment's allowed sites and settings. When you add or
+remove a site, or change a setting, update the page and its date in the same session. The repository is
+public, so never write a token or key there.
