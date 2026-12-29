@@ -83,9 +83,18 @@ class TVmaze:
     def by_id(self, media, title_id):
         return self._option(self.get(f"/shows/{title_id}"))
 
-    def cast(self, found):
-        return [(c["person"]["name"], (c.get("character") or {}).get("name") or "")
+    def credits(self, found):
+        return [(c["person"].get("id"), c["person"]["name"], (c.get("character") or {}).get("name") or "")
                 for c in self.get(f"/shows/{found['title_id']}/cast")]
+
+    def people(self, name):
+        found = [h["person"] for h in self.get("/search/people", q=name)]
+        return [(p["id"], p["name"], p.get("url")) for p in found if plain(p["name"]) == plain(name)]
+
+    def titles_of(self, person_id):
+        listed = self.get(f"/people/{person_id}/castcredits", **{"embed[]": ["show", "character"]})
+        return [(self._option(c["_embedded"]["show"]), c["_embedded"]["character"].get("name") or "", 0)
+                for c in listed]
 
     def episodes(self, found):
         return [(e.get("season"), e.get("number"), e.get("name"))
@@ -129,12 +138,22 @@ class TMDB:
     def by_id(self, media, title_id):
         return self._option(self.get(f"/{media}/{title_id}"), media)
 
-    def cast(self, found):
+    def credits(self, found):
         if found["media"] == "movie":
             cast = self.get(f"/movie/{found['title_id']}/credits").get("cast", [])
-            return [(c.get("name", ""), c.get("character") or "") for c in cast]
+            return [(c.get("id"), c.get("name", ""), c.get("character") or "") for c in cast]
         cast = self.get(f"/tv/{found['title_id']}/aggregate_credits").get("cast", [])
-        return [(c.get("name", ""), r.get("character") or "") for c in cast for r in c.get("roles", [])]
+        return [(c.get("id"), c.get("name", ""), r.get("character") or "") for c in cast for r in c.get("roles", [])]
+
+    def people(self, name):
+        found = self.get("/search/person", query=name)["results"]
+        return [(p["id"], p["name"], f"https://www.themoviedb.org/person/{p['id']}")
+                for p in found if plain(p["name"]) == plain(name)]
+
+    def titles_of(self, person_id):
+        cast = self.get(f"/person/{person_id}/combined_credits")["cast"]
+        return [(self._option(c, c["media_type"]), c.get("character") or "", c.get("vote_count") or 0)
+                for c in cast if not c.get("adult")]
 
     def episodes(self, found):
         episodes = []
@@ -157,6 +176,7 @@ class IMDb:
             raise LookupFailed("has no offline copy yet (run python3 -m src.imdb_files)")
         try:
             db = sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)
+            db.create_function("plain", 1, plain)
             try:
                 return db.execute(sql, values).fetchall()
             finally:
@@ -179,9 +199,18 @@ class IMDb:
             raise LookupFailed(f"has no animated title {title_id}")
         return self._options(rows)[0]
 
-    def cast(self, found):
-        return self.ask("SELECT p.name, character FROM cast_list JOIN people p ON p.id = person WHERE title = ?",
+    def credits(self, found):
+        return self.ask("SELECT p.id, p.name, character FROM cast_list JOIN people p ON p.id = person WHERE title = ?",
                         found["title_id"])
+
+    def people(self, name):
+        rows = self.ask("SELECT id, name FROM people WHERE plain(name) = ?", plain(name))
+        return [(i, n, f"https://www.imdb.com/name/{i}/") for i, n in rows]
+
+    def titles_of(self, person_id):
+        rows = self.ask("SELECT t.id, media, name, year, character FROM cast_list JOIN titles t ON t.id = title "
+                        "WHERE person = ?", person_id)
+        return [(self._options([r[:4]])[0], r[4], 0) for r in rows]
 
     def episodes(self, found):
         return self.ask("SELECT season, number, name FROM episodes WHERE show = ?", found["title_id"])
@@ -276,7 +305,7 @@ def ask_source(source, kind, title, answers, character, year, media, title_id, c
             if unread:
                 notes.append(f"{name} had more search results than were read. Check the link is the right title.")
         if kind == "cast":
-            finding = check_cast(name, source.cast(found), answers, character)
+            finding = check_cast(name, [c[1:] for c in source.credits(found)], answers, character)
         elif kind == "episodes":
             finding = check_episodes(name, source.episodes(found), answers, containing)
         else:

@@ -29,6 +29,7 @@ except (ImportError, ModuleNotFoundError):
 from src.csv_parser import parse_csv_content
 from src.fact_check import fact_check as run_fact_check
 from src.question_source import load_questions
+from src.shared_cast import shared_cast as run_shared_cast
 from src.validators import (
     validate_question as val_q,
     check_duplicates as chk_dup,
@@ -311,6 +312,34 @@ def fact_check(
         return {
             "success": False,
             "message": f"Error checking the answer: {str(e)}",
+            "data": {},
+            "violations": [],
+            "suggestions": []
+        }
+
+
+# MCP only, like fact_check.
+@mcp_server.tool()
+def shared_cast(kind: str, first: str, second: str, media_first: str = "", media_second: str = "") -> Dict[str, Any]:
+    """
+    Find what two titles, or two people, have in common in TVmaze, TMDB and the offline IMDb copy.
+
+    kind "titles": everyone credited in both `first` and `second`. Use it on "who was in both X and Y?"
+    to look for a second right answer. Add the year if you know it: "Aladdin (1992)". Set media_first
+    and media_second to "movie" or "tv". If several titles match, use one option's link as the title.
+    kind "people": the films and series two actors share, best known first. Use it to link questions.
+
+    Cast only, not crew, and the lists have gaps: finding nobody doesn't prove there is nobody.
+    A result is a lead, not a source: follow the two-source rule in CLAUDE.md before using it.
+    """
+    logger.info("Tool called: shared_cast (kind='%s', first='%s', second='%s')", kind, first, second)
+    try:
+        return run_shared_cast(kind, first, second, media_first, media_second)
+    except Exception as e:
+        logger.error("Error in shared_cast: %s", str(e), exc_info=True)
+        return {
+            "success": False,
+            "message": f"Error looking up the cast: {str(e)}",
             "data": {},
             "violations": [],
             "suggestions": []

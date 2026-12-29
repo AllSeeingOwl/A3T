@@ -32,6 +32,22 @@ Run the command again to refresh it.
 **Why it compares:** on the day this was written, TVmaze credited Luigi in *The Adventures of Super Mario
 Bros. 3* to Danny Wells. TMDB and IMDb credit Tony Rosato. Danny Wells was Luigi in the series before it.
 
+## What `shared_cast` does
+
+It uses the same three sources to look for overlaps:
+
+```bash
+python3 -m src.shared_cast titles "Aladdin (1992)" "Robots (2005)" --media-first movie --media-second movie
+python3 -m src.shared_cast people "Tom Kenny" "Tara Strong"
+```
+
+- **Two titles:** everyone credited in both. Use it on "who was in both?" questions to look for a second right answer.
+- **Two people:** the films and series they share, best known first. Use it to find links between questions.
+
+If a title is ambiguous it lists the choices: run it again with the right one's link in place of the title.
+It covers cast, not crew, and every source has gaps, so an empty list proves nothing. Treat a result as a lead
+and check it against two sources as usual.
+
 ## Others, not connected
 
 | Source | Good for | Key | Note |
