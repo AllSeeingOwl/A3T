@@ -81,6 +81,7 @@ def build(folder: Path, target: Path) -> Dict[str, int]:
                 db.execute("INSERT INTO people VALUES (?,?)", (r[0], r[1]))
         db.executescript(
             "CREATE INDEX a ON lookup (plain); CREATE INDEX b ON cast_list (title); CREATE INDEX c ON episodes (show);"
+            "CREATE INDEX d ON cast_list (person);"
         )
         db.execute("INSERT INTO built VALUES (?)", (datetime.date.today().isoformat(),))
         db.commit()

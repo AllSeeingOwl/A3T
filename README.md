@@ -46,7 +46,7 @@ The project includes a production-ready **Model Context Protocol (MCP)** server 
 
 ### 🛠️ Features & Available MCP Tools
 
-The server exposes 9 primary MCP tools:
+The server exposes 10 primary MCP tools:
 
 1. **`validate_question`**: Check CSV schema compliance and safety rules for a single question.
 2. **`check_duplicates`**: Search for similar questions in `data/questions.csv` using fuzzy string matching (`fuzzywuzzy`).
@@ -57,6 +57,7 @@ The server exposes 9 primary MCP tools:
 7. **`find_questions_by_domain`**: Filter questions by core domain (`Animation`, `Video Games`, `Pro Wrestling`).
 8. **`validate_chain`**: Validate three or more questions, up to a whole deck, for answer links, category flow, and safety compliance.
 9. **`fact_check`**: Compare a film or TV answer (cast and voices, episode titles, or year) with TVmaze, TMDB and an offline IMDb copy. It says "supports", "conflicts" or "can't tell" and gives links to open.
+10. **`shared_cast`**: List everyone credited in both of two titles, to spot a second right answer, or the titles two actors share, to link questions.
 
 TV checks work with no setup. For films, set `TMDB_ACCESS_TOKEN` or build the IMDb copy with `python3 -m src.imdb_files`.
 Run `python3 -m src.fact_check --demo` to try real questions. [Fact-check sources](./docs/FACT_CHECK_SOURCES.md) has setup, limits and backups for every topic.
