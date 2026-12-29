@@ -1,0 +1,36 @@
+name: Weekly Question Quality Report
+
+on:
+  schedule:
+    - cron: '0 7 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    name: Audit the full question bank
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install validation dependencies
+        run: python -m pip install fuzzywuzzy python-Levenshtein PyYAML
+
+      - name: Generate full-bank report
+        run: |
+          python scripts/weekly_question_quality_report.py \
+            --output-dir "$RUNNER_TEMP/a3t-quality-report"
+
+      - name: Retain detailed report
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-question-quality-report
+          path: ${{ runner.temp }}/a3t-quality-report/
+          retention-days: 30
