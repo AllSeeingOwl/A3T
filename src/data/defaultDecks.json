@@ -2,7 +2,7 @@
   {
     "_comment": "NOTE: This file contains seed data (default decks) for local development and testing of the digital game board interface. For the complete production question database, please refer to the CSV file located at `data/questions.csv`. The application includes utilities (`src/hooks/useQuestionDatabase.ts`) to parse and load the full CSV data.",
     "deckId": "uk-invasion-01",
-    "deckName": "The UK Crossover Special",
+    "deckName": "Pillar to Post",
     "deckDescription": "Classic British animation, a legendary Scottish-made game, and a British wrestling great.",
     "cards": [
       {
@@ -81,7 +81,7 @@
   },
   {
     "deckId": "robots-and-rebel-01",
-    "deckName": "Sparks & Sledgehammers",
+    "deckName": "Full Metal Racket",
     "deckDescription": "Mechanical titans, giant robots, and WWE at its most hardcore.",
     "cards": [
       {
@@ -145,8 +145,8 @@
   },
   {
     "deckId": "unbroken-chain-01",
-    "deckName": "The Unbroken Chain",
-    "deckDescription": "Twelve questions, one chain. Every answer is hidden in the next question.",
+    "deckName": "The Not-So-Missing Link",
+    "deckDescription": "Twelve questions, each leading to the next. Every answer is hidden in the next question.",
     "cards": [
       {
         "cardId": "unbroken-001",
