@@ -1,6 +1,6 @@
 # Year, decade and month themes: design
 
-**Status:** approved on 31 December 2026. The guide is updated; the deck is a draft waiting for the owner.
+**Status:** approved on 31 December 2026. The guide is updated, and the owner approved the deck the same day. It is in `src/data/defaultDecks.json`.
 
 **Intent.** More themes for decks: single years, decades, and chains that run from January to December.
 
