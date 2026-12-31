@@ -3,7 +3,7 @@
     "_comment": "NOTE: This file contains seed data (default decks) for local development and testing of the digital game board interface. For the complete production question database, please refer to the CSV file located at `data/questions.csv`. The application includes utilities (`src/hooks/useQuestionDatabase.ts`) to parse and load the full CSV data.",
     "deckId": "uk-invasion-01",
     "deckName": "Pillar to Post",
-    "deckDescription": "Classic British animation, a legendary Scottish-made game, and a British wrestling great.",
+    "deckDescription": "Twelve questions on British animation, games and wrestling. Every answer leads to the next question.",
     "cards": [
       {
         "cardId": "uk-chain-001",
@@ -76,13 +76,197 @@
             "https://www.sportskeeda.com/gta/gta-ranking-cities-game-worst-best"
           ]
         }
+      },
+      {
+        "cardId": "uk-chain-002",
+        "parentTheme": "The Riverbank and Beyond",
+        "bridgeLinkExplanation": "William Regal > will. Mr. Toad > toad. Rare > rare.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Animation",
+            "questionText": "Which character did David Jason voice in Cosgrove Hall's 1983 film of The Wind in the Willows?",
+            "answer": "Mr. Toad",
+            "acceptedVariants": [
+              "Toad",
+              "Mr Toad",
+              "Toad of Toad Hall"
+            ],
+            "points": 1,
+            "link": "will",
+            "sources": [
+              "https://en.wikipedia.org/wiki/The_Wind_in_the_Willows_(1983_film)",
+              "https://www.denofgeek.com/movies/the-top-21-underrated-films-of-1983/"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Video Games",
+            "questionText": "Which British studio developed the 1991 game Battletoads?",
+            "answer": "Rare",
+            "acceptedVariants": [
+              "Rareware",
+              "Rare Ltd"
+            ],
+            "points": 1,
+            "link": "toad",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Battletoads_(video_game)",
+              "https://www.nintendolife.com/news/2020/08/feature_rare_turns_35_this_week_-_we_pick_10_highlights_from_the_nintendo_years"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Pro Wrestling",
+            "questionText": "Which British wrestler, rarely seen without his mask, was unmasked in a televised ceremony in December 1977?",
+            "answer": "Kendo Nagasaki",
+            "acceptedVariants": [
+              "Nagasaki",
+              "Peter Thornley"
+            ],
+            "points": 1,
+            "link": "rare",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Kendo_Nagasaki",
+              "https://www.onlineworldofwrestling.com/profile/kendo-nagasaki-2/"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      },
+      {
+        "cardId": "uk-chain-003",
+        "parentTheme": "Letters and Licences",
+        "bridgeLinkExplanation": "Kendo Nagasaki > ken. Postman Pat > pat. GoldenEye 007 > gold.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Animation",
+            "questionText": "Ken Barrie narrated and sang the theme tune for which stop-motion BBC children's series, first shown in 1981?",
+            "answer": "Postman Pat",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "ken",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Postman_Pat",
+              "https://www.behindthevoiceactors.com/tv-shows/Postman-Pat/",
+              "https://www.imdb.com/name/nm1598782/bio/"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Video Games",
+            "questionText": "In which 1997 Nintendo 64 game, by a British studio, do you play James Bond and deal with patrolling guards?",
+            "answer": "GoldenEye 007",
+            "acceptedVariants": [
+              "GoldenEye",
+              "Golden Eye"
+            ],
+            "points": 1,
+            "link": "pat",
+            "sources": [
+              "https://en.wikipedia.org/wiki/GoldenEye_007_(1997_video_game)",
+              "https://gamerant.com/goldeneye-007-facility-mission-guide-all-difficulties/",
+              "https://www.nintendolife.com/reviews/n64/goldeneye-007"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Pro Wrestling",
+            "questionText": "Which Scottish wrestler struck gold by beating Brock Lesnar for the WWE Championship at WrestleMania 36?",
+            "answer": "Drew McIntyre",
+            "acceptedVariants": [
+              "McIntyre"
+            ],
+            "points": 1,
+            "link": "gold",
+            "sources": [
+              "https://en.wikipedia.org/wiki/WrestleMania_36",
+              "https://www.wwe.com/shows/wrestlemania/wrestlemania-36/brock-lesnar-vs-drew-mcintyre-results",
+              "https://www.wwe.com/superstars/drew-mcintyre"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      },
+      {
+        "cardId": "uk-chain-004",
+        "parentTheme": "And Now for Something British",
+        "bridgeLinkExplanation": "Drew McIntyre > drew. Terry Gilliam > terry. Discworld > world.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Animation",
+            "questionText": "Which member of Monty Python drew comic strips before making the group's animations?",
+            "answer": "Terry Gilliam",
+            "acceptedVariants": [
+              "Gilliam"
+            ],
+            "points": 1,
+            "link": "drew",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Terry_Gilliam",
+              "https://www.lambiek.net/artists/g/gilliam_tery.htm"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Video Games",
+            "questionText": "Which 1995 point-and-click game, with Eric Idle as the voice of Rincewind, is based on Terry Pratchett's novels?",
+            "answer": "Discworld",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "terry",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Discworld_(video_game)",
+              "https://www.denofgeek.com/tv/when-british-daytime-tv-and-geek-heroes-collide/",
+              "https://www.timeextension.com/features/interview-john-cleese-told-us-to-fk-off-the-inside-story-of-terry-pratchetts-discworld-games"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Pro Wrestling",
+            "questionText": "Which British wrestling star of ITV's World of Sport was born Shirley Crabtree?",
+            "answer": "Big Daddy",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "world",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Big_Daddy_(wrestler)",
+              "https://www.cagematch.net/?id=2&nr=218",
+              "https://www.onlineworldofwrestling.com/profile/big-daddy/"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
       }
     ]
   },
   {
     "deckId": "robots-and-rebel-01",
     "deckName": "Full Metal Racket",
-    "deckDescription": "Mechanical titans, giant robots, and WWE at its most hardcore.",
+    "deckDescription": "Twelve questions on robots, machines and wrestling at its most metal. Every answer leads to the next question.",
     "cards": [
       {
         "cardId": "mech-chain-001",
@@ -129,6 +313,192 @@
             "sources": [
               "https://en.wikipedia.org/wiki/WWE_Hardcore_Championship",
               "https://www.wwe.com/classics/hardcore-championship-history"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      },
+      {
+        "cardId": "mech-chain-002",
+        "parentTheme": "Spikes and Circuits",
+        "bridgeLinkExplanation": "Mankind > kind. Baymax > max. The Road Warriors > warrior.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Animation",
+            "questionText": "Which kind, inflatable healthcare robot stars in Disney's 2014 film Big Hero 6?",
+            "answer": "Baymax",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "kind",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Baymax",
+              "https://www.slashfilm.com/662972/everything-we-know-about-baymax-so-far/"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Pro Wrestling",
+            "questionText": "Hawk and Animal wore face paint and spiked shoulder pads, inspired by the Mad Max films. What was their tag team called?",
+            "answer": "The Road Warriors",
+            "acceptedVariants": [
+              "Road Warriors",
+              "Legion of Doom",
+              "The Legion of Doom",
+              "LOD"
+            ],
+            "points": 1,
+            "link": "max",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Road_Warriors",
+              "https://www.thesportster.com/road-warriors-best-worst-looks-wrestling-careers/"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Video Games",
+            "questionText": "Which outcast warrior hunts robotic beasts in the 2017 game Horizon Zero Dawn?",
+            "answer": "Aloy",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "warrior",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Aloy",
+              "https://screenrant.com/horizon-zero-dawn-forbidden-west-cosplay-aloy-playstation/",
+              "https://www.cbr.com/horizon-zero-dawn-outcast-aloy-title-seeker/"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      },
+      {
+        "cardId": "mech-chain-003",
+        "parentTheme": "Man and Machine",
+        "bridgeLinkExplanation": "Aloy > alloy. Adamantium > adam. Deus Ex: Human Revolution > human.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Animation",
+            "questionText": "Which fictional metal alloy covers Wolverine's skeleton, as seen in X-Men: The Animated Series?",
+            "answer": "Adamantium",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "alloy",
+            "linkFrom": "Aloy",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Adamantium",
+              "https://www.cbr.com/wolverine-origin-xmen-tas-vs-marvel-comics/"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Video Games",
+            "questionText": "In which 2011 game do you play Adam Jensen, a security chief rebuilt with mechanical arms?",
+            "answer": "Deus Ex: Human Revolution",
+            "acceptedVariants": [
+              "Deus Ex",
+              "Human Revolution"
+            ],
+            "points": 1,
+            "link": "adam",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Deus_Ex:_Human_Revolution",
+              "https://www.pcgamer.com/deus-ex-human-revolutions-flawless-gameplay-has-aged-better-than-its-goofy-vision-of-a-future-obsessed-with-robot-arms/",
+              "https://gamerant.com/best-games-protagonist-amputation-prosthetic/"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Pro Wrestling",
+            "questionText": "Which wrestler did RoboCop, part human and part machine, rescue at WCW's Capital Combat in 1990?",
+            "answer": "Sting",
+            "acceptedVariants": [
+              "Steve Borden"
+            ],
+            "points": 1,
+            "link": "human",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Capital_Combat",
+              "https://www.thesportster.com/robocop-saved-wcw-wrestler-sting-capitol-combat-1990/"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      },
+      {
+        "cardId": "mech-chain-004",
+        "parentTheme": "Rust and Roll",
+        "bridgeLinkExplanation": "Sting > sting. WALL-E > wall. Portal > port.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Animation",
+            "questionText": "Which rusting robot is left to clean up a deserted Earth in the title role of a 2008 Pixar film?",
+            "answer": "WALL-E",
+            "acceptedVariants": [
+              "Wall-E",
+              "Walle",
+              "Wall E"
+            ],
+            "points": 1,
+            "link": "sting",
+            "sources": [
+              "https://en.wikipedia.org/wiki/WALL-E",
+              "https://screenrant.com/wall-e-review/"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Video Games",
+            "questionText": "In which 2007 game do you use linked holes in walls and floors to get past a computer called GLaDOS?",
+            "answer": "Portal",
+            "acceptedVariants": [
+              "Portal 1"
+            ],
+            "points": 1,
+            "link": "wall",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Portal_(video_game)",
+              "https://screenrant.com/portal-perfect-video-game-best-valve-puzzle/",
+              "https://gamerant.com/portal-glados-best-quotes/"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Pro Wrestling",
+            "questionText": "Which sports entertainment star did heavy metal band Motörhead play to the ring at WrestleMania X-Seven?",
+            "answer": "Triple H",
+            "acceptedVariants": [
+              "HHH",
+              "Hunter Hearst Helmsley",
+              "Paul Levesque"
+            ],
+            "points": 1,
+            "link": "port",
+            "sources": [
+              "https://en.wikipedia.org/wiki/WrestleMania_X-Seven",
+              "https://www.wwe.com/shows/wrestlemania/17/celebrities"
             ]
           }
         ],

@@ -194,7 +194,7 @@ def test_boss_battle_skips_a_team_without_players():
 
 
 def play_to_a_finish(room, winners):
-    """Play the one-card robots deck; winners[n] wins question n."""
+    """Play the robots deck to its end: winners[n] wins question n, and nobody wins the rest."""
     for player in winners:
         open_buzzers(room)
         if player:
@@ -203,6 +203,9 @@ def play_to_a_finish(room, winners):
         else:
             room.host_action("reveal")
         room.host_action("next")
+    total = sum(len(card["questions"]) for card in load_decks()["robots-and-rebel-01"]["cards"])
+    for _ in range(total - len(winners)):
+        skip_question(room)
 
 
 def test_finish_with_a_clear_winner():
