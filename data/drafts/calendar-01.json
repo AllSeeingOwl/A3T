@@ -1,0 +1,247 @@
+{
+  "deckId": "calendar-01",
+  "deckName": "The Calendar",
+  "deckDescription": "Twelve questions, one for each month, from January to December.",
+  "cards": [
+    {
+      "cardId": "calendar-001",
+      "parentTheme": "January to March",
+      "bridgeLinkExplanation": "\"Hacksaw\" Jim Duggan > jim. Pinocchio > pin. Kirby > curb.",
+      "questions": [
+        {
+          "step": 0,
+          "category": "Pro Wrestling",
+          "questionText": "Who won the first televised Royal Rumble match, in January 1988?",
+          "answer": "\"Hacksaw\" Jim Duggan",
+          "acceptedVariants": [
+            "Jim Duggan",
+            "Hacksaw"
+          ],
+          "points": 1,
+          "sources": [
+            "https://en.wikipedia.org/wiki/Royal_Rumble_(1988)",
+            "https://www.wwe.com/shows/royalrumble/history/1988114/mainevent"
+          ]
+        },
+        {
+          "step": 1,
+          "category": "Animation",
+          "questionText": "In which Disney film, first shown in February 1940, is Jiminy Cricket the hero's conscience?",
+          "answer": "Pinocchio",
+          "acceptedVariants": [],
+          "points": 1,
+          "link": "jim",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Pinocchio_(1940_film)",
+            "https://d23.com/a-to-z/pinocchio-film/"
+          ]
+        },
+        {
+          "step": 2,
+          "category": "Video Games",
+          "questionText": "Which pink Nintendo hero explores the Forgotten Land in a Switch game released in March 2022?",
+          "answer": "Kirby",
+          "acceptedVariants": [],
+          "points": 1,
+          "link": "pin",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Kirby_and_the_Forgotten_Land",
+            "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Kirby-and-the-Forgotten-Land-2045110.html"
+          ]
+        }
+      ],
+      "listQuestion": {
+        "enabled": false,
+        "listCategory": "Animation",
+        "promptText": "",
+        "correctItems": [],
+        "requiredToPass": 0,
+        "points": 0
+      }
+    },
+    {
+      "cardId": "calendar-002",
+      "parentTheme": "April to June",
+      "bridgeLinkExplanation": "Kirby > curb. Seth Rollins > roll. Splatoon > toon. Who Framed Roger Rabbit > rabbit.",
+      "questions": [
+        {
+          "step": 0,
+          "category": "Pro Wrestling",
+          "questionText": "Who used three Curb Stomps to beat Brock Lesnar for the Universal Championship at WrestleMania 35, in April 2019?",
+          "answer": "Seth Rollins",
+          "acceptedVariants": [
+            "Rollins"
+          ],
+          "points": 1,
+          "link": "curb",
+          "linkFrom": "Kirby",
+          "sources": [
+            "https://en.wikipedia.org/wiki/WrestleMania_35",
+            "https://www.wwe.com/shows/wrestlemania/wrestlemania-35/brock-lesnar-vs-seth-rollins-results"
+          ]
+        },
+        {
+          "step": 1,
+          "category": "Video Games",
+          "questionText": "In which Wii U game, first released in May 2015, can squid-like characters cover the ground in ink with a giant paint roller?",
+          "answer": "Splatoon",
+          "acceptedVariants": [],
+          "points": 1,
+          "link": "roll",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Splatoon_(video_game)",
+            "https://www.nintendo.com/en-gb/Games/Wii-U-games/Splatoon-892510.html"
+          ]
+        },
+        {
+          "step": 2,
+          "category": "Animation",
+          "questionText": "Which film, released in the USA in June 1988, sends private detective Eddie Valiant into Toontown?",
+          "answer": "Who Framed Roger Rabbit",
+          "acceptedVariants": [
+            "Roger Rabbit"
+          ],
+          "points": 1,
+          "link": "toon",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Who_Framed_Roger_Rabbit",
+            "https://d23.com/a-to-z/who-framed-roger-rabbit-film/"
+          ]
+        }
+      ],
+      "listQuestion": {
+        "enabled": false,
+        "listCategory": "Animation",
+        "promptText": "",
+        "correctItems": [],
+        "requiredToPass": 0,
+        "points": 0
+      }
+    },
+    {
+      "cardId": "calendar-003",
+      "parentTheme": "July to September",
+      "bridgeLinkExplanation": "Who Framed Roger Rabbit > rabbit. Elmer Fudd > helmet. Metroid > met. Jushin \"Thunder\" Liger > under.",
+      "questions": [
+        {
+          "step": 0,
+          "category": "Animation",
+          "questionText": "Which hunter goes after a rabbit in A Wild Hare, a Warner Bros. cartoon released in July 1940?",
+          "answer": "Elmer Fudd",
+          "acceptedVariants": [
+            "Elmer"
+          ],
+          "points": 1,
+          "link": "rabbit",
+          "sources": [
+            "https://en.wikipedia.org/wiki/A_Wild_Hare",
+            "https://www.cbr.com/whats-up-doc-its-bugs-bunnys-75th-birthday/",
+            "https://www.cartoonbrew.com/classic/happy-85th-birthday-bugs-bunny-248892.html"
+          ]
+        },
+        {
+          "step": 1,
+          "category": "Video Games",
+          "questionText": "Which game, first released in Japan in August 1986, has endings that reveal its helmeted bounty hunter is a woman?",
+          "answer": "Metroid",
+          "acceptedVariants": [],
+          "points": 1,
+          "link": "helmet",
+          "linkFrom": "Elmer",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Metroid_(video_game)",
+            "https://www.nintendolife.com/news/2014/08/talking_point_a_history_of_the_sexualisation_of_samus"
+          ]
+        },
+        {
+          "step": 2,
+          "category": "Pro Wrestling",
+          "questionText": "Which masked Japanese star met Brian Pillman in the opening match of the first WCW Monday Nitro, in September 1995?",
+          "answer": "Jushin \"Thunder\" Liger",
+          "acceptedVariants": [
+            "Jushin Liger",
+            "Liger"
+          ],
+          "points": 1,
+          "link": "met",
+          "sources": [
+            "https://en.wikipedia.org/wiki/WCW_Monday_Nitro",
+            "https://www.wwe.com/classics/wcw/monday-nitro-debut",
+            "https://www.cagematch.net/?id=1&nr=2927"
+          ]
+        }
+      ],
+      "listQuestion": {
+        "enabled": false,
+        "listCategory": "Animation",
+        "promptText": "",
+        "correctItems": [],
+        "requiredToPass": 0,
+        "points": 0
+      }
+    },
+    {
+      "cardId": "calendar-004",
+      "parentTheme": "October to December",
+      "bridgeLinkExplanation": "Jushin \"Thunder\" Liger > under. Kane > cane. Wreck-It Ralph > wreck.",
+      "questions": [
+        {
+          "step": 0,
+          "category": "Pro Wrestling",
+          "questionText": "Who made his WWF debut in October 1997 by tearing the door off the Hell in a Cell to attack The Undertaker?",
+          "answer": "Kane",
+          "acceptedVariants": [
+            "Glenn Jacobs"
+          ],
+          "points": 1,
+          "link": "under",
+          "linkFrom": "Thunder",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Badd_Blood:_In_Your_House",
+            "https://www.wwe.com/classics/remembering-badd-blood-1997",
+            "https://www.cagematch.net/?id=1&nr=2000"
+          ]
+        },
+        {
+          "step": 1,
+          "category": "Animation",
+          "questionText": "In which Disney film, released in the USA in November 2012, does a video game villain lose his medal up a candy cane tree?",
+          "answer": "Wreck-It Ralph",
+          "acceptedVariants": [],
+          "points": 1,
+          "link": "cane",
+          "linkFrom": "Kane",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Wreck-It_Ralph",
+            "https://d23.com/a-to-z/wreck-it-ralph-film/",
+            "https://plannedallalong.blogspot.com/2015/03/vgflicks-wreck-it-ralph-part-2.html"
+          ]
+        },
+        {
+          "step": 2,
+          "category": "Video Games",
+          "questionText": "Which robot hero first set out to wreck Dr. Wily's plans in a game released in Japan in December 1987?",
+          "answer": "Mega Man",
+          "acceptedVariants": [
+            "Rockman",
+            "Rock"
+          ],
+          "points": 1,
+          "link": "wreck",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Mega_Man_(1987_video_game)",
+            "https://www.timeextension.com/games/nes/mega_man"
+          ]
+        }
+      ],
+      "listQuestion": {
+        "enabled": false,
+        "listCategory": "Animation",
+        "promptText": "",
+        "correctItems": [],
+        "requiredToPass": 0,
+        "points": 0
+      }
+    }
+  ]
+}

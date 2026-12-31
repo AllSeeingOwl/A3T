@@ -672,7 +672,9 @@ To ensure variety in "The Chain," questions should be grouped into specific them
 
 These themes rely on clear, factual links suitable for all difficulty levels. 
 
-- **Certain Years & Decades:** Context-based links (e.g., "1998" links to _Ocarina of Time_ ). _The Attitude Era_ 
+- **Certain Years & Decades:** Every question is set in one year or decade (e.g., "1998": _Ocarina of Time_ and _The Attitude Era_ ).
+   - The date goes in the question, and must be the year it happened or came out **in the place you name**.
+   - A single year has the fewest facts to link, so start with a busy one. For several decades in one deck, see 8.6. 
 
 ## ● **Region-Based:** 
 
@@ -757,6 +759,36 @@ _Ursidae_ /Bears).
 - **Parent Theme:** Colours. 
 
 - **The Gimmick:** The chain follows a specific colour model, such as RGB (Red, Green, Blue) or CMYK. 
+
+## **8.5 "The Calendar" (January to December)**
+
+- **Parent Theme:** Certain Years & Decades.
+
+- **The Gimmick:** Twelve questions, one for each month in order. Tell the players before the first question.
+
+- **The Layout:** Four cards of three (January to March, April to June, and so on), each with one question from each category. Each card's theme is its months.
+
+- **The Rules:**
+
+   - Put the month **and year** in the question. Never ask "Which month?".
+
+   - Name the country or region for a game or film, unless it came out in the same month everywhere.
+
+   - Don't trust an event's usual month. WrestleMania, for one, can be in March or April, so check the year.
+
+   - Both sources must support the answer, and at least one must confirm the month.
+
+   - Every question still picks up the last answer (CHECK 8). The month is not the link.
+
+- **Example:** Who won the first televised Royal Rumble match, in **January** 1988? ("Hacksaw" Jim Duggan) → In which Disney film, first shown in **February** 1940, is **Jim**iny Cricket the hero's conscience? (Pinocchio)
+
+## **8.6 "Through the Decades" (Oldest to Newest)**
+
+- **Parent Theme:** Certain Years & Decades.
+
+- **The Gimmick:** One card for each decade in order (e.g., 1980s → 1990s → 2000s → 2010s), so the deck moves forward in time. Tell the players before the first question.
+
+- **The Rules:** Each card has one question from each category, and its theme is its decade. Put the year in the question, and name the region if release years differ. Every question still picks up the last answer.
 
 ## **9. Optional Module: "The Hidden Chain"** 
 
