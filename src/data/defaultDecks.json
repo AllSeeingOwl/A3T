@@ -634,5 +634,247 @@
         }
       }
     ]
+  },
+  {
+    "deckId": "decades-01",
+    "deckName": "Through the Decades",
+    "deckDescription": "Twelve questions, moving forward in time from the 1980s to the 2010s.",
+    "cards": [
+      {
+        "cardId": "decades-001",
+        "parentTheme": "The 1980s",
+        "bridgeLinkExplanation": "Donkey Kong > kong. Hulk Hogan > hulk.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Video Games",
+            "questionText": "In which 1981 arcade game do you climb ladders and jump barrels to rescue a woman from a giant ape?",
+            "answer": "Donkey Kong",
+            "acceptedVariants": [],
+            "points": 1,
+            "sources": [
+              "https://en.wikipedia.org/wiki/Donkey_Kong_(1981_video_game)",
+              "https://www.nintendolife.com/reviews/switch-eshop/arcade_archives_donkey_kong"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Pro Wrestling",
+            "questionText": "Who beat King Kong Bundy in a steel cage in the main event of WrestleMania 2, in 1986?",
+            "answer": "Hulk Hogan",
+            "acceptedVariants": [
+              "Hogan"
+            ],
+            "points": 1,
+            "link": "kong",
+            "sources": [
+              "https://en.wikipedia.org/wiki/WrestleMania_2",
+              "https://www.wwe.com/shows/wrestlemania/2/mainevent"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Animation",
+            "questionText": "Which hulking mutant rhino works for Shredder in the Teenage Mutant Ninja Turtles cartoon that began in 1987?",
+            "answer": "Rocksteady",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "hulk",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Bebop_and_Rocksteady",
+              "https://screenrant.com/things-need-to-know-bebop-rocksteady-tmnt/"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      },
+      {
+        "cardId": "decades-002",
+        "parentTheme": "The 1990s",
+        "bridgeLinkExplanation": "Rocksteady > rock. Shawn Michaels > shaun. Wallace and Gromit > wall.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Pro Wrestling",
+            "questionText": "Which former member of The Rockers won the 1995 Royal Rumble match after entering first?",
+            "answer": "Shawn Michaels",
+            "acceptedVariants": [
+              "HBK"
+            ],
+            "points": 1,
+            "link": "rock",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Royal_Rumble_(1995)",
+              "https://www.wwe.com/shows/royalrumble/history/1988117/mainevent",
+              "https://www.wwe.com/superstars/shawn-michaels"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Animation",
+            "questionText": "Which duo first meet Shaun the Sheep in the 1995 film A Close Shave?",
+            "answer": "Wallace and Gromit",
+            "acceptedVariants": [
+              "Wallace & Gromit"
+            ],
+            "points": 1,
+            "link": "shaun",
+            "linkFrom": "Shawn",
+            "sources": [
+              "https://en.wikipedia.org/wiki/A_Close_Shave",
+              "https://collider.com/wallace-and-gromit-movies-ranked/"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Video Games",
+            "questionText": "Which stealth game, first released on the PlayStation in 1998, lets you knock on walls to lure guards away?",
+            "answer": "Metal Gear Solid",
+            "acceptedVariants": [
+              "MGS"
+            ],
+            "points": 1,
+            "link": "wall",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Metal_Gear_Solid_(1998_video_game)",
+              "https://gamerant.com/metal-gear-solid-stealth-genre-gameplay-bosses-influence-impact-explained/"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      },
+      {
+        "cardId": "decades-003",
+        "parentTheme": "The 2000s",
+        "bridgeLinkExplanation": "Metal Gear Solid > metal. Toph Beifong > top. Jeff Hardy > hard.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Animation",
+            "questionText": "In Avatar: The Last Airbender, which earthbender becomes the first to bend metal, in a 2006 episode?",
+            "answer": "Toph Beifong",
+            "acceptedVariants": [
+              "Toph"
+            ],
+            "points": 1,
+            "link": "metal",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Toph_Beifong",
+              "https://www.cbr.com/best-toph-episodes-avatar-the-last-airbender/",
+              "https://en.wikipedia.org/wiki/Avatar:_The_Last_Airbender_season_2"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Pro Wrestling",
+            "questionText": "Who hit Randy Orton with a Swanton Bomb from the top of the Raw set in January 2008?",
+            "answer": "Jeff Hardy",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "top",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Jeff_Hardy",
+              "https://www.wrestlinginc.com/news/2008/01/wwe-raw-results-504213/",
+              "https://www.wwe.com/videos/jeff-hardy-dives-raw-set-raw-january-14-2008"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Video Games",
+            "questionText": "Which famously hard PlayStation 3 game, first released in 2009, led FromSoftware to make Dark Souls?",
+            "answer": "Demon's Souls",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "hard",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Demon%27s_Souls",
+              "https://gamerant.com/best-rpg-games-every-year-2000s/"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      },
+      {
+        "cardId": "decades-004",
+        "parentTheme": "The 2010s",
+        "bridgeLinkExplanation": "Demon's Souls > demon. Finn Bálor > finn. Adventure Time > time.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Pro Wrestling",
+            "questionText": "Which wrestler, known as The Demon King, became the first WWE Universal Champion in 2016?",
+            "answer": "Finn Bálor",
+            "acceptedVariants": [
+              "Finn Balor",
+              "Balor"
+            ],
+            "points": 1,
+            "link": "demon",
+            "sources": [
+              "https://en.wikipedia.org/wiki/SummerSlam_(2016)",
+              "https://www.wwe.com/shows/summerslam/2016/wwe-universal-championship-finn-balor-seth-rollins-result"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Animation",
+            "questionText": "Which Cartoon Network series about a boy called Finn and his shape-shifting dog ended in 2018?",
+            "answer": "Adventure Time",
+            "acceptedVariants": [],
+            "points": 1,
+            "link": "finn",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Adventure_Time",
+              "https://collider.com/adventure-time-series-finale-dvd-review/"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Video Games",
+            "questionText": "In which 2019 game do you explore a solar system stuck in a 22-minute time loop?",
+            "answer": "Outer Wilds",
+            "acceptedVariants": [
+              "The Outer Wilds"
+            ],
+            "points": 1,
+            "link": "time",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Outer_Wilds",
+              "https://www.gamesradar.com/the-making-of-outer-wilds/",
+              "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Outer-Wilds-1923577.html"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      }
+    ]
   }
 ]
