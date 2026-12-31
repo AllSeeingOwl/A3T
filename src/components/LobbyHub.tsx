@@ -94,7 +94,7 @@ const DeckSelectionCard = memo(({
       )}
     </div>
     <p className="text-sm text-slate-300">{deck.deckDescription}</p>
-    <p className="text-xs text-slate-400 mt-2">{deck.cards.length} Chains</p>
+    <p className="text-xs text-slate-400 mt-2">{deck.cards.length} {deck.cards.length === 1 ? 'Card' : 'Cards'}</p>
   </label>
 ));
 DeckSelectionCard.displayName = 'DeckSelectionCard';
