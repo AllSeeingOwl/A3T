@@ -1246,5 +1246,268 @@
         }
       }
     ]
+  },
+  {
+    "deckId": "class-of-98-01",
+    "deckName": "Class of '98",
+    "deckDescription": "Twelve questions, and everything you're asked about happened or came out in 1998.",
+    "cards": [
+      {
+        "cardId": "class-98-001",
+        "parentTheme": "Swords and Showdowns",
+        "bridgeLinkExplanation": "Mulan > lan. The Legend of Zelda: Ocarina of Time > time.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Animation",
+            "questionText": "In which 1998 Disney film does a young woman pretend to be a man to take her father's place in the army?",
+            "answer": "Mulan",
+            "acceptedVariants": [],
+            "points": 1,
+            "sources": [
+              "https://en.wikipedia.org/wiki/Mulan_(1998_film)",
+              "https://www.slashfilm.com/810743/the-differences-between-the-real-life-mulan-and-disneys-adaptation/"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Video Games",
+            "questionText": "Which 1998 Nintendo 64 game has Link save the land of Hyrule as both a child and an adult?",
+            "answer": "The Legend of Zelda: Ocarina of Time",
+            "acceptedVariants": [
+              "Ocarina of Time",
+              "Zelda: Ocarina of Time",
+              "Ocarina"
+            ],
+            "points": 1,
+            "link": "lan",
+            "sources": [
+              "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time",
+              "https://www.nintendolife.com/games/n64/legend_of_zelda_ocarina_of_time",
+              "https://www.gamesradar.com/how-the-legend-of-zelda-ocarina-of-time-gave-us-a-timeless-legacy/"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Pro Wrestling",
+            "questionText": "Who won the WWF Championship for the first time at WrestleMania XIV, in March 1998?",
+            "answer": "Stone Cold Steve Austin",
+            "acceptedVariants": [
+              "Steve Austin",
+              "Stone Cold",
+              "Austin"
+            ],
+            "points": 1,
+            "link": "time",
+            "sources": [
+              "https://en.wikipedia.org/wiki/WrestleMania_XIV",
+              "https://www.wwe.com/shows/wrestlemania/14/results",
+              "https://www.wwe.com/classics/titlehistory/wwe-world-heavyweight-championship/30445413"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      },
+      {
+        "cardId": "class-98-002",
+        "parentTheme": "Ancient Times and Painful Falls",
+        "bridgeLinkExplanation": "Stone Cold Steve Austin > stone. The Prince of Egypt > egypt. Crash Bandicoot: Warped > crash.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Animation",
+            "questionText": "Which 1998 DreamWorks film ends with Moses bringing two stone tablets down a mountain?",
+            "answer": "The Prince of Egypt",
+            "acceptedVariants": [
+              "Prince of Egypt"
+            ],
+            "points": 1,
+            "link": "stone",
+            "sources": [
+              "https://en.wikipedia.org/wiki/The_Prince_of_Egypt",
+              "https://collider.com/best-dreamworks-animation-movie-endings-ranked/"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Video Games",
+            "questionText": "In which 1998 PlayStation platform game do you travel through time to places such as ancient Egypt?",
+            "answer": "Crash Bandicoot: Warped",
+            "acceptedVariants": [
+              "Crash Bandicoot 3",
+              "Crash Bandicoot 3: Warped",
+              "Crash 3",
+              "Warped",
+              "Crash Bandicoot"
+            ],
+            "points": 1,
+            "link": "egypt",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Crash_Bandicoot:_Warped",
+              "https://gamerant.com/video-games-from-1998-that-are-now-considered-classics/",
+              "https://gamerant.com/crash-bandicoot-trilogy-best-levels/"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Pro Wrestling",
+            "questionText": "Which wrestler did The Undertaker send crashing through a table from the top of Hell in a Cell in June 1998?",
+            "answer": "Mankind",
+            "acceptedVariants": [
+              "Mick Foley"
+            ],
+            "points": 1,
+            "link": "crash",
+            "sources": [
+              "https://en.wikipedia.org/wiki/King_of_the_Ring_(1998)",
+              "https://www.wwe.com/classics/undertaker-hell-in-a-cell-history"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      },
+      {
+        "cardId": "class-98-003",
+        "parentTheme": "Small but Mighty",
+        "bridgeLinkExplanation": "Mankind > kind. A Bug's Life > bug. StarCraft > star.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Animation",
+            "questionText": "In which 1998 Pixar film does an ant recruit circus insects, thinking they are warriors of some kind?",
+            "answer": "A Bug's Life",
+            "acceptedVariants": [
+              "Bug's Life",
+              "Bugs Life"
+            ],
+            "points": 1,
+            "link": "kind",
+            "sources": [
+              "https://en.wikipedia.org/wiki/A_Bug%27s_Life",
+              "https://www.slashfilm.com/571727/a-bugs-life-revisited/"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Video Games",
+            "questionText": "In which 1998 strategy game do humans fight the bug-like Zerg and the psychic Protoss?",
+            "answer": "StarCraft",
+            "acceptedVariants": [
+              "Star Craft"
+            ],
+            "points": 1,
+            "link": "bug",
+            "sources": [
+              "https://en.wikipedia.org/wiki/StarCraft_(video_game)",
+              "https://www.thegamer.com/strategy-games-90s-best-iconic/"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Pro Wrestling",
+            "questionText": "Which unbeaten star beat Hollywood Hogan for the WCW title at the Georgia Dome in July 1998?",
+            "answer": "Goldberg",
+            "acceptedVariants": [
+              "Bill Goldberg"
+            ],
+            "points": 1,
+            "link": "star",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Bill_Goldberg",
+              "https://www.thesportster.com/wcw-goldberg-first-world-championship-atlanta/",
+              "https://www.wwe.com/videos/goldberg-wins-the-wcw-championship-wcw-monday-nitro-july-6-1998"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      },
+      {
+        "cardId": "class-98-004",
+        "parentTheme": "Lost, Bitten and Bedridden",
+        "bridgeLinkExplanation": "Goldberg > goldberg. The Rugrats Movie > movie. Resident Evil 2 > evil.",
+        "questions": [
+          {
+            "step": 0,
+            "category": "Animation",
+            "questionText": "Whoopi Goldberg voiced a forest ranger in which 1998 film about a group of lost babies?",
+            "answer": "The Rugrats Movie",
+            "acceptedVariants": [
+              "Rugrats Movie",
+              "Rugrats",
+              "Rugrats: The Movie"
+            ],
+            "points": 1,
+            "link": "goldberg",
+            "sources": [
+              "https://en.wikipedia.org/wiki/The_Rugrats_Movie",
+              "https://www.behindthevoiceactors.com/movies/The-Rugrats-Movie/"
+            ]
+          },
+          {
+            "step": 1,
+            "category": "Video Games",
+            "questionText": "Which 1998 horror game, from a series later made into movies, sends rookie cop Leon Kennedy to Raccoon City?",
+            "answer": "Resident Evil 2",
+            "acceptedVariants": [
+              "RE2",
+              "Resident Evil Two"
+            ],
+            "points": 1,
+            "link": "movie",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Resident_Evil_2",
+              "https://gamerant.com/resident-evil-every-leon-kennedy-game/",
+              "https://gamerant.com/db/video-game/resident-evil-2/"
+            ]
+          },
+          {
+            "step": 2,
+            "category": "Pro Wrestling",
+            "questionText": "Which evil boss was in hospital when Mankind introduced him to Mr. Socko in October 1998?",
+            "answer": "Vince McMahon",
+            "acceptedVariants": [
+              "Mr. McMahon",
+              "Mr McMahon",
+              "McMahon"
+            ],
+            "points": 1,
+            "link": "evil",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Mick_Foley",
+              "https://www.thesportster.com/wwe-mr-socko-how-mick-foley-turned-sock-into-icon-of-attitude-era/"
+            ]
+          }
+        ],
+        "listQuestion": {
+          "enabled": false,
+          "listCategory": "Animation",
+          "promptText": "",
+          "correctItems": [],
+          "requiredToPass": 0,
+          "points": 0
+        }
+      }
+    ]
   }
 ]
